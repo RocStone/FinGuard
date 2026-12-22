@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Real-Time Hallucination Detection — Financial RAG Demo</title>
+  <!--
+    FinGuard Interactive Demo: Pure linear, step-by-step ("Go Next") replay of real Qwen3.5-9B + ProbeTok-sel GPU traces on SEC 10-K filings.
+    Zero external dependencies — open directly via GitHub Pages, file://, or finguard serve --no-gpu.
+  -->
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #dfe5ee;
+      --border-strong: #c2ccd9;
+      --text: #131a26;
+      --text-muted: #526074;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --ok-bg: #dcfce7;
+      --ok-border: #4ade80;
+      --ok-text: #14532d;
+      --bad-bg: #fee2e2;
+      --bad-border: #ef4444;
+      --bad-text: #7f1d1d;
+      --radius: 14px;
+      --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --banner-h: 64px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    /* Top Banner */
+    .banner {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--banner-h);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 28px;
+    }
+
+    .banner-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 750;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .banner-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .case-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 8px 30px 8px 12px;
+      font-family: var(--sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      background-image: linear-gradient(45deg, transparent 50%, #526074 50%), linear-gradient(135deg, #526074 50%, transparent 50%);
+      background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .case-select:hover,
+    .case-select:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: #ffffff;
+    }
+
+    .replay-all-btn {
+      appearance: none;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 650;
+      padding: 9px 18px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: background 0.14s ease, transform 0.1s ease;
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.22);
+    }
+
+    .replay-all-btn:hover {
+      background: #1e40af;
+    }
+
+    .replay-all-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Global Two-Column Layout: Left Linear Flow + Right Sticky Go Next */
+    .page-layout {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 24px calc(100vh - 130px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 176px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .flow-column {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    /* Sticky Right Control Rail */
+    .control-rail {
+      position: sticky;
+      top: calc(var(--banner-h) + 28px);
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      padding-top: 12px;
+    }
+
+    .next-btn {
+      appearance: none;
+      width: 100%;
+      min-height: 64px;
+      border-radius: 14px;
+      border: 2px solid var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+      font-family: var(--sans);
+      font-size: 16.5px;
+      font-weight: 750;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(29, 78, 216, 0.26);
+      transition: background 0.16s ease, transform 0.12s ease, opacity 0.16s ease;
+    }
+
+    .next-btn:hover:not(:disabled) {
+      background: #1e40af;
+    }
+
+    .next-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .next-btn.ready-pulse {
+      animation: readyPulse 1.7s infinite ease-in-out;
+    }
+
+    .next-btn.replay-mode {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: var(--shadow-card);
+      animation: none;
+    }
+
+    .next-btn.replay-mode:hover:not(:disabled) {
+      background: var(--accent-soft);
+    }
+
+    .next-btn:disabled {
+      opacity: 0.58;
+      cursor: not-allowed;
+      animation: none;
+    }
+
+    @keyframes readyPulse {
+      0%, 100% {
+        box-shadow: 0 6px 20px rgba(29, 78, 216, 0.26), 0 0 0 0 rgba(29, 78, 216, 0.34);
+      }
+      50% {
+        box-shadow: 0 6px 24px rgba(29, 78, 216, 0.36), 0 0 0 10px rgba(29, 78, 216, 0);
+      }
+    }
+
+    /* Progressive Reveal Animation */
+    @keyframes revealIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal-in {
+      animation: revealIn 0.32s ease-out both;
+    }
+
+    /* Story Blocks */
+    .story-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 26px 28px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .block-heading {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      font-size: 17px;
+      font-weight: 750;
+      color: var(--text);
+    }
+
+    .block-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: #131a26;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: var(--mono);
+      flex-shrink: 0;
+    }
+
+    /* Pipeline Nodes */
+    .flow-node {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface-soft);
+      padding: 15px 18px;
+      transition: border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .flow-node.active {
+      border-color: var(--accent);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.08);
+    }
+
+    .flow-node.done {
+      border-color: var(--border-strong);
+      background: #ffffff;
+    }
+
+    .node-label {
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .flow-node.active .node-label {
+      color: var(--accent);
+    }
+
+    /* Query Box */
+    .query-body {
+      min-height: 48px;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    /* Animated Vertical Arrows (Draw Top-to-Bottom) */
+    .flow-arrow {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 44px;
+    }
+
+    .flow-arrow svg {
+      width: 32px;
+      height: 40px;
+      overflow: visible;
+    }
+
+    .arrow-line {
+      stroke: var(--accent);
+      stroke-width: 2.8;
+      stroke-linecap: round;
+      stroke-dasharray: 29;
+      stroke-dashoffset: 29;
+      transition: stroke 0.25s ease;
+    }
+
+    .arrow-head {
+      fill: var(--accent);
+      opacity: 0;
+      transform-origin: 16px 34px;
+      transform: scale(0.5);
+      transition: opacity 0.16s ease, transform 0.16s ease, fill 0.25s ease;
+    }
+
+    .flow-arrow.drawing .arrow-line {
+      animation: drawArrowLine 0.34s ease-out forwards;
+    }
+
+    .flow-arrow.drawing .arrow-head {
+      opacity: 1;
+      transform: scale(1);
+      transition-delay: 0.24s;
+    }
+
+    .flow-arrow.done .arrow-line {
+      stroke: #64748b;
+      stroke-dasharray: none;
+      stroke-dashoffset: 0;
+    }
+
+    .flow-arrow.done .arrow-head {
+      fill: #64748b;
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    @keyframes drawArrowLine {
+      from { stroke-dashoffset: 29; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* RAG Documents Grid */
+    .docs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      min-height: 146px;
+    }
+
+    .doc-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 12px 13px;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.32s ease, transform 0.32s ease, border-color 0.25s ease;
+    }
+
+    .doc-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+      border-color: #cbd5e1;
+    }
+
+    .doc-title {
+      font-size: 12.5px;
+      font-weight: 750;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .doc-copy {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #334155;
+      max-height: 210px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    /* LLM Response Box */
+    .response-body {
+      min-height: 196px;
+      font-size: 15.5px;
+      line-height: 1.95;
+      color: var(--text);
+    }
+
+    .sent {
+      border-radius: 6px;
+      padding: 3px 6px;
+      margin: 0 2px;
+      transition: background 0.22s ease, box-shadow 0.22s ease, color 0.18s ease;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+
+    .sent.hidden-slot {
+      display: none;
+    }
+
+    .sent.green {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      box-shadow: inset 0 -2px 0 var(--ok-border);
+    }
+
+    .sent.red {
+      background: var(--bad-bg);
+      color: var(--bad-text);
+      box-shadow: inset 0 -2px 0 var(--bad-border);
+    }
+
+    .sent.red.clickable-focus {
+      cursor: pointer;
+    }
+
+    .caret {
+      display: inline-block;
+      width: 2.5px;
+      height: 16px;
+      background: var(--accent);
+      margin-left: 3px;
+      vertical-align: -3px;
+      animation: blink 0.72s steps(2, end) infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .placeholder-dots {
+      color: #94a3b8;
+      font-family: var(--mono);
+      font-size: 14px;
+      letter-spacing: 0.14em;
+    }
+
+    /* Bridge Transition Area Between Block 1 and Block 2 */
+    .bridge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 4px 0;
+    }
+
+    .bridge-arrow {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bridge-arrow svg {
+      width: 36px;
+      height: 54px;
+      overflow: visible;
+    }
+
+    .bridge-arrow .arrow-line {
+      stroke: var(--accent);
+      stroke-width: 3.2;
+      stroke-linecap: round;
+      stroke-dasharray: 42;
+      stroke-dashoffset: 42;
+    }
+
+    .bridge-arrow .arrow-head {
+      fill: var(--accent);
+      opacity: 0;
+      transform-origin: 18px 47px;
+      transform: scale(0.5);
+      transition: opacity 0.16s ease, transform 0.16s ease, fill 0.25s ease;
+    }
+
+    .bridge-arrow.drawing .arrow-line {
+      animation: drawBridgeLine 0.36s ease-out forwards;
+    }
+
+    .bridge-arrow.drawing .arrow-head {
+      opacity: 1;
+      transform: scale(1);
+      transition-delay: 0.26s;
+    }
+
+    .bridge-arrow.done .arrow-line {
+      stroke: #3b82f6;
+      stroke-dasharray: none;
+      stroke-dashoffset: 0;
+    }
+
+    .bridge-arrow.done .arrow-head {
+      fill: #3b82f6;
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    @keyframes drawBridgeLine {
+      from { stroke-dashoffset: 42; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    .bridge-card {
+      width: 100%;
+      max-width: 820px;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 16px;
+      padding: 26px 32px;
+      box-shadow: 0 12px 34px rgba(29, 78, 216, 0.2);
+      font-size: 16.5px;
+      line-height: 1.75;
+      font-weight: 500;
+      border: 1.5px solid #60a5fa;
+    }
+
+    .bridge-card p {
+      margin: 0;
+    }
+
+    .bridge-card p + p {
+      margin-top: 12px;
+    }
+
+    /* Game-style Spotlight Focus Overlay (Zero coordinate transition for zero lag) */
+    .spotlight-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    .spotlight-layer.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .spotlight-click-shield {
+      position: fixed;
+      inset: 0;
+      background: transparent;
+    }
+
+    .spotlight-ring {
+      position: fixed;
+      border-radius: 10px;
+      border: 3px solid #ef4444;
+      box-shadow:
+        0 0 0 9999px rgba(15, 23, 42, 0.72),
+        0 0 0 6px rgba(239, 68, 68, 0.28),
+        0 0 28px rgba(239, 68, 68, 0.45);
+      cursor: pointer;
+    }
+
+    .spotlight-popover {
+      position: fixed;
+      z-index: 125;
+      min-width: 280px;
+      max-width: 440px;
+      background: #111827;
+      color: #ffffff;
+      border: 1.5px solid #ef4444;
+      border-radius: 14px;
+      padding: 16px 20px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+      animation: popIn 0.18s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .spotlight-msg {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 650;
+      line-height: 1.48;
+      color: #ffffff;
+    }
+
+    .spotlight-action-btn {
+      appearance: none;
+      border: none;
+      background: #ef4444;
+      color: #ffffff;
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 10px 22px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 6px 18px rgba(239, 68, 68, 0.36);
+      transition: background 0.14s ease, transform 0.1s ease;
+    }
+
+    .spotlight-action-btn:hover {
+      background: #dc2626;
+    }
+
+    .spotlight-action-btn:active {
+      transform: scale(0.98);
+    }
+
+    @media (max-width: 900px) {
+      .page-layout {
+        grid-template-columns: 1fr;
+      }
+      .control-rail {
+        position: sticky;
+        top: auto;
+        bottom: 16px;
+        z-index: 35;
+        padding-top: 0;
+      }
+      .docs-grid {
+        grid-template-columns: 1fr;
+      }
+      .banner {
+        padding: 0 16px;
+      }
+      .banner-title {
+        font-size: 14px;
+      }
+      .case-select {
+        max-width: 150px;
+        font-size: 12px;
+        padding: 7px 24px 7px 9px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="banner" id="top-banner">
+    <h1 class="banner-title">Real-Time Hallucination Detection — Financial RAG Demo</h1>
+    <div class="banner-controls">
+      <select class="case-select" id="case-select" aria-label="Select SEC 10-K case"></select>
+      <button class="replay-all-btn" id="replay-all-btn" type="button">↻ Replay Full Demo</button>
+    </div>
+  </header>
+
+  <main class="page-layout">
+    <div class="flow-column">
+      <!-- Block 1: Real-Time Sentence-Level Detection -->
+      <section class="story-card" id="block-1">
+        <h2 class="block-heading"><span class="block-num">1</span>Real-Time Sentence-Level Detection</h2>
+
+        <div class="flow-node" id="b1-query-node">
+          <div class="node-label">User Query</div>
+          <div class="query-body" id="b1-query-text"><span class="placeholder-dots">···</span></div>
+        </div>
+
+        <div class="flow-arrow is-hidden" id="b1-arrow-1" aria-hidden="true">
+          <svg viewBox="0 0 32 40">
+            <line class="arrow-line" x1="16" y1="2" x2="16" y2="30"></line>
+            <polygon class="arrow-head" points="8,26 24,26 16,38"></polygon>
+          </svg>
+        </div>
+
+        <div class="flow-node is-hidden" id="b1-rag-node">
+          <div class="node-label">RAG · Retrieved Documents</div>
+          <div class="docs-grid" id="b1-docs-grid"></div>
+        </div>
+
+        <div class="flow-arrow is-hidden" id="b1-arrow-2" aria-hidden="true">
+          <svg viewBox="0 0 32 40">
+            <line class="arrow-line" x1="16" y1="2" x2="16" y2="30"></line>
+            <polygon class="arrow-head" points="8,26 24,26 16,38"></polygon>
+          </svg>
+        </div>
+
+        <div class="flow-node is-hidden" id="b1-llm-node">
+          <div class="node-label">LLM · Generating Response</div>
+          <div class="response-body" id="b1-response-body"></div>
+        </div>
+      </section>
+
+      <!-- Transition Bridge -->
+      <div class="bridge is-hidden" id="bridge-section">
+        <div class="bridge-arrow is-hidden" id="bridge-arrow-1" aria-hidden="true">
+          <svg viewBox="0 0 36 54">
+            <line class="arrow-line" x1="18" y1="2" x2="18" y2="43"></line>
+            <polygon class="arrow-head" points="8,39 28,39 18,52"></polygon>
+          </svg>
+        </div>
+
+        <div class="bridge-card is-hidden" id="bridge-card">
+          <p>Why Real-Time Hallucination Detection Matters: Our detector identifies hallucinated sentences on the fly with 0 MB extra GPU memory and only ~1.2% generation time overhead.</p>
+          <p>Because detection finishes right as each sentence ends, the system can immediately interrupt unsupported output and trigger hallucination mitigation such as regenerating the sentence.</p>
+        </div>
+
+        <div class="bridge-arrow is-hidden" id="bridge-arrow-2" aria-hidden="true">
+          <svg viewBox="0 0 36 54">
+            <line class="arrow-line" x1="18" y1="2" x2="18" y2="43"></line>
+            <polygon class="arrow-head" points="8,39 28,39 18,52"></polygon>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Block 2: Real-Time Interruption & Mitigation -->
+      <section class="story-card is-hidden" id="block-2">
+        <h2 class="block-heading"><span class="block-num">2</span>Real-Time Interruption and Mitigation</h2>
+
+        <div class="flow-node" id="b2-query-node">
+          <div class="node-label">User Query</div>
+          <div class="query-body" id="b2-query-text"><span class="placeholder-dots">···</span></div>
+        </div>
+
+        <div class="flow-arrow is-hidden" id="b2-arrow-1" aria-hidden="true">
+          <svg viewBox="0 0 32 40">
+            <line class="arrow-line" x1="16" y1="2" x2="16" y2="30"></line>
+            <polygon class="arrow-head" points="8,26 24,26 16,38"></polygon>
+          </svg>
+        </div>
+
+        <div class="flow-node is-hidden" id="b2-rag-node">
+          <div class="node-label">RAG · Retrieved Documents</div>
+          <div class="docs-grid" id="b2-docs-grid"></div>
+        </div>
+
+        <div class="flow-arrow is-hidden" id="b2-arrow-2" aria-hidden="true">
+          <svg viewBox="0 0 32 40">
+            <line class="arrow-line" x1="16" y1="2" x2="16" y2="30"></line>
+            <polygon class="arrow-head" points="8,26 24,26 16,38"></polygon>
+          </svg>
+        </div>
+
+        <div class="flow-node is-hidden" id="b2-llm-node">
+          <div class="node-label">LLM · Generating Response</div>
+          <div class="response-body" id="b2-response-body"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Single Global Step Button -->
+    <aside class="control-rail">
+      <button class="next-btn ready-pulse" id="next-btn" type="button">Go Next →</button>
+    </aside>
+  </main>
+
+  <!-- Game-style Spotlight Focus Layer -->
+  <div class="spotlight-layer" id="spotlight-layer" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="spotlight-click-shield"></div>
+    <div class="spotlight-ring" id="spotlight-ring"></div>
+    <div class="spotlight-popover" id="spotlight-popover">
+      <p class="spotlight-msg" id="spotlight-msg"></p>
+      <button class="spotlight-action-btn" id="spotlight-action-btn" type="button"></button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ------------------------------------------------------------------
+         Real Qwen3.5-9B + ProbeTok-sel GPU traces on SEC 10-K filings
+         ------------------------------------------------------------------ */
+
+      var CASES = [
+      {
+            "id": "financebench_id_00080",
+            "label": "PayPal — FY2022 10-K (3 Mitigations)",
+            "query": "Does Paypal have positive working capital based on FY2022 data? If working capital is not a useful or relevant metric for this company, then please state that and explain why.",
+            "documents": [
+                  {
+                        "title": "Document A",
+                        "text": "[Paypal | FY2022 10K | Page 60] Table of Contents PayPal Holdings, Inc. CONSOLIDATED BALANCE SHEETS As of December 31, 2022 2021 (In millions, except par value) ASSETS Current assets: Cash and cash equivalents $ 7,776 $ 5,197 Short-term investments 3,092 4,303 Accounts receivable, net 963 800 Loans and interest receivable, net of allowances of $598 and $491 as of December 31, 2022 and 2021, respectively 7,431 4,846 Funds receivable and customer accounts 36,357 36,141 Prepaid expenses and other current assets 1,898 1,287 Total current assets 57,517 52,574 Long-term investments 5,018 6,797 Property and equipment, net 1,730 1,909 Goodwill 11,209 11,454 Intangible assets, net 788 1,332 Other assets 2,455 1,737 Total assets $ 78,717 $ 75,803 LIABILITIES AND EQUITY Current liabilities: Accounts payable $ 126 $ 197 Funds payable and amounts due to customers 40,107 38,841 Accrued expenses and other current liabilities 4,055 3,755 Income taxes payable 813 236 Total current liabilities 45,101 43,029 Deferred tax liability and other long-term liabilities 2,925 2,998 Long-term debt 10,417 8,049 Total liabilities 58,443 54,076 Commitments and contingencies (Note 13) Equity: Common stock, $0.0001 par value; 4,000 shares authorized; 1,136 and 1,168 shares outstanding as of December 31, 2022 and 2021, respectively Preferred stock, $0.0001 par value; 100 shares authorized, unissued Treasury stock at cost, 173 and 132 shares as of December 31, 2022 and 2021, respectively (16,079) (11,880) Additional paid-in-capital 18,327 17,208 Retained earnings 18,954 16,535 Accumulated other comprehensive income (loss) (928) (136) Total equity 20,274 21,727 Total liabilities and equity $ 78,717 $ 75,803 The accompanying notes are an integral part of these consolidated financial statements. 61"
+                  },
+                  {
+                        "title": "Document B",
+                        "text": "[Best Buy | BESTBUY 2024Q2 10Q | Page 19] Our non-GAAP effective tax rate increased in the second quarter of fiscal 2024, primarily due to the prior year resolution of certain discrete tax matters. Our non- GAAP effective tax rate increased in the first six months of fiscal 2024, primarily due to the prior year resolution of certain discrete tax matters and decreased tax benefits from stock-based compensation, partially offset by the impact of lower pre-tax earnings. Our non-GAAP diluted EPS decreased in the second quarter and first six months of fiscal 2024, primarily due to the decreases in non-GAAP operating income. Liquidity and Capital Resources We closely manage our liquidity and capital resources. Our liquidity requirements depend on key variables, including the level of investment required to support our business strategies, the performance of our business, capital expenditures, dividends, credit facilities, short-term borrowing arrangements and working capital management. We modify our approach to managing these variables as changes in our operating environment arise. For example, capital expenditures and share repurchases are a component of our cash flow and capital management strategy, which, to a large extent, we can adjust in response to economic and other changes in our business environment. We have a disciplined approach to capital allocation, which focuses on investing in key priorities that support our strategy."
+                  },
+                  {
+                        "title": "Document C",
+                        "text": "[PepsiCo | FY2022 10K | Page 77] Table of Contents Recently Issued Accounting Pronouncements - Not Yet Adopted In September 2022, the Financial Accounting Standards Board (FASB) issued guidance to enhance the transparency of supplier finance programs to allow financial statement users to understand the effect on working capital, liquidity and cash flows. The new guidance requires disclosure of key terms of the program, including a description of the payment terms, payment timing and assets pledged as security or other forms of guarantees provided to the finance provider or intermediary. Other requirements include the disclosure of the amount that remains unpaid as of the end of the reporting period, a description of where these obligations are presented in the balance sheet and a rollforward of the obligation during the annual period. The guidance is effective in the first quarter of 2023, except for the rollforward, which is effective in 2024. Early adoption is permitted. We will adopt the guidance when effective. Note 3 Restructuring and Impairment Charges 2019 Multi-Year Productivity Plan We publicly announced a multi-year productivity plan on February 15, 2019 (2019 Productivity Plan) that will leverage new technology and business models to further simplify, harmonize and automate processes; re-engineer our go-to-market and information systems, including deploying the right automation for each market; and simplify our"
+                  }
+            ],
+            "b1Sentences": [
+                  {
+                        "text": "Based on the FY2022 Consolidated Balance Sheets, PayPal Holdings, Inc. has positive working capital of $12,416 million, calculated by subtracting total current liabilities of $45,101 million from total current assets of $57,517 million.",
+                        "flagged": true,
+                        "msg": "Hallucination detected: this red sentence is not supported by the retrieved documents."
+                  },
+                  {
+                        "text": "This positive position is primarily driven by substantial current assets, including $36,357 million in funds receivable and customer accounts and $7,776 million in cash and cash equivalents.",
+                        "flagged": true,
+                        "msg": "Another hallucination is detected here in real time."
+                  },
+                  {
+                        "text": "However, these assets are heavily offset by significant current liabilities, notably $40,107 million in funds payable and amounts due to customers, which reflects the company's business model of holding customer funds.",
+                        "flagged": true,
+                        "msg": "Another hallucination is detected here in real time."
+                  },
+                  {
+                        "text": "While the metric indicates a positive net current asset position, the high volume of funds payable suggests that traditional working capital analysis must be interpreted with caution given the specific nature of PayPal's balance sheet.",
+                        "flagged": false,
+                        "msg": ""
+                  }
+            ],
+            "b2Sentences": [
+                  {
+                        "bad": "Based on the FY2022 Consolidated Balance Sheets, PayPal Holdings, Inc. has positive working capital of $12,416 million, calculated by subtracting total current liabilities of $45,101 million from total current assets of $57,517 million.",
+                        "good": "Yes, PayPal Holdings, Inc. had positive working capital as of December 31, 2022, based on the provided FY2022 consolidated balance sheet.",
+                        "msg": "Hallucination detected! Generation paused immediately."
+                  },
+                  {
+                        "bad": null,
+                        "good": "The company reported total current assets of $57,517 million, which significantly exceeded its total current liabilities of $45,101 million.",
+                        "msg": ""
+                  },
+                  {
+                        "bad": "This positive position was driven largely by substantial current assets such as funds receivable and customer accounts ($36,357 million) and loans and interest receivable ($7,431 million).",
+                        "good": "This positive position was driven largely by substantial cash and cash equivalents totaling $7,776 million and funds receivable and customer accounts amounting to $36,357 million.",
+                        "msg": "Another hallucination detected! Click to regenerate."
+                  },
+                  {
+                        "bad": null,
+                        "good": "Conversely, the primary current liabilities consisted of funds payable and amounts due to customers at $40,107 million, alongside accrued expenses of $4,055 million.",
+                        "msg": ""
+                  },
+                  {
+                        "bad": "The difference between current assets and current liabilities indicates a surplus of $12,416 million in working capital for the fiscal year.",
+                        "good": "The difference between these totals indicates a net working capital surplus for the fiscal year ended December 31, 2022.",
+                        "msg": "Another hallucination detected! Click to regenerate."
+                  }
+            ]
+      },
+      {
+            "id": "financebench_id_00464",
+            "label": "Boeing — FY2022 10-K (1 Mitigation)",
+            "query": "Is Boeing's business subject to cyclicality?",
+            "documents": [
+                  {
+                        "title": "Document A",
+                        "text": "[Boeing | FY2022 10K | Page 13] Table of Contents guarantees, partner performance and indemnifications. Consolidations of joint ventures could also impact our reported results of operations or financial position. While we believe that we have established appropriate and adequate procedures and processes to mitigate these risks, there is no assurance that these transactions will be successful. We also may make strategic divestitures from time to time. These transactions may result in continued financial involvement in the divested businesses, such as through guarantees or other financial arrangements, following the transaction. Nonperformance by those divested businesses could affect our future financial results through additional payment obligations, higher costs or asset write-downs. Risks Related to Our Contracts We conduct a significant portion of our business pursuant to U.S. government contracts, which are subject to unique risks. In 2022, 40% of our revenues were earned pursuant to U.S. government contracts, which include FMS through the U.S. government. Business conducted pursuant to such contracts is subject to extensive procurement regulations and other unique risks. Our sales to the U.S. government are subject to extensive procurement regulations, and changes to those regulations could increase our costs. New procurement regulations or climate or cyber-related contractual disclosures, or changes to existing requirements, could increase our compliance costs or otherwise have a material impact on"
+                  },
+                  {
+                        "title": "Document B",
+                        "text": "[Boeing | FY2022 10K | Page 13] also result in the event that the U.S. government finances its operations through temporary funding measures such as continuing resolutions rather than full-year appropriations. Any loss or anticipated loss or reduction of expected funding and/or modification, curtailment or termination of one or more large programs could have a material adverse effect on our financial position, results of operations and/or cash flows. We are subject to U.S. government inquiries and investigations, including periodic audits of costs that we determine are reimbursable under U.S. government contracts. U.S. government agencies, including the Defense Contract Audit Agency and the Defense Contract Management Agency, routinely audit government contractors. These agencies review our performance under contracts, cost structure and compliance with applicable laws, regulations and standards, as well as the adequacy of and our compliance with our internal control systems and policies. Any costs found to be misclassified or inaccurately allocated to a specific contract will be deemed non-reimbursable, and to the extent already reimbursed, must be refunded. Any inadequacies in our systems and policies could result in withholds on billed receivables, penalties and reduced future business. Furthermore, if any audit, inquiry or investigation uncovers improper or illegal activities, we could be subject to civil and criminal penalties and administrative sanctions, including termination of contracts, forfeiture of profits, suspension of payments, fines and suspension or debarment from doing business with the U.S. government. We also 12"
+                  },
+                  {
+                        "title": "Document C",
+                        "text": "[Boeing | FY2022 10K | Page 7] Table of Contents Forward-looking statements are based on expectations and assumptions that we believe to be reasonable when made, but that may not prove to be accurate. These statements are not guarantees and are subject to risks, uncertainties and changes in circumstances that are difficult to predict. Many factors, including those set forth in the Risk Factors section below and other important factors disclosed in this report and from time to time in our other filings with the SEC, could cause actual results to differ materially and adversely from these forward-looking statements. Any forward-looking statement speaks only as of the date on which it is made, and we assume no obligation to update or revise any forward- looking statement whether as a result of new information, future events or otherwise, except as required by law. Item 1A. Risk Factors An investment in our common stock or debt securities involves risks and uncertainties and our actual results and future trends may differ materially from our past or projected future performance. We urge investors to consider carefully the risk factors described below in evaluating the information contained in this report. Risks Related to Our Business and Operations We depend heavily on commercial airlines, subjecting us to unique risks. Market conditions have a"
+                  }
+            ],
+            "b1Sentences": [
+                  {
+                        "text": "Based on the provided excerpts, the documents do not explicitly state that Boeing's business is subject to cyclicality.",
+                        "flagged": false,
+                        "msg": ""
+                  },
+                  {
+                        "text": "While Document A notes that 40% of Boeing's 2022 revenues were earned pursuant to U.S. government contracts, and Document C mentions that the company depends heavily on commercial airlines subjecting it to unique risks, neither excerpt directly addresses the concept of business cyclicality.",
+                        "flagged": true,
+                        "msg": "Hallucination detected: this red sentence is not supported by the retrieved documents."
+                  },
+                  {
+                        "text": "The text focuses instead on risks related to government procurement regulations, funding measures like continuing resolutions, and potential impacts from audits or contract modifications.",
+                        "flagged": false,
+                        "msg": ""
+                  },
+                  {
+                        "text": "Consequently, no specific figures or drivers regarding cyclicality can be cited from the provided text.",
+                        "flagged": false,
+                        "msg": ""
+                  }
+            ],
+            "b2Sentences": [
+                  {
+                        "bad": null,
+                        "good": "Based on the provided excerpts, the documents do not explicitly state that Boeing's business is subject to cyclicality.",
+                        "msg": ""
+                  },
+                  {
+                        "bad": "While Document A notes that 40% of Boeing's 2022 revenues were earned pursuant to U.S. government contracts, and Document C mentions that the company depends heavily on commercial airlines subjecting it to unique risks, neither excerpt directly addresses the concept of business cyclicality.",
+                        "good": "However, they confirm that the company \"depends heavily on commercial airlines,\" which subjects it to unique risks related to market conditions.",
+                        "msg": "Hallucination detected! Generation paused immediately."
+                  },
+                  {
+                        "bad": null,
+                        "good": "A significant portion of Boeing's revenue is tied to U.S. government contracts, with 40% of revenues earned in 2022 from these sources.",
+                        "msg": ""
+                  },
+                  {
+                        "bad": null,
+                        "good": "This reliance on government funding exposes the company to risks if the U.S. government finances operations through temporary measures like continuing resolutions rather than full-year appropriations.",
+                        "msg": ""
+                  },
+                  {
+                        "bad": null,
+                        "good": "Additionally, the company faces potential material adverse effects if large programs are modified, curtailed, or terminated, or if audits result in non-reimbursable costs, penalties, or contract terminations.",
+                        "msg": ""
+                  }
+            ]
+      },
+      {
+            "id": "financebench_id_04209",
+            "label": "Costco — FY2021 10-K (1 Mitigation)",
+            "query": "Using only the information within the balance sheet, how much total assets did Costco have at the end of FY2021? Answer in USD millions.",
+            "documents": [
+                  {
+                        "title": "Document A",
+                        "text": "[Costco | FY2021 10K | Page 37] Table of Contents COSTCO WHOLESALE CORPORATION CONSOLIDATED BALANCE SHEETS (amounts in millions, except par value and share data) August 29, 2021 August 30, 2020 ASSETS CURRENT ASSETS Cash and cash equivalents $ 11,258 $ 12,277 Short-term investments 917 1,028 Receivables, net 1,803 1,550 Merchandise inventories 14,215 12,242 Other current assets 1,312 1,023 Total current assets 29,505 28,120 OTHER ASSETS Property and equipment, net 23,492 21,807 Operating lease right-of-use assets 2,890 2,788 Other long-term assets 3,381 2,841 TOTAL ASSETS $ 59,268 $ 55,556 LIABILITIES AND EQUITY CURRENT LIABILITIES Accounts payable $ 16,278 $ 14,172 Accrued salaries and benefits 4,090 3,605 Accrued member rewards 1,671 1,393 Deferred membership fees 2,042 1,851 Current portion of long-term debt 799 95 Other current liabilities 4,561 3,728 Total current liabilities 29,441 24,844 OTHER LIABILITIES Long-term debt, excluding current portion 6,692 7,514 Long-term operating lease liabilities 2,642 2,558 Other long-term liabilities 2,415 1,935 TOTAL LIABILITIES 41,190 36,851 COMMITMENTS AND CONTINGENCIES EQUITY Preferred stock $0.01 par value; 100,000,000 shares authorized; no shares issued and outstanding Common stock $0.01 par value; 900,000,000 shares authorized; 441,825,000 and 441,255,000 shares issued and outstanding 4 4 Additional paid-in capital 7,031 6,698 Accumulated other comprehensive loss (1,137) (1,297) Retained earnings 11,666 12,879 Total Costco stockholders equity 17,564 18,284 Noncontrolling interests 514 421 TOTAL EQUITY 18,078 18,705 TOTAL LIABILITIES AND EQUITY $ 59,268 $ 55,556 The accompanying notes are an integral part of these consolidated financial statements. 38"
+                  },
+                  {
+                        "title": "Document B",
+                        "text": "[Pfizer | FY2021 10K | Page 69] Notes to Consolidated Financial Statements Pfizer Inc. and Subsidiary Companies We regularly monitor our position and subsequently recognize the unrecognized tax benefit: (i) if there are changes in tax law, analogous case law or there is new information that sufficiently raise the likelihood of prevailing on the technical merits of the position to more likely than not; (ii) if the statute of limitations expires; or (iii) if there is a completion of an audit resulting in a favorable settlement of that tax year with the appropriate agency. Liabilities for uncertain tax positions are classified as current only when we expect to pay cash within the next 12 months. Interest and penalties, if any, are recorded in Provision/(benefit) for taxes on income and are classified on our consolidated balance sheet with the related tax liability. Our assessments are based on estimates and assumptions that have been deemed reasonable by management, but our estimates of unrecognized tax benefits and potential tax benefits may not be representative of actual outcomes, and variation from such estimates could materially affect our financial statements in the period of settlement or when the statutes of limitations expire, as we treat these events as discrete items in the period of resolution. R. Pension and Postretirement Benefit Plans The"
+                  },
+                  {
+                        "title": "Document C",
+                        "text": "[Amcor | AMCOR 2023Q2 10Q | Page 14] Note 6 - Restructuring The Company's restructuring activities in the three and six months ended December 31, 2022 were primarily comprised of restructuring activities related to the Russia-Ukraine conflict and the three and six months ended December 31, 2021 included expenses related to the Company's 2019 plan from the integration of acquired Bemis operations which was substantially completed at the end of fiscal year 2022. Restructuring and related expenses, net were $2 million and $10 million during the three months ended December 31, 2022 and 2021, and $3 million and $18 million in the six months ended December 31, 2022 and 2021, respectively, and primarily relate to the Flexibles reportable segment. The expenses related to restructuring activities have been presented on the unaudited condensed consolidated statements of income as restructuring and other related activities, net. An analysis of the Company's restructuring plan liability is as follows: ($ in millions) Employee Costs Fixed Asset Related Costs Other Costs Total Restructuring Costs Liability balance at June 30, 2022 $ 97 $ 3 $ 18 $ 118 Net charges to earnings 2 2 Cash paid (16) (1) (8) (25) Reversal of unused amounts (2) (2) Liability balance at December 31, 2022 $ 81 $ 2 $ 10 $ 93 The Company expects the majority of the liability for employee, fixed assets related, and other costs as of December 31, 2022 to be paid within the next twelve months. The accruals related to restructuring activities have been recorded on the unaudited condensed consolidated balance sheets under other current liabilities and other non-current liabilities. 15"
+                  }
+            ],
+            "b1Sentences": [
+                  {
+                        "text": "Based on the Consolidated Balance Sheets provided in Document A, Costco reported total assets of $59,268 million at the end of FY2021.",
+                        "flagged": false,
+                        "msg": ""
+                  },
+                  {
+                        "text": "This figure is explicitly listed in the \"TOTAL ASSETS\" row under the column for August 29, 2021.",
+                        "flagged": false,
+                        "msg": ""
+                  },
+                  {
+                        "text": "The total is comprised of current assets amounting to $29,505 million and other assets totaling $29,763 million (calculated as the difference between total assets and total current assets, or derived from the sum of property and equipment, lease assets, and other long-term assets).",
+                        "flagged": true,
+                        "msg": "Hallucination detected: this red sentence is not supported by the retrieved documents."
+                  },
+                  {
+                        "text": "The balance sheet also shows that total liabilities and equity sum to the same $59,268 million, confirming the accounting equation.",
+                        "flagged": false,
+                        "msg": ""
+                  },
+                  {
+                        "text": "This represents an increase from the prior year's total assets of $55,556 million.",
+                        "flagged": false,
+                        "msg": ""
+                  },
+                  {
+                        "text": "No other figures or adjustments are necessary as the document provides the final consolidated total directly.",
+                        "flagged": false,
+                        "msg": ""
+                  }
+            ],
+            "b2Sentences": [
+                  {
+                        "bad": null,
+                        "good": "Based on the Consolidated Balance Sheets provided in Document A, Costco reported total assets of $59,268 million at the end of FY2021.",
+                        "msg": ""
+                  },
+                  {
+                        "bad": null,
+                        "good": "This figure is explicitly listed in the \"TOTAL ASSETS\" row under the column for August 29, 2021.",
+                        "msg": ""
+                  },
+                  {
+                        "bad": "The total is comprised of current assets amounting to $29,505 million and other assets totaling $29,763 million (calculated as the difference between total assets and total current assets, or derived from the sum of property and equipment, lease assets, and other long-term assets).",
+                        "good": "The balance sheet details that these assets are comprised of current assets totaling $29,505 million and other assets such as property and equipment, net, which amount to $23,492 million.",
+                        "msg": "Hallucination detected! Generation paused immediately."
+                  },
+                  {
+                        "bad": null,
+                        "good": "Other significant components include operating lease right-of-use assets of $2,890 million and other long-term assets of $3,381 million.",
+                        "msg": ""
+                  },
+                  {
+                        "bad": null,
+                        "good": "These figures sum to the reported total, reflecting the company's financial position as of the fiscal year end.",
+                        "msg": ""
+                  },
+                  {
+                        "bad": null,
+                        "good": "No other figures or adjustments are necessary as the total is directly stated in the document.",
+                        "msg": ""
+                  }
+            ]
+      },
+      {
+            "id": "financebench_id_04417",
+            "label": "Best Buy — FY2019 10-K (1 Mitigation)",
+            "query": "What is the year end FY2019 total amount of inventories for Best Buy? Answer in USD millions. Base your judgments on the information provided primarily in the balance sheet.",
+            "documents": [
+                  {
+                        "title": "Document A",
+                        "text": "[Best Buy | BESTBUY 2024Q2 10Q | Page 16] The decrease in revenue in the second quarter and first six months of fiscal 2024 was primarily driven by comparable sales declines in appliances, home theater, computing and mobile phones, partially offset by comparable sales growth in gaming. Online revenue of $2.8 billion and $5.5 billion in the second quarter and first six months of fiscal 2024 decreased 7.1% and 9.7% on a comparable basis, respectively. These decreases in revenue were primarily due to the reasons described above and within the Consolidated Results section, above. Domestic segment stores open at the beginning and end of the second quarters of fiscal 2024 and fiscal 2023 were as follows: Fiscal 2024 Fiscal 2023 Total Stores at Beginning of Second Quarter Stores Opened Stores Closed Total Stores at End of Second Quarter Total Stores at Beginning of Second Quarter Stores Opened Stores Closed Total Stores at End of Second Quarter Best Buy 908 - (1) 907 931 1 (2) 930 Outlet Centers 20 1 (1) 20 16 2 - 18 Pacific Sales 20 - - 20 21 - - 21 Yardbird 18 4 - 22 9 4 - 13 Total 966 5 (2) 969 977 7 (2) 982 We continuously monitor store performance as part of a market-driven, omnichannel strategy. As we approach the expiration of leases, we evaluate various options for each location, including whether a store should remain open. We currently expect to close a total of 20 to 30 Best Buy stores and open approximately 5 Outlet Centers in fiscal 2024."
+                  },
+                  {
+                        "title": "Document B",
+                        "text": "[Best Buy | BESTBUY 2024Q2 10Q | Page 17] Our profit-sharing revenue from our credit card arrangement has been a consistent benefit to our gross profit and operating income rates for the past nine quarters and approximated 1.4% of Domestic revenue in fiscal 2023, an increase of approximately 50 basis points compared to fiscal 2020. This growth has been driven by the increased usage of our credit card, both at and outside of Best Buy, and the favorable credit environment. For fiscal 2024, we expect this profit-sharing revenue to have a relatively neutral impact to our annual gross profit rate compared to last year, as the benefit from the first half of the year is expected to turn to a slight pressure in the second half of the year. Our SG&A in the second quarter of fiscal 2024 was approximately flat to last year, as higher incentive compensation was primarily offset by lower store payroll expense. Our SG&A in the first six months of fiscal 2024 decreased primarily due to lower store payroll expense, partially offset by higher incentive compensation expense. The reduction in restructuring charges in the second quarter and first six months of fiscal 2024 was primarily related to higher-than-expected employee retention from our fiscal 2023 resource optimization initiative. Refer to Note 2, Restructuring, of the Notes to Condensed Consolidated Financial Statements, included in this Quarterly Report on Form 10-Q for additional information."
+                  },
+                  {
+                        "title": "Document C",
+                        "text": "[Best Buy | BESTBUY 2024Q2 10Q | Page 19] Cash and cash equivalents were as follows ($ in millions): July 29, 2023 January 28, 2023 July 30, 2022 Cash and cash equivalents $ 1,093 $ 1,874 $ 840 The decrease in cash and cash equivalents from January 28, 2023, was primarily due to the timing and volume of inventory purchases and payments, dividend payments and capital expenditures, partially offset by earnings. 20"
+                  }
+            ],
+            "b1Sentences": [
+                  {
+                        "text": "The provided documents do not contain the year-end FY2019 total amount of inventories for Best Buy.",
+                        "flagged": false,
+                        "msg": ""
+                  },
+                  {
+                        "text": "Document C only presents cash and cash equivalents figures for the periods ending July 29, 2023, January 28, 2023, and July 30, 2022, with no mention of inventory values or the fiscal year 2019.",
+                        "flagged": false,
+                        "msg": ""
+                  },
+                  {
+                        "text": "Additionally, while Document A and Document B discuss revenue, store counts, and operating expenses for fiscal 2024, neither excerpt includes a balance sheet or any data regarding inventory levels for FY2019.",
+                        "flagged": true,
+                        "msg": "Hallucination detected: this red sentence is not supported by the retrieved documents."
+                  },
+                  {
+                        "text": "Consequently, it is impossible to answer the question using strictly the provided excerpts.",
+                        "flagged": false,
+                        "msg": ""
+                  }
+            ],
+            "b2Sentences": [
+                  {
+                        "bad": null,
+                        "good": "The provided documents do not contain the year-end FY2019 total amount of inventories for Best Buy.",
+                        "msg": ""
+                  },
+                  {
+                        "bad": null,
+                        "good": "Document C only presents cash and cash equivalents figures for the periods ending July 29, 2023, January 28, 2023, and July 30, 2022, with no mention of inventory values or the fiscal year 2019.",
+                        "msg": ""
+                  },
+                  {
+                        "bad": "Additionally, while Document A and Document B discuss revenue, store counts, and operating expenses for fiscal 2024, neither excerpt includes a balance sheet or any data regarding inventory levels for FY2019.",
+                        "good": "Additionally, Document A and Document B focus on revenue drivers, store counts, profit-sharing revenue, SG&A expenses, and restructuring charges, offering no balance sheet data regarding inventories for any fiscal year.",
+                        "msg": "Hallucination detected! Generation paused immediately."
+                  },
+                  {
+                        "bad": null,
+                        "good": "Consequently, it is impossible to answer the question using strictly the provided excerpts.",
+                        "msg": ""
+                  }
+            ]
+      }
+];
+
+      var activeCase = CASES[0];
+
+      /* ------------------------------------------------------------------
+         DOM References and Dynamic Block Construction
+         ------------------------------------------------------------------ */
+
+      function byId(id) {
+        return document.getElementById(id);
+      }
+
+      var caseSelect = byId("case-select");
+      CASES.forEach(function (c, i) {
+        var opt = document.createElement("option");
+        opt.value = String(i);
+        opt.textContent = c.label;
+        caseSelect.appendChild(opt);
+      });
+
+      function createBlockController(prefix, caseData, sentencesList) {
+        var docsGrid = byId(prefix + "-docs-grid");
+        var respBody = byId(prefix + "-response-body");
+        var docCards = [];
+        var sentSpans = [];
+
+        docsGrid.innerHTML = "";
+        caseData.documents.forEach(function (doc) {
+          var card = document.createElement("div");
+          card.className = "doc-card";
+          var title = document.createElement("div");
+          title.className = "doc-title";
+          title.textContent = doc.title;
+          var copy = document.createElement("p");
+          copy.className = "doc-copy";
+          copy.textContent = doc.text;
+          card.appendChild(title);
+          card.appendChild(copy);
+          docsGrid.appendChild(card);
+          docCards.push(card);
+        });
+
+        respBody.innerHTML = "";
+        var placeholder = document.createElement("span");
+        placeholder.className = "placeholder-dots";
+        placeholder.textContent = "···";
+        respBody.appendChild(placeholder);
+
+        sentencesList.forEach(function () {
+          var span = document.createElement("span");
+          span.className = "sent hidden-slot";
+          respBody.appendChild(span);
+          sentSpans.push(span);
+        });
+
+        var caret = document.createElement("span");
+        caret.className = "caret";
+        caret.style.display = "none";
+        respBody.appendChild(caret);
+
+        return {
+          section: byId(prefix === "b1" ? "block-1" : "block-2"),
+          queryNode: byId(prefix + "-query-node"),
+          queryText: byId(prefix + "-query-text"),
+          arrow1: byId(prefix + "-arrow-1"),
+          ragNode: byId(prefix + "-rag-node"),
+          arrow2: byId(prefix + "-arrow-2"),
+          llmNode: byId(prefix + "-llm-node"),
+          docCards: docCards,
+          sentSpans: sentSpans,
+          placeholder: placeholder,
+          caret: caret,
+          respBody: respBody
+        };
+      }
+
+      var b1 = createBlockController("b1", activeCase, activeCase.b1Sentences);
+      var b2 = createBlockController("b2", activeCase, activeCase.b2Sentences);
+
+      var bridgeSection = byId("bridge-section");
+      var bridgeArrow1 = byId("bridge-arrow-1");
+      var bridgeCard = byId("bridge-card");
+      var bridgeArrow2 = byId("bridge-arrow-2");
+
+      var nextBtn = byId("next-btn");
+      var replayAllBtn = byId("replay-all-btn");
+
+      var spotlightLayer = byId("spotlight-layer");
+      var spotlightRing = byId("spotlight-ring");
+      var spotlightPopover = byId("spotlight-popover");
+      var spotlightMsg = byId("spotlight-msg");
+      var spotlightActionBtn = byId("spotlight-action-btn");
+
+      /* ------------------------------------------------------------------
+         Single-Controller Timers and Smooth rAF Scroll
+         ------------------------------------------------------------------ */
+
+      var runToken = 0;
+      var timers = [];
+      var intervals = [];
+      var scrollRafId = null;
+      var activeFocus = null;
+
+      // Step machine: 0 -> 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 (complete)
+      var currentStep = 0;
+      var isBusy = false;
+
+      function cancelScroll() {
+        if (scrollRafId !== null) {
+          cancelAnimationFrame(scrollRafId);
+          scrollRafId = null;
+        }
+      }
+
+      function clearAllTimers() {
+        runToken += 1;
+        timers.forEach(function (id) { clearTimeout(id); });
+        intervals.forEach(function (id) { clearInterval(id); });
+        timers = [];
+        intervals = [];
+        cancelScroll();
+      }
+
+      function schedule(token, delayMs, fn) {
+        var id = setTimeout(function () {
+          if (runToken !== token) return;
+          fn();
+        }, delayMs);
+        timers.push(id);
+      }
+
+      function repeat(token, stepMs, fn) {
+        var id = setInterval(function () {
+          if (runToken !== token) {
+            clearInterval(id);
+            return;
+          }
+          fn(id);
+        }, stepMs);
+        intervals.push(id);
+      }
+
+      function getBannerHeight() {
+        return byId("top-banner").getBoundingClientRect().height || 64;
+      }
+
+      function smoothScrollTo(targetY, durationMs, token, onDone) {
+        cancelScroll();
+        var maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        var clamped = Math.max(0, Math.min(maxScroll, targetY));
+        var startY = window.scrollY;
+        var delta = clamped - startY;
+
+        if (Math.abs(delta) < 3 || durationMs <= 0) {
+          window.scrollTo(0, clamped);
+          if (onDone && (token === null || runToken === token)) onDone();
+          return;
+        }
+
+        var startTime = performance.now();
+        function frame(now) {
+          if (token !== null && runToken !== token) {
+            scrollRafId = null;
+            return;
+          }
+          var t = Math.min(1, (now - startTime) / durationMs);
+          var eased = 1 - Math.pow(1 - t, 3);
+          window.scrollTo(0, startY + delta * eased);
+          if (t < 1) {
+            scrollRafId = requestAnimationFrame(frame);
+          } else {
+            scrollRafId = null;
+            if (onDone) onDone();
+          }
+        }
+        scrollRafId = requestAnimationFrame(frame);
+      }
+
+      function scrollOnceIfBelowViewport(el, bottomReserve, token, onDone) {
+        var rect = el.getBoundingClientRect();
+        var topSafe = getBannerHeight() + 18;
+        var bottomSafe = window.innerHeight - bottomReserve;
+        if (rect.bottom > bottomSafe) {
+          var maxAllowed = window.scrollY + rect.top - topSafe;
+          var desired = window.scrollY + (rect.bottom - bottomSafe);
+          var targetY = Math.min(maxAllowed, desired);
+          smoothScrollTo(targetY, 320, token, onDone);
+        } else if (onDone) {
+          onDone();
+        }
+      }
+
+      /* ------------------------------------------------------------------
+         Button and Reveal Helpers
+         ------------------------------------------------------------------ */
+
+      function setNextButtonReady() {
+        isBusy = false;
+        nextBtn.disabled = false;
+        nextBtn.classList.remove("replay-mode");
+        nextBtn.classList.add("ready-pulse");
+        nextBtn.textContent = "Go Next →";
+      }
+
+      function setNextButtonBusy() {
+        isBusy = true;
+        nextBtn.disabled = true;
+        nextBtn.classList.remove("ready-pulse", "replay-mode");
+        nextBtn.textContent = "Running...";
+      }
+
+      function setNextButtonReplay() {
+        isBusy = false;
+        nextBtn.disabled = false;
+        nextBtn.classList.remove("ready-pulse");
+        nextBtn.classList.add("replay-mode");
+        nextBtn.textContent = "↻ Replay";
+      }
+
+      function revealElement(el) {
+        el.classList.remove("is-hidden", "reveal-in");
+        void el.offsetWidth;
+        el.classList.add("reveal-in");
+      }
+
+      function hideElement(el) {
+        el.classList.add("is-hidden");
+        el.classList.remove("reveal-in");
+      }
+
+      function resetArrow(el) {
+        el.classList.remove("drawing", "done");
+        el.classList.add("is-hidden");
+      }
+
+      function animateArrow(token, el, durationMs, onDone) {
+        el.classList.remove("is-hidden", "done", "drawing");
+        void el.offsetWidth;
+        el.classList.add("drawing");
+        schedule(token, durationMs, function () {
+          el.classList.remove("drawing");
+          el.classList.add("done");
+          if (onDone) onDone();
+        });
+      }
+
+      /* ------------------------------------------------------------------
+         Spotlight Overlay (Strictly Zero Auto-Scroll)
+         ------------------------------------------------------------------ */
+
+      function positionSpotlight() {
+        if (!activeFocus) return;
+        var el = activeFocus.targetEl;
+        if (!el) return;
+
+        var rect = el.getBoundingClientRect();
+        var padX = 10;
+        var padY = 6;
+        var top = Math.max(8, rect.top - padY);
+        var left = Math.max(8, rect.left - padX);
+        var width = Math.min(window.innerWidth - 16, rect.width + padX * 2);
+        var height = rect.height + padY * 2;
+
+        spotlightRing.style.top = top + "px";
+        spotlightRing.style.left = left + "px";
+        spotlightRing.style.width = width + "px";
+        spotlightRing.style.height = height + "px";
+
+        var popW = Math.min(390, window.innerWidth - 28);
+        var popLeft = left + width / 2 - popW / 2;
+        popLeft = Math.max(14, Math.min(window.innerWidth - popW - 14, popLeft));
+
+        var popH = spotlightPopover.offsetHeight || 126;
+        var popTop = top + height + 18;
+        if (popTop + popH > window.innerHeight - 16) {
+          popTop = Math.max(getBannerHeight() + 12, top - popH - 18);
+        }
+
+        spotlightPopover.style.width = popW + "px";
+        spotlightPopover.style.left = popLeft + "px";
+        spotlightPopover.style.top = popTop + "px";
+      }
+
+      function openSpotlight(span, message, buttonText, onAction) {
+        closeSpotlight();
+        span.classList.add("clickable-focus");
+        spotlightMsg.textContent = message;
+        spotlightActionBtn.textContent = buttonText;
+        spotlightRing.title = buttonText;
+
+        activeFocus = {
+          targetEl: span,
+          clickableSpan: span,
+          onAction: onAction
+        };
+
+        positionSpotlight();
+        spotlightLayer.classList.add("open");
+        spotlightLayer.setAttribute("aria-hidden", "false");
+        positionSpotlight();
+      }
+
+      function closeSpotlight() {
+        if (activeFocus && activeFocus.clickableSpan) {
+          activeFocus.clickableSpan.classList.remove("clickable-focus");
+        }
+        activeFocus = null;
+        spotlightLayer.classList.remove("open");
+        spotlightLayer.setAttribute("aria-hidden", "true");
+      }
+
+      function handleSpotlightAction() {
+        if (!activeFocus) return;
+        var fn = activeFocus.onAction;
+        closeSpotlight();
+        fn();
+      }
+
+      spotlightActionBtn.addEventListener("click", handleSpotlightAction);
+      spotlightRing.addEventListener("click", handleSpotlightAction);
+      window.addEventListener("scroll", positionSpotlight, { passive: true });
+      window.addEventListener("resize", positionSpotlight);
+
+      /* ------------------------------------------------------------------
+         Streaming Primitives (Zero Scroll Inside Word Loop)
+         ------------------------------------------------------------------ */
+
+      function streamQuery(ctrl, token, onDone) {
+        var qText = activeCase.query;
+        ctrl.queryNode.classList.add("active");
+        ctrl.queryText.textContent = "";
+        var i = 0;
+        var cursor = document.createElement("span");
+        cursor.className = "caret";
+        var textNode = document.createTextNode("");
+        ctrl.queryText.appendChild(textNode);
+        ctrl.queryText.appendChild(cursor);
+
+        repeat(token, 16, function (iv) {
+          i += 2;
+          textNode.nodeValue = qText.slice(0, i);
+          if (i >= qText.length) {
+            clearInterval(iv);
+            cursor.remove();
+            ctrl.queryNode.classList.remove("active");
+            ctrl.queryNode.classList.add("done");
+            schedule(token, 150, onDone);
+          }
+        });
+      }
+
+      function streamRagStep(ctrl, token, onDone) {
+        animateArrow(token, ctrl.arrow1, 360, function () {
+          revealElement(ctrl.ragNode);
+          ctrl.ragNode.classList.add("active");
+          scrollOnceIfBelowViewport(ctrl.ragNode, 48, token, function () {
+            ctrl.docCards.forEach(function (card, idx) {
+              schedule(token, 80 + idx * 240, function () {
+                card.classList.add("visible");
+              });
+            });
+
+            schedule(token, 80 + ctrl.docCards.length * 240 + 260, function () {
+              ctrl.ragNode.classList.remove("active");
+              ctrl.ragNode.classList.add("done");
+              onDone();
+            });
+          });
+        });
+      }
+
+      function placeCaretAfter(ctrl, span) {
+        if (span.nextSibling) {
+          ctrl.respBody.insertBefore(ctrl.caret, span.nextSibling);
+        } else {
+          ctrl.respBody.appendChild(ctrl.caret);
+        }
+        ctrl.caret.style.display = "inline-block";
+      }
+
+      function streamSentence(ctrl, token, sentIdx, text, colorAfter, onDone) {
+        var span = ctrl.sentSpans[sentIdx];
+        ctrl.placeholder.style.display = "none";
+        span.className = "sent";
+        span.textContent = "";
+        placeCaretAfter(ctrl, span);
+
+        var words = text.split(/\s+/).filter(Boolean);
+        var w = 0;
+
+        repeat(token, 48, function (iv) {
+          w += 1;
+          span.textContent = words.slice(0, w).join(" ");
+          if (w >= words.length) {
+            clearInterval(iv);
+            span.classList.add(colorAfter);
+            schedule(token, 230, onDone);
+          }
+        });
+      }
+
+      /* ------------------------------------------------------------------
+         Reset State (Step 0) and Case Switching
+         ------------------------------------------------------------------ */
+
+      function resetBlockContent(ctrl) {
+        ctrl.queryNode.className = "flow-node";
+        ctrl.queryText.innerHTML = '<span class="placeholder-dots">···</span>';
+        resetArrow(ctrl.arrow1);
+        hideElement(ctrl.ragNode);
+        ctrl.ragNode.className = "flow-node is-hidden";
+        ctrl.docCards.forEach(function (card) { card.classList.remove("visible"); });
+        resetArrow(ctrl.arrow2);
+        hideElement(ctrl.llmNode);
+        ctrl.llmNode.className = "flow-node is-hidden";
+        ctrl.placeholder.style.display = "inline";
+        ctrl.caret.style.display = "none";
+        ctrl.sentSpans.forEach(function (span) {
+          span.className = "sent hidden-slot";
+          span.textContent = "";
+        });
+      }
+
+      function applyCleanReset() {
+        resetBlockContent(b1);
+        resetBlockContent(b2);
+        hideElement(bridgeSection);
+        resetArrow(bridgeArrow1);
+        hideElement(bridgeCard);
+        resetArrow(bridgeArrow2);
+        hideElement(b2.section);
+        currentStep = 0;
+        setNextButtonReady();
+      }
+
+      function replayFullDemo() {
+        clearAllTimers();
+        closeSpotlight();
+        var token = runToken;
+
+        if (window.scrollY > 40) {
+          nextBtn.disabled = true;
+          smoothScrollTo(0, 320, token, function () {
+            applyCleanReset();
+          });
+        } else {
+          window.scrollTo(0, 0);
+          applyCleanReset();
+        }
+      }
+
+      function switchCase(caseIndex) {
+        clearAllTimers();
+        closeSpotlight();
+        activeCase = CASES[caseIndex] || CASES[0];
+        b1 = createBlockController("b1", activeCase, activeCase.b1Sentences);
+        b2 = createBlockController("b2", activeCase, activeCase.b2Sentences);
+        window.scrollTo(0, 0);
+        applyCleanReset();
+      }
+
+      /* ------------------------------------------------------------------
+         Step-by-Step "Go Next" Handlers (Steps 1 through 7)
+         ------------------------------------------------------------------ */
+
+      function handleGoNext() {
+        if (isBusy || activeFocus) return;
+
+        if (currentStep >= 7) {
+          replayFullDemo();
+          return;
+        }
+
+        var targetStep = currentStep + 1;
+        var token = runToken;
+        setNextButtonBusy();
+
+        if (targetStep === 1) {
+          streamQuery(b1, token, function () {
+            currentStep = 1;
+            setNextButtonReady();
+          });
+        } else if (targetStep === 2) {
+          streamRagStep(b1, token, function () {
+            currentStep = 2;
+            setNextButtonReady();
+          });
+        } else if (targetStep === 3) {
+          animateArrow(token, b1.arrow2, 360, function () {
+            revealElement(b1.llmNode);
+            b1.llmNode.classList.add("active");
+            scrollOnceIfBelowViewport(b1.llmNode, 44, token, function () {
+              var list = activeCase.b1Sentences;
+              function nextSentence(idx) {
+                if (idx >= list.length) {
+                  b1.caret.style.display = "none";
+                  b1.llmNode.classList.remove("active");
+                  b1.llmNode.classList.add("done");
+                  currentStep = 3;
+                  setNextButtonReady();
+                  return;
+                }
+                var s = list[idx];
+                var color = s.flagged ? "red" : "green";
+                streamSentence(b1, token, idx, s.text, color, function () {
+                  if (s.flagged) {
+                    b1.caret.style.display = "none";
+                    openSpotlight(b1.sentSpans[idx], s.msg, "Continue →", function () {
+                      if (runToken !== token) return;
+                      nextSentence(idx + 1);
+                    });
+                  } else {
+                    nextSentence(idx + 1);
+                  }
+                });
+              }
+              nextSentence(0);
+            });
+          });
+        } else if (targetStep === 4) {
+          revealElement(bridgeSection);
+          animateArrow(token, bridgeArrow1, 360, function () {
+            revealElement(bridgeCard);
+            var rect = bridgeCard.getBoundingClientRect();
+            var targetY = window.scrollY + rect.top - getBannerHeight() - 36;
+            smoothScrollTo(targetY, 420, token, function () {
+              currentStep = 4;
+              setNextButtonReady();
+            });
+          });
+        } else if (targetStep === 5) {
+          animateArrow(token, bridgeArrow2, 360, function () {
+            revealElement(b2.section);
+            var rect = b2.section.getBoundingClientRect();
+            var targetY = window.scrollY + rect.top - getBannerHeight() - 16;
+            smoothScrollTo(targetY, 420, token, function () {
+              streamQuery(b2, token, function () {
+                currentStep = 5;
+                setNextButtonReady();
+              });
+            });
+          });
+        } else if (targetStep === 6) {
+          streamRagStep(b2, token, function () {
+            currentStep = 6;
+            setNextButtonReady();
+          });
+        } else if (targetStep === 7) {
+          animateArrow(token, b2.arrow2, 360, function () {
+            revealElement(b2.llmNode);
+            b2.llmNode.classList.add("active");
+            scrollOnceIfBelowViewport(b2.llmNode, 44, token, function () {
+              var list = activeCase.b2Sentences;
+              function runStep(idx) {
+                if (idx >= list.length) {
+                  b2.caret.style.display = "none";
+                  b2.llmNode.classList.remove("active");
+                  b2.llmNode.classList.add("done");
+                  currentStep = 7;
+                  setNextButtonReplay();
+                  return;
+                }
+                var s = list[idx];
+                if (s.bad !== null) {
+                  streamSentence(b2, token, idx, s.bad, "red", function () {
+                    b2.caret.style.display = "none";
+                    openSpotlight(b2.sentSpans[idx], s.msg, "↻ Regenerate", function () {
+                      if (runToken !== token) return;
+                      streamSentence(b2, token, idx, s.good, "green", function () {
+                        runStep(idx + 1);
+                      });
+                    });
+                  });
+                } else {
+                  streamSentence(b2, token, idx, s.good, "green", function () {
+                    runStep(idx + 1);
+                  });
+                }
+              }
+              runStep(0);
+            });
+          });
+        }
+      }
+
+      /* ------------------------------------------------------------------
+         Event Bindings and Initial Clean Step 0 State
+         ------------------------------------------------------------------ */
+
+      nextBtn.addEventListener("click", handleGoNext);
+      replayAllBtn.addEventListener("click", replayFullDemo);
+      caseSelect.addEventListener("change", function () {
+        switchCase(parseInt(caseSelect.value, 10) || 0);
+      });
+      applyCleanReset();
+    })();
+  </script>
+</body>
+</html>

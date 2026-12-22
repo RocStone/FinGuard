@@ -1,0 +1,69 @@
+{
+  "backbone": "qwen35",
+  "checkpoint": "checkpoints/expanded_sel/rt-qwen35_i101.pt",
+  "prior_shift": 1.724147,
+  "default_profile": "balanced_fpr05",
+  "default_threshold": 0.279614,
+  "thresholds": {
+    "conservative_fpr02": 1.325402,
+    "balanced_fpr05": 0.279614,
+    "strict_fpr10": -0.314707
+  },
+  "source_stats": {
+    "n_train_pos": 2172,
+    "n_train_neg": 12180,
+    "prior_shift": 1.7241468602100618,
+    "n_val_qa_neg": 347,
+    "val_neg_mean": -2.7990051916550835,
+    "val_neg_median": -2.8234214782714844,
+    "source_thresholds": {
+      "conservative_fpr02": 1.3254020977020247,
+      "balanced_fpr05": 0.27961396574974007,
+      "strict_fpr10": -0.31470675468444764
+    },
+    "n_val_qa_pos": 22,
+    "val_pos_mean": -0.5431949089873921,
+    "source_tpr_at_fpr": {
+      "conservative_fpr02": 0.045454545454545456,
+      "balanced_fpr05": 0.36363636363636365,
+      "strict_fpr10": 0.5454545454545454
+    },
+    "rollback_equivalence_check": {
+      "exact_caches_equal": true,
+      "rollback_ms": 27.586,
+      "prompt_tokens": 42,
+      "rolled_back_tokens": 12
+    }
+  },
+  "anchor_stats": {
+    "n_anchors": 100,
+    "anchor_mean": -3.6387663343548775,
+    "anchor_median": -3.7705657482147217,
+    "median_domain_shift": -0.9471442699432373,
+    "anchor_quantiles": {
+      "conservative_fpr02": -0.5301711535453814,
+      "balanced_fpr05": -1.3358100891113285,
+      "strict_fpr10": -1.9419830679893484
+    },
+    "aligned_thresholds": {
+      "conservative_fpr02": 1.3254020977020247,
+      "balanced_fpr05": 0.27961396574974007,
+      "strict_fpr10": -0.31470675468444764
+    },
+    "shifted_upward": {
+      "conservative_fpr02": false,
+      "balanced_fpr05": false,
+      "strict_fpr10": false
+    },
+    "anchor_fpr_before_alignment": {
+      "conservative_fpr02": 0.0,
+      "balanced_fpr05": 0.0,
+      "strict_fpr10": 0.02
+    },
+    "anchor_fpr_after_alignment": {
+      "conservative_fpr02": 0.0,
+      "balanced_fpr05": 0.0,
+      "strict_fpr10": 0.02
+    }
+  }
+}

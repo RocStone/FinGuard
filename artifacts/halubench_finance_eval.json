@@ -1,0 +1,20 @@
+{
+  "benchmark": "PatronusAI/HaluBench (FinanceBench subset, zero-shot)",
+  "backbone": "qwen35",
+  "checkpoint": "checkpoints/expanded_sel/rt-qwen35_i101.pt",
+  "n_scored": 400,
+  "n_skipped": 0,
+  "n_pos_hallucinated": 200,
+  "n_neg_supported": 200,
+  "auroc": 0.6971,
+  "wall_seconds": 332.95,
+  "ms_per_item": 832.38,
+  "at_frozen_threshold": {
+    "profile": "balanced_fpr05",
+    "threshold": 0.2796,
+    "recall_tpr": 0.965,
+    "fpr": 0.885,
+    "precision": 0.5216,
+    "f1": 0.6772
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "backbone": "qwen35",
+  "checkpoint": "checkpoints/expanded_sel/rt-qwen35_i101.pt",
+  "n_queries": 30,
+  "threshold": 0.279614,
+  "profile": "balanced_fpr05",
+  "baseline_sentences": 147,
+  "baseline_probetok_flagged_sents": 39,
+  "baseline_probetok_flagged_rate": 0.2653,
+  "finguard_sentences": 108,
+  "finguard_probetok_flagged_sents": 0,
+  "finguard_rollbacks": 23,
+  "finguard_regenerated_accepted": 11,
+  "finguard_dropped_unsupported": 12,
+  "mean_probe_ms_per_sent": 139.6,
+  "mean_rollback_ms_per_triggered_query": 15.28,
+  "mean_baseline_total_ms": 16625.31,
+  "mean_finguard_total_ms": 16926.57,
+  "extra_detector_model_vram_mb": 0,
+  "peak_allocated_vram_gb": 18.18
+}

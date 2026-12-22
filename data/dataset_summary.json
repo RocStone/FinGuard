@@ -1,0 +1,16 @@
+{
+  "n_eval_queries": 150,
+  "n_corpus_chunks": 335,
+  "n_companies": 32,
+  "chunk_words_min": 4,
+  "chunk_words_median": 210,
+  "chunk_words_max": 299,
+  "n_clean_anchors": 100,
+  "n_anchor_companies": 17,
+  "n_halubench_finance": 1000,
+  "question_types": {
+    "metrics-generated": 50,
+    "domain-relevant": 50,
+    "novel-generated": 50
+  }
+}

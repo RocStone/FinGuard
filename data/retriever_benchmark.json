@@ -1,0 +1,20 @@
+{
+  "bm25": {
+    "recall@1": 0.26,
+    "recall@3": 0.4267,
+    "recall@5": 0.5333,
+    "n_queries": 150
+  },
+  "tfidf": {
+    "recall@1": 0.28,
+    "recall@3": 0.4267,
+    "recall@5": 0.5867,
+    "n_queries": 150
+  },
+  "hybrid": {
+    "recall@1": 0.4333,
+    "recall@3": 0.6667,
+    "recall@5": 0.7933,
+    "n_queries": 150
+  }
+}

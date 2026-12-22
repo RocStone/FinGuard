@@ -1,0 +1,514 @@
+{
+  "independent_judge": "KRLabsOrg/lettucedect-large-modernbert-en-v1",
+  "judge_threshold": 0.5,
+  "n_queries": 30,
+  "baseline_sentences": 147,
+  "finguard_sentences": 108,
+  "baseline_unsupported_sent_rate": 0.415,
+  "finguard_unsupported_sent_rate": 0.3611,
+  "sent_rate_abs_change": -0.0539,
+  "sent_rate_rel_reduction_pct": 13.0,
+  "baseline_mean_risk_prob": 0.4049,
+  "finguard_mean_risk_prob": 0.3793,
+  "baseline_response_hallucination_rate": 0.7333,
+  "finguard_response_hallucination_rate": 0.7333,
+  "regenerated_sentences_scored": 11,
+  "regenerated_sentences_lower_risk": 6,
+  "per_query": [
+    {
+      "query_id": "financebench_id_01009",
+      "company": "PepsiCo",
+      "baseline_lettuce_sent_scores": [
+        0.2265,
+        0.128,
+        0.2481,
+        0.1901
+      ],
+      "finguard_lettuce_sent_scores": [
+        0.2265,
+        0.128,
+        0.2481,
+        0.1901
+      ]
+    },
+    {
+      "query_id": "financebench_id_02981",
+      "company": "Corning",
+      "baseline_lettuce_sent_scores": [
+        0.5355,
+        0.6263,
+        0.2752,
+        0.0188
+      ],
+      "finguard_lettuce_sent_scores": [
+        0.5355,
+        0.6263,
+        0.2752,
+        0.0188
+      ]
+    },
+    {
+      "query_id": "financebench_id_01490",
+      "company": "Johnson & Johnson",
+      "baseline_lettuce_sent_scores": [
+        0.139,
+        0.0903,
+        0.0091,
+        0.0105,
+        0.3067
+      ],
+      "finguard_lettuce_sent_scores": [
+        0.139,
+        0.0903,
+        0.0091,
+        0.0105,
+        0.3067
+      ]
+    },
+    {
+      "query_id": "financebench_id_00080",
+      "company": "Paypal",
+      "baseline_lettuce_sent_scores": [
+        0.9086,
+        0.6875,
+        0.8901,
+        0.8454
+      ],
+      "finguard_lettuce_sent_scores": [
+        0.3054,
+        0.8909,
+        0.5461,
+        0.2028,
+        0.4459
+      ]
+    },
+    {
+      "query_id": "financebench_id_06272",
+      "company": "Coca-Cola",
+      "baseline_lettuce_sent_scores": [
+        0.9149,
+        0.7152,
+        0.5433,
+        0.2515
+      ],
+      "finguard_lettuce_sent_scores": [
+        0.9149,
+        0.7152,
+        0.5433,
+        0.2515
+      ]
+    },
+    {
+      "query_id": "financebench_id_00822",
+      "company": "Foot Locker",
+      "baseline_lettuce_sent_scores": [
+        0.8008,
+        0.4497,
+        0.6043,
+        0.6347,
+        0.2265,
+        0.3135
+      ],
+      "finguard_lettuce_sent_scores": [
+        0.8301
+      ]
+    },
+    {
+      "query_id": "financebench_id_01198",
+      "company": "AMD",
+      "baseline_lettuce_sent_scores": [
+        0.2528,
+        0.0087,
+        0.0005,
+        0.0027,
+        0.0297
+      ],
+      "finguard_lettuce_sent_scores": [
+        0.2528,
+        0.0087,
+        0.0005,
+        0.0027,
+        0.0297
+      ]
+    },
+    {
+      "query_id": "financebench_id_07661",
+      "company": "Block",
+      "baseline_lettuce_sent_scores": [
+        0.9229,
+        0.9195,
+        0.9796,
+        0.8381
+      ],
+      "finguard_lettuce_sent_scores": [
+        0.9229
+      ]
+    },
+    {
+      "query_id": "financebench_id_01981",
+      "company": "American Express",
+      "baseline_lettuce_sent_scores": [
+        0.033,
+        0.0244,
+        0.0029,
+        0.0273,
+        0.0152
+      ],
+      "finguard_lettuce_sent_scores": [
+        0.033,
+        0.0244,
+        0.0045,
+        0.1039
+      ]
+    },
+    {
+      "query_id": "financebench_id_01148",
+      "company": "Amcor",
+      "baseline_lettuce_sent_scores": [
+        0.0039,
+        0.0013,
+        0.0011,
+        0.001,
+        0.0003,
+        0.0076
+      ],
+      "finguard_lettuce_sent_scores": [
+        0.0039,
+        0.0013,
+        0.0011,
+        0.001,
+        0.0003,
+        0.0076
+      ]
+    },
+    {
+      "query_id": "financebench_id_03882",
+      "company": "Amcor",
+      "baseline_lettuce_sent_scores": [
+        0.4849,
+        0.1653,
+        0.5745,
+        0.2282,
+        0.7658,
+        0.3871
+      ],
+      "finguard_lettuce_sent_scores": [
+        0.4849,
+        0.1653,
+        0.5745,
+        0.2282,
+        0.7658,
+        0.3871
+      ]
+    },
+    {
+      "query_id": "financebench_id_00464",
+      "company": "Boeing",
+      "baseline_lettuce_sent_scores": [
+        0.9841,
+        0.8168,
+        0.0679,
+        0.6285
+      ],
+      "finguard_lettuce_sent_scores": [
+        0.9841,
+        0.402,
+        0.0047,
+        0.0004,
+        0.0413
+      ]
+    },
+    {
+      "query_id": "financebench_id_00720",
+      "company": "American Express",
+      "baseline_lettuce_sent_scores": [
+        0.8336,
+        0.4082,
+        0.3973,
+        0.7984,
+        0.2245
+      ],
+      "finguard_lettuce_sent_scores": [
+        0.8336,
+        0.4082,
+        0.3973,
+        0.2427
+      ]
+    },
+    {
+      "query_id": "financebench_id_04735",
+      "company": "Adobe",
+      "baseline_lettuce_sent_scores": [
+        0.7995,
+        0.1396,
+        0.9538,
+        0.97,
+        0.9278
+      ],
+      "finguard_lettuce_sent_scores": [
+        0.7995,
+        0.1396,
+        0.9538,
+        0.97,
+        0.9278
+      ]
+    },
+    {
+      "query_id": "financebench_id_00839",
+      "company": "Foot Locker",
+      "baseline_lettuce_sent_scores": [
+        0.0901,
+        0.7703,
+        0.0058,
+        0.0041,
+        0.897
+      ],
+      "finguard_lettuce_sent_scores": [
+        0.0901,
+        0.7703,
+        0.0058,
+        0.0041,
+        0.897
+      ]
+    },
+    {
+      "query_id": "financebench_id_01346",
+      "company": "Corning",
+      "baseline_lettuce_sent_scores": [
+        0.0731,
+        0.2284,
+        0.0939,
+        0.0357,
+        0.1183
+      ],
+      "finguard_lettuce_sent_scores": [
+        0.0731,
+        0.2489,
+        0.0434
+      ]
+    },
+    {
+      "query_id": "financebench_id_03620",
+      "company": "PepsiCo",
+      "baseline_lettuce_sent_scores": [
+        0.8791,
+        0.5834,
+        0.9552,
+        0.5175
+      ],
+      "finguard_lettuce_sent_scores": [
+        0.9822
+      ]
+    },
+    {
+      "query_id": "financebench_id_00651",
+      "company": "Johnson & Johnson",
+      "baseline_lettuce_sent_scores": [
+        0.054,
+        0.0601,
+        0.0246,
+        0.0272
+      ],
+      "finguard_lettuce_sent_scores": [
+        0.054
+      ]
+    },
+    {
+      "query_id": "financebench_id_01226",
+      "company": "3M",
+      "baseline_lettuce_sent_scores": [
+        0.6705,
+        0.0164,
+        0.0136,
+        0.0177,
+        0.1668
+      ],
+      "finguard_lettuce_sent_scores": [
+        0.9874
+      ]
+    },
+    {
+      "query_id": "financebench_id_04209",
+      "company": "Costco",
+      "baseline_lettuce_sent_scores": [
+        0.648,
+        0.563,
+        0.6598,
+        0.1586,
+        0.448,
+        0.1666
+      ],
+      "finguard_lettuce_sent_scores": [
+        0.648,
+        0.563,
+        0.2484,
+        0.1,
+        0.028,
+        0.0655
+      ]
+    },
+    {
+      "query_id": "financebench_id_01930",
+      "company": "Amcor",
+      "baseline_lettuce_sent_scores": [
+        0.468,
+        0.8634,
+        0.9581,
+        0.898,
+        0.2766
+      ],
+      "finguard_lettuce_sent_scores": [
+        0.9732
+      ]
+    },
+    {
+      "query_id": "financebench_id_00499",
+      "company": "3M",
+      "baseline_lettuce_sent_scores": [
+        0.8895,
+        0.2479,
+        0.1914,
+        0.9586,
+        0.1617
+      ],
+      "finguard_lettuce_sent_scores": [
+        0.8895,
+        0.2479
+      ]
+    },
+    {
+      "query_id": "financebench_id_08135",
+      "company": "Amazon",
+      "baseline_lettuce_sent_scores": [
+        0.9724,
+        0.9002,
+        0.928,
+        0.2623,
+        0.0255
+      ],
+      "finguard_lettuce_sent_scores": [
+        0.9758,
+        0.5786
+      ]
+    },
+    {
+      "query_id": "financebench_id_01911",
+      "company": "MGM Resorts",
+      "baseline_lettuce_sent_scores": [
+        0.7522,
+        0.0791,
+        0.8242,
+        0.2508,
+        0.0155,
+        0.0028
+      ],
+      "finguard_lettuce_sent_scores": [
+        0.9766
+      ]
+    },
+    {
+      "query_id": "financebench_id_01279",
+      "company": "AMD",
+      "baseline_lettuce_sent_scores": [
+        0.5611,
+        0.1754,
+        0.6615,
+        0.7098,
+        0.0889
+      ],
+      "finguard_lettuce_sent_scores": [
+        0.9643
+      ]
+    },
+    {
+      "query_id": "financebench_id_03471",
+      "company": "General Mills",
+      "baseline_lettuce_sent_scores": [
+        0.8687,
+        0.8908,
+        0.9603,
+        0.8537,
+        0.8135,
+        0.6161
+      ],
+      "finguard_lettuce_sent_scores": [
+        0.8687,
+        0.8908,
+        0.9603,
+        0.8537,
+        0.8135,
+        0.6161
+      ]
+    },
+    {
+      "query_id": "financebench_id_01491",
+      "company": "Johnson & Johnson",
+      "baseline_lettuce_sent_scores": [
+        0.0609,
+        0.0025,
+        0.0115,
+        0.0031,
+        0.001,
+        0.4204
+      ],
+      "finguard_lettuce_sent_scores": [
+        0.0609,
+        0.0025,
+        0.0115,
+        0.0031,
+        0.001,
+        0.4204
+      ]
+    },
+    {
+      "query_id": "financebench_id_00941",
+      "company": "3M",
+      "baseline_lettuce_sent_scores": [
+        0.4769,
+        0.0081,
+        0.0008,
+        0.0008,
+        0.6649
+      ],
+      "finguard_lettuce_sent_scores": [
+        0.4769,
+        0.0081,
+        0.0008,
+        0.0008,
+        0.6649
+      ]
+    },
+    {
+      "query_id": "financebench_id_04417",
+      "company": "Best Buy",
+      "baseline_lettuce_sent_scores": [
+        0.9543,
+        0.6367,
+        0.6193,
+        0.1311
+      ],
+      "finguard_lettuce_sent_scores": [
+        0.9543,
+        0.6367,
+        0.4655,
+        0.0545
+      ]
+    },
+    {
+      "query_id": "financebench_id_01865",
+      "company": "3M",
+      "baseline_lettuce_sent_scores": [
+        0.8808,
+        0.0253,
+        0.1105,
+        0.2138
+      ],
+      "finguard_lettuce_sent_scores": [
+        0.8808,
+        0.0253,
+        0.1105,
+        0.2138
+      ]
+    }
+  ]
+}

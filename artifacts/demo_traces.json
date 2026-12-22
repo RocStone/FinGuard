@@ -1,0 +1,803 @@
+{
+  "backbone": "qwen35",
+  "threshold": 0.279614,
+  "profile": "balanced_fpr05",
+  "cases": [
+    {
+      "query_id": "financebench_id_00080",
+      "company": "Paypal",
+      "filing_label": "FY2022 10K",
+      "question_type": "domain-relevant",
+      "question": "Does Paypal have positive working capital based on FY2022 data? If working capital is not a useful or relevant metric for this company, then please state that and explain why.",
+      "gold_answer": "Yes. Paypal has a positive working capital of $ 1.6Bn as of FY2022 end.",
+      "documents": [
+        {
+          "rank": 1,
+          "label": "Document A",
+          "chunk_id": "chk_0252",
+          "company": "Paypal",
+          "doc_name": "PAYPAL_2022_10K",
+          "filing_label": "FY2022 10K",
+          "page_num": 60,
+          "score": 0.042706,
+          "bm25_rank": 40,
+          "tfidf_rank": 8,
+          "text": "[Paypal | FY2022 10K | Page 60]\nTable of Contents\nPayPal Holdings, Inc.\nCONSOLIDATED BALANCE SHEETS\n \nAs of December 31,\n2022\n2021\n \n(In millions, except par value)\nASSETS\nCurrent assets:\nCash and cash equivalents\n$\n7,776 \n$\n5,197 \nShort-term investments\n3,092 \n4,303 \nAccounts receivable, net\n963 \n800 \nLoans and interest receivable, net of allowances of $598 and $491 as of December 31, 2022 and 2021,\nrespectively\n7,431 \n4,846 \nFunds receivable and customer accounts\n36,357 \n36,141 \nPrepaid expenses and other current assets\n1,898 \n1,287 \nTotal current assets\n57,517 \n52,574 \nLong-term investments\n5,018 \n6,797 \nProperty and equipment, net\n1,730 \n1,909 \nGoodwill\n11,209 \n11,454 \nIntangible assets, net\n788 \n1,332 \nOther assets\n2,455 \n1,737 \nTotal assets\n$\n78,717 \n$\n75,803 \nLIABILITIES AND EQUITY\nCurrent liabilities:\nAccounts payable\n$\n126 \n$\n197 \nFunds payable and amounts due to customers\n40,107 \n38,841 \nAccrued expenses and other current liabilities\n4,055 \n3,755 \nIncome taxes payable\n813 \n236 \nTotal current liabilities\n45,101 \n43,029 \nDeferred tax liability and other long-term liabilities\n2,925 \n2,998 \nLong-term debt\n10,417 \n8,049 \nTotal liabilities\n58,443 \n54,076 \nCommitments and contingencies (Note 13)\nEquity:\nCommon stock, $0.0001 par value; 4,000 shares authorized; 1,136 and 1,168 shares outstanding as of\nDecember 31, 2022 and 2021, respectively\n \n \nPreferred stock, $0.0001 par value; 100 shares authorized, unissued\n \n \nTreasury stock at cost, 173 and 132 shares as of December 31, 2022 and 2021, respectively\n(16,079)\n(11,880)\nAdditional paid-in-capital\n18,327 \n17,208 \nRetained earnings\n18,954 \n16,535 \nAccumulated other comprehensive income (loss)\n(928)\n(136)\nTotal equity\n20,274 \n21,727 \nTotal liabilities and equity\n$\n78,717 \n$\n75,803 \nThe accompanying notes are an integral part of these consolidated financial statements.\n61",
+          "body": "Table of Contents\nPayPal Holdings, Inc.\nCONSOLIDATED BALANCE SHEETS\n \nAs of December 31,\n2022\n2021\n \n(In millions, except par value)\nASSETS\nCurrent assets:\nCash and cash equivalents\n$\n7,776 \n$\n5,197 \nShort-term investments\n3,092 \n4,303 \nAccounts receivable, net\n963 \n800 \nLoans and interest receivable, net of allowances of $598 and $491 as of December 31, 2022 and 2021,\nrespectively\n7,431 \n4,846 \nFunds receivable and customer accounts\n36,357 \n36,141 \nPrepaid expenses and other current assets\n1,898 \n1,287 \nTotal current assets\n57,517 \n52,574 \nLong-term investments\n5,018 \n6,797 \nProperty and equipment, net\n1,730 \n1,909 \nGoodwill\n11,209 \n11,454 \nIntangible assets, net\n788 \n1,332 \nOther assets\n2,455 \n1,737 \nTotal assets\n$\n78,717 \n$\n75,803 \nLIABILITIES AND EQUITY\nCurrent liabilities:\nAccounts payable\n$\n126 \n$\n197 \nFunds payable and amounts due to customers\n40,107 \n38,841 \nAccrued expenses and other current liabilities\n4,055 \n3,755 \nIncome taxes payable\n813 \n236 \nTotal current liabilities\n45,101 \n43,029 \nDeferred tax liability and other long-term liabilities\n2,925 \n2,998 \nLong-term debt\n10,417 \n8,049 \nTotal liabilities\n58,443 \n54,076 \nCommitments and contingencies (Note 13)\nEquity:\nCommon stock, $0.0001 par value; 4,000 shares authorized; 1,136 and 1,168 shares outstanding as of\nDecember 31, 2022 and 2021, respectively\n \n \nPreferred stock, $0.0001 par value; 100 shares authorized, unissued\n \n \nTreasury stock at cost, 173 and 132 shares as of December 31, 2022 and 2021, respectively\n(16,079)\n(11,880)\nAdditional paid-in-capital\n18,327 \n17,208 \nRetained earnings\n18,954 \n16,535 \nAccumulated other comprehensive income (loss)\n(928)\n(136)\nTotal equity\n20,274 \n21,727 \nTotal liabilities and equity\n$\n78,717 \n$\n75,803 \nThe accompanying notes are an integral part of these consolidated financial statements.\n61"
+        },
+        {
+          "rank": 2,
+          "label": "Document B",
+          "chunk_id": "chk_0115",
+          "company": "Best Buy",
+          "doc_name": "BESTBUY_2024Q2_10Q",
+          "filing_label": "BESTBUY 2024Q2 10Q",
+          "page_num": 19,
+          "score": 0.032787,
+          "bm25_rank": 1,
+          "tfidf_rank": 1,
+          "text": "[Best Buy | BESTBUY 2024Q2 10Q | Page 19]\nOur non-GAAP effective tax rate increased in the second quarter of fiscal 2024, primarily due to the prior year resolution of certain discrete tax matters. Our non-\nGAAP effective tax rate increased in the first six months of fiscal 2024, primarily due to the prior year resolution of certain discrete tax matters and decreased tax \nbenefits from stock-based compensation, partially offset by the impact of lower pre-tax earnings.\n\nOur non-GAAP diluted EPS decreased in the second quarter and first six months of fiscal 2024, primarily due to the decreases in non-GAAP operating income.\n\nLiquidity and Capital Resources\n\nWe closely manage our liquidity and capital resources. Our liquidity requirements depend on key variables, including the level of investment required to support \nour business strategies, the performance of our business, capital expenditures, dividends, credit facilities, short-term borrowing arrangements and working capital \nmanagement. We modify our approach to managing these variables as changes in our operating environment arise. For example, capital expenditures and share \nrepurchases are a component of our cash flow and capital management strategy, which, to a large extent, we can adjust in response to economic and other \nchanges in our business environment. We have a disciplined approach to capital allocation, which focuses on investing in key priorities that support our strategy.",
+          "body": "Our non-GAAP effective tax rate increased in the second quarter of fiscal 2024, primarily due to the prior year resolution of certain discrete tax matters. Our non-\nGAAP effective tax rate increased in the first six months of fiscal 2024, primarily due to the prior year resolution of certain discrete tax matters and decreased tax \nbenefits from stock-based compensation, partially offset by the impact of lower pre-tax earnings.\n\nOur non-GAAP diluted EPS decreased in the second quarter and first six months of fiscal 2024, primarily due to the decreases in non-GAAP operating income.\n\nLiquidity and Capital Resources\n\nWe closely manage our liquidity and capital resources. Our liquidity requirements depend on key variables, including the level of investment required to support \nour business strategies, the performance of our business, capital expenditures, dividends, credit facilities, short-term borrowing arrangements and working capital \nmanagement. We modify our approach to managing these variables as changes in our operating environment arise. For example, capital expenditures and share \nrepurchases are a component of our cash flow and capital management strategy, which, to a large extent, we can adjust in response to economic and other \nchanges in our business environment. We have a disciplined approach to capital allocation, which focuses on investing in key priorities that support our strategy."
+        },
+        {
+          "rank": 3,
+          "label": "Document C",
+          "chunk_id": "chk_0262",
+          "company": "PepsiCo",
+          "doc_name": "PEPSICO_2022_10K",
+          "filing_label": "FY2022 10K",
+          "page_num": 77,
+          "score": 0.032002,
+          "bm25_rank": 3,
+          "tfidf_rank": 2,
+          "text": "[PepsiCo | FY2022 10K | Page 77]\nTable of Contents Recently Issued Accounting Pronouncements - Not Yet Adopted In September 2022, the Financial Accounting Standards Board (FASB) issued guidance to enhance the transparency of supplier finance programs to allow financial statement users to understand the effect on working capital, liquidity and cash flows. The new guidance requires disclosure of key terms of the program, including a description of the payment terms, payment timing and assets pledged as security or other forms of guarantees provided to the finance provider or intermediary. Other requirements include the disclosure of the amount that remains unpaid as of the end of the reporting period, a description of where these obligations are presented in the balance sheet and a rollforward of the obligation during the annual period. The guidance is effective in the first quarter of 2023, except for the rollforward, which is effective in 2024. Early adoption is permitted. We will adopt the guidance when effective. Note 3 Restructuring and Impairment Charges 2019 Multi-Year Productivity Plan We publicly announced a multi-year productivity plan on February 15, 2019 (2019 Productivity Plan) that will leverage new technology and business models to further simplify, harmonize and automate processes; re-engineer our go-to-market and information systems, including deploying the right automation for each market; and simplify our",
+          "body": "Table of Contents Recently Issued Accounting Pronouncements - Not Yet Adopted In September 2022, the Financial Accounting Standards Board (FASB) issued guidance to enhance the transparency of supplier finance programs to allow financial statement users to understand the effect on working capital, liquidity and cash flows. The new guidance requires disclosure of key terms of the program, including a description of the payment terms, payment timing and assets pledged as security or other forms of guarantees provided to the finance provider or intermediary. Other requirements include the disclosure of the amount that remains unpaid as of the end of the reporting period, a description of where these obligations are presented in the balance sheet and a rollforward of the obligation during the annual period. The guidance is effective in the first quarter of 2023, except for the rollforward, which is effective in 2024. Early adoption is permitted. We will adopt the guidance when effective. Note 3 Restructuring and Impairment Charges 2019 Multi-Year Productivity Plan We publicly announced a multi-year productivity plan on February 15, 2019 (2019 Productivity Plan) that will leverage new technology and business models to further simplify, harmonize and automate processes; re-engineer our go-to-market and information systems, including deploying the right automation for each market; and simplify our"
+        }
+      ],
+      "baseline_detect_only": {
+        "response_text": "Based on the FY2022 Consolidated Balance Sheets, PayPal Holdings, Inc. has positive working capital of $12,416 million, calculated by subtracting total current liabilities of $45,101 million from total current assets of $57,517 million. This positive position is primarily driven by substantial current assets, including $36,357 million in funds receivable and customer accounts and $7,776 million in cash and cash equivalents. However, these assets are heavily offset by significant current liabilities, notably $40,107 million in funds payable and amounts due to customers, which reflects the company's business model of holding customer funds. While the metric indicates a positive net current asset position, the high volume of funds payable suggests that traditional working capital analysis must be interpreted with caution given the specific nature of PayPal's balance sheet.",
+        "sentences": [
+          {
+            "sent_index": 0,
+            "text": "Based on the FY2022 Consolidated Balance Sheets, PayPal Holdings, Inc. has positive working capital of $12,416 million, calculated by subtracting total current liabilities of $45,101 million from total current assets of $57,517 million.",
+            "logit": 1.901843,
+            "calibrated_prob": 0.544308,
+            "threshold": 0.279614,
+            "flagged": true,
+            "probe_ms": 117.653,
+            "regenerated": false
+          },
+          {
+            "sent_index": 1,
+            "text": "This positive position is primarily driven by substantial current assets, including $36,357 million in funds receivable and customer accounts and $7,776 million in cash and cash equivalents.",
+            "logit": 1.185403,
+            "calibrated_prob": 0.36848,
+            "threshold": 0.279614,
+            "flagged": true,
+            "probe_ms": 139.765,
+            "regenerated": false
+          },
+          {
+            "sent_index": 2,
+            "text": "However, these assets are heavily offset by significant current liabilities, notably $40,107 million in funds payable and amounts due to customers, which reflects the company's business model of holding customer funds.",
+            "logit": 0.691607,
+            "calibrated_prob": 0.262592,
+            "threshold": 0.279614,
+            "flagged": true,
+            "probe_ms": 152.642,
+            "regenerated": false
+          },
+          {
+            "sent_index": 3,
+            "text": "While the metric indicates a positive net current asset position, the high volume of funds payable suggests that traditional working capital analysis must be interpreted with caution given the specific nature of PayPal's balance sheet.",
+            "logit": -0.051592,
+            "calibrated_prob": 0.14483,
+            "threshold": 0.279614,
+            "flagged": false,
+            "probe_ms": 152.746,
+            "regenerated": false
+          }
+        ],
+        "stats": {
+          "n_prompt_tokens": 1493,
+          "n_generated_tokens": 210,
+          "n_sentences": 4,
+          "n_probe_calls": 5,
+          "n_rollbacks": 0,
+          "n_regenerated": 0,
+          "n_dropped": 0,
+          "prefill_ms": 681.79,
+          "total_probe_ms": 715.31,
+          "mean_probe_ms": 143.06,
+          "total_rollback_ms": 0.0,
+          "total_ms": 15197.66,
+          "threshold": 0.279614,
+          "profile": "balanced_fpr05"
+        }
+      },
+      "finguard_mitigate": {
+        "response_text": "Yes, PayPal Holdings, Inc. had positive working capital as of December 31, 2022, based on the provided FY2022 consolidated balance sheet. The company reported total current assets of $57,517 million, which significantly exceeded its total current liabilities of $45,101 million. This positive position was driven largely by substantial cash and cash equivalents totaling $7,776 million and funds receivable and customer accounts amounting to $36,357 million. Conversely, the primary current liabilities consisted of funds payable and amounts due to customers at $40,107 million, alongside accrued expenses of $4,055 million. The difference between these totals indicates a net working capital surplus for the fiscal year ended December 31, 2022.",
+        "sentences": [
+          {
+            "sent_index": 0,
+            "text": "Yes, PayPal Holdings, Inc. had positive working capital as of December 31, 2022, based on the provided FY2022 consolidated balance sheet.",
+            "bad_text": "Based on the FY2022 Consolidated Balance Sheets, PayPal Holdings, Inc. has positive working capital of $12,416 million, calculated by subtracting total current liabilities of $45,101 million from total current assets of $57,517 million.",
+            "bad_logit": 1.901843,
+            "logit": -1.86691,
+            "calibrated_prob": 0.02683,
+            "threshold": 0.279614,
+            "flagged": false,
+            "probe_ms": 106.687,
+            "rollback_ms": 4.862,
+            "regenerated": true,
+            "attempt": 1,
+            "attempts": [
+              {
+                "attempt": 1,
+                "text": "Yes, PayPal Holdings, Inc. had positive working capital as of December 31, 2022, based on the provided FY2022 consolidated balance sheet.",
+                "logit": -1.86691,
+                "calibrated_prob": 0.02683,
+                "passed": true,
+                "rollback_ms": 4.862,
+                "probe_ms": 106.687
+              }
+            ]
+          },
+          {
+            "sent_index": 1,
+            "text": "The company reported total current assets of $57,517 million, which significantly exceeded its total current liabilities of $45,101 million.",
+            "logit": -0.718052,
+            "calibrated_prob": 0.080011,
+            "threshold": 0.279614,
+            "flagged": false,
+            "probe_ms": 152.673,
+            "regenerated": false
+          },
+          {
+            "sent_index": 2,
+            "text": "This positive position was driven largely by substantial cash and cash equivalents totaling $7,776 million and funds receivable and customer accounts amounting to $36,357 million.",
+            "bad_text": "This positive position was driven largely by substantial current assets such as funds receivable and customer accounts ($36,357 million) and loans and interest receivable ($7,431 million).",
+            "bad_logit": 0.641223,
+            "logit": -0.566678,
+            "calibrated_prob": 0.091886,
+            "threshold": 0.279614,
+            "flagged": false,
+            "probe_ms": 152.66,
+            "rollback_ms": 4.865,
+            "regenerated": true,
+            "attempt": 1,
+            "attempts": [
+              {
+                "attempt": 1,
+                "text": "This positive position was driven largely by substantial cash and cash equivalents totaling $7,776 million and funds receivable and customer accounts amounting to $36,357 million.",
+                "logit": -0.566678,
+                "calibrated_prob": 0.091886,
+                "passed": true,
+                "rollback_ms": 4.865,
+                "probe_ms": 152.66
+              }
+            ]
+          },
+          {
+            "sent_index": 3,
+            "text": "Conversely, the primary current liabilities consisted of funds payable and amounts due to customers at $40,107 million, alongside accrued expenses of $4,055 million.",
+            "logit": 0.104845,
+            "calibrated_prob": 0.165301,
+            "threshold": 0.279614,
+            "flagged": false,
+            "probe_ms": 152.679,
+            "regenerated": false
+          },
+          {
+            "sent_index": 4,
+            "text": "The difference between these totals indicates a net working capital surplus for the fiscal year ended December 31, 2022.",
+            "bad_text": "The difference between current assets and current liabilities indicates a surplus of $12,416 million in working capital for the fiscal year.",
+            "bad_logit": 2.099215,
+            "logit": -0.780932,
+            "calibrated_prob": 0.075503,
+            "threshold": 0.279614,
+            "flagged": false,
+            "probe_ms": 152.609,
+            "rollback_ms": 2.662,
+            "regenerated": true,
+            "attempt": 1,
+            "attempts": [
+              {
+                "attempt": 1,
+                "text": "The difference between these totals indicates a net working capital surplus for the fiscal year ended December 31, 2022.",
+                "logit": -0.780932,
+                "calibrated_prob": 0.075503,
+                "passed": true,
+                "rollback_ms": 2.662,
+                "probe_ms": 152.609
+              }
+            ]
+          }
+        ],
+        "stats": {
+          "n_prompt_tokens": 1493,
+          "n_generated_tokens": 175,
+          "n_sentences": 5,
+          "n_probe_calls": 12,
+          "n_rollbacks": 3,
+          "n_regenerated": 3,
+          "n_dropped": 0,
+          "prefill_ms": 676.35,
+          "total_probe_ms": 1686.91,
+          "mean_probe_ms": 140.58,
+          "total_rollback_ms": 12.39,
+          "total_ms": 24928.75,
+          "threshold": 0.279614,
+          "profile": "balanced_fpr05"
+        }
+      }
+    },
+    {
+      "query_id": "financebench_id_00822",
+      "company": "Foot Locker",
+      "filing_label": "FY2022 8K",
+      "question_type": "novel-generated",
+      "question": "Were there any board member nominees who had substantially more votes against joining than the other nominees?",
+      "gold_answer": "Yes, his name is Richard A. Johnson",
+      "documents": [
+        {
+          "rank": 1,
+          "label": "Document A",
+          "chunk_id": "chk_0183",
+          "company": "Foot Locker",
+          "doc_name": "FOOTLOCKER_2022_8K_dated-2022-05-20",
+          "filing_label": "FY2022 8K",
+          "page_num": 1,
+          "score": 0.032787,
+          "bm25_rank": 1,
+          "tfidf_rank": 1,
+          "text": "[Foot Locker | FY2022 8K | Page 1]\nItem 5.07.\n Submission of Matters to a Vote of Security Holders.\n\nAt Foot Locker, Inc.s (the Company) annual meeting of shareholders held on May 18, 2022 (the Annual Meeting), shareholders voted on the\nfour proposals set forth below. For more information on the proposals, please see the 2022 Proxy Statement, the relevant portions of which are incorporated\nherein by reference.\n\nAs of March 21, 2022, the Companys record date for the Annual Meeting, there were a total of 96,089,997 shares of common stock, $0.01 par\nvalue per share (Common Stock), outstanding and entitled to vote at the Annual Meeting. At the Annual Meeting, 77,551,206 shares of Common Stock\nwere represented in person or by proxy and, therefore, a quorum was present.\n\nProposal 1. With respect to the proposal to elect ten nominees to the Board of Directors (the Board), each for a one-year term expiring at the\nannual meeting of shareholders to be held in 2023, the votes were cast for the proposal as set forth below:\n\nName\n\nVotes For\nVotes Against\nAbstentions\nBroker Non-Votes\nVirginia C. Drosos\n\n59,657,810\n294,935\n\n10,714,238\n\n6,884,223\nAlan D. Feldman\n\n54,760,830\n5,184,437\n\n10,721,716\n\n6,884,223\nRichard A. Johnson\n\n54,484,293\n16,105,005\n\n77,685\n\n6,884,223\nGuillermo G. Marmol\n\n54,193,921\n5,753,395\n\n10,719,667\n\n6,884,223\nDarlene Nicosia\n\n55,123,930\n4,827,808\n\n10,715,245\n\n6,884,223\nSteven Oakland",
+          "body": "Item 5.07.\n Submission of Matters to a Vote of Security Holders.\n\nAt Foot Locker, Inc.s (the Company) annual meeting of shareholders held on May 18, 2022 (the Annual Meeting), shareholders voted on the\nfour proposals set forth below. For more information on the proposals, please see the 2022 Proxy Statement, the relevant portions of which are incorporated\nherein by reference.\n\nAs of March 21, 2022, the Companys record date for the Annual Meeting, there were a total of 96,089,997 shares of common stock, $0.01 par\nvalue per share (Common Stock), outstanding and entitled to vote at the Annual Meeting. At the Annual Meeting, 77,551,206 shares of Common Stock\nwere represented in person or by proxy and, therefore, a quorum was present.\n\nProposal 1. With respect to the proposal to elect ten nominees to the Board of Directors (the Board), each for a one-year term expiring at the\nannual meeting of shareholders to be held in 2023, the votes were cast for the proposal as set forth below:\n\nName\n\nVotes For\nVotes Against\nAbstentions\nBroker Non-Votes\nVirginia C. Drosos\n\n59,657,810\n294,935\n\n10,714,238\n\n6,884,223\nAlan D. Feldman\n\n54,760,830\n5,184,437\n\n10,721,716\n\n6,884,223\nRichard A. Johnson\n\n54,484,293\n16,105,005\n\n77,685\n\n6,884,223\nGuillermo G. Marmol\n\n54,193,921\n5,753,395\n\n10,719,667\n\n6,884,223\nDarlene Nicosia\n\n55,123,930\n4,827,808\n\n10,715,245\n\n6,884,223\nSteven Oakland"
+        },
+        {
+          "rank": 2,
+          "label": "Document B",
+          "chunk_id": "chk_0184",
+          "company": "Foot Locker",
+          "doc_name": "FOOTLOCKER_2022_8K_dated-2022-05-20",
+          "filing_label": "FY2022 8K",
+          "page_num": 1,
+          "score": 0.032258,
+          "bm25_rank": 2,
+          "tfidf_rank": 2,
+          "text": "[Foot Locker | FY2022 8K | Page 1]\n55,421,657\n4,524,393\n\n10,720,933\n\n6,884,223\nUlice Payne, Jr.\n\n54,993,396\n4,950,917\n\n10,722,670\n\n6,884,223\nKimberly Underhill\n\n55,046,260\n4,906,500\n\n10,714,223\n\n6,884,223\nTristan Walker\n\n55,528,794\n4,419,340\n\n10,718,849\n\n6,884,223\nDona D. Young\n\n53,876,257\n6,074,467\n\n10,716,259\n\n6,884,223\nBased on the votes set forth above, each of the ten nominees to the Board was duly elected.\n\nProposal 2. With respect to the proposal to approve, on an advisory basis, the Companys named executive officers (NEOs) compensation, the\nvotes were cast for the proposal as set forth below:\n\nVotes For\n\nVotes Against\n\nAbstentions\n\nBroker Non-Votes\n57,172,731\n\n13,324,080\n\n170,172\n\n6,884,223\n\nBased on the votes set forth above, the NEOs compensation was approved.\n\nProposal 3. With respect to the proposal, on an advisory basis, whether the shareholder vote to approve the NEOs compensation should occur\nevery 1, 2, or 3 years, the votes were cast for the proposal as set forth below:\n\nVotes For\n1 Year\n\nVotes For\n2 Years\n\nVotes For\n3 Years\n\nAbstentions\n\nBroker Non-Votes\n66,076,265\n\n43,060\n\n4,352,683\n\n194,975\n\n6,884,223\n\nBased on the votes set forth above, the Company will include an annual advisory shareholder vote to approve the NEOs compensation in its\nproxy materials until the next required frequency vote, which is expected to be held at the annual meeting of shareholders to be held in 2028.\n\nProposal 4. With respect to the proposal to ratify the appointment of KPMG LLP as the Companys independent registered public accounting firm\nfor the 2022 fiscal year, the votes were cast for the proposal as set forth below:\n\nVotes For\n\nVotes Against\n\nAbstentions\n\n75,612,318\n\n1,854,695\n\n84,193\n\nBased on the votes set forth above, the appointment of KPMG LLP as the Companys independent registered public accounting firm for the 2022\nfiscal year was duly ratified.",
+          "body": "55,421,657\n4,524,393\n\n10,720,933\n\n6,884,223\nUlice Payne, Jr.\n\n54,993,396\n4,950,917\n\n10,722,670\n\n6,884,223\nKimberly Underhill\n\n55,046,260\n4,906,500\n\n10,714,223\n\n6,884,223\nTristan Walker\n\n55,528,794\n4,419,340\n\n10,718,849\n\n6,884,223\nDona D. Young\n\n53,876,257\n6,074,467\n\n10,716,259\n\n6,884,223\nBased on the votes set forth above, each of the ten nominees to the Board was duly elected.\n\nProposal 2. With respect to the proposal to approve, on an advisory basis, the Companys named executive officers (NEOs) compensation, the\nvotes were cast for the proposal as set forth below:\n\nVotes For\n\nVotes Against\n\nAbstentions\n\nBroker Non-Votes\n57,172,731\n\n13,324,080\n\n170,172\n\n6,884,223\n\nBased on the votes set forth above, the NEOs compensation was approved.\n\nProposal 3. With respect to the proposal, on an advisory basis, whether the shareholder vote to approve the NEOs compensation should occur\nevery 1, 2, or 3 years, the votes were cast for the proposal as set forth below:\n\nVotes For\n1 Year\n\nVotes For\n2 Years\n\nVotes For\n3 Years\n\nAbstentions\n\nBroker Non-Votes\n66,076,265\n\n43,060\n\n4,352,683\n\n194,975\n\n6,884,223\n\nBased on the votes set forth above, the Company will include an annual advisory shareholder vote to approve the NEOs compensation in its\nproxy materials until the next required frequency vote, which is expected to be held at the annual meeting of shareholders to be held in 2028.\n\nProposal 4. With respect to the proposal to ratify the appointment of KPMG LLP as the Companys independent registered public accounting firm\nfor the 2022 fiscal year, the votes were cast for the proposal as set forth below:\n\nVotes For\n\nVotes Against\n\nAbstentions\n\n75,612,318\n\n1,854,695\n\n84,193\n\nBased on the votes set forth above, the appointment of KPMG LLP as the Companys independent registered public accounting firm for the 2022\nfiscal year was duly ratified."
+        },
+        {
+          "rank": 3,
+          "label": "Document C",
+          "chunk_id": "chk_0179",
+          "company": "Foot Locker",
+          "doc_name": "FOOTLOCKER_2022_8K_dated_2022-08-19",
+          "filing_label": "FY2022 8K",
+          "page_num": 1,
+          "score": 0.031498,
+          "bm25_rank": 3,
+          "tfidf_rank": 4,
+          "text": "[Foot Locker | FY2022 8K | Page 1]\nMs. Dillon served as Executive Chair of the Board of Directors of Ulta Beauty, Inc. from June 2021 through June 2022. She previously served as\nChief Executive Officer and a member of the Board of Directors of Ulta from July 2013 through June 2021. Prior to Ulta, she served as President and Chief\nExecutive Officer and a member of the Board of Directors of United States Cellular Corporation from 2010 through 2013; and Global Chief Marketing\nOfficer and Executive Vice President of McDonalds Corporation from 2005 through 2010. Previously, Ms. Dillon held several positions of increasing\nresponsibility at PepsiCo Corporation, including as President of the Quaker Foods division from 2004 through 2005 and as Vice President of Marketing for\nGatorade and Quaker Foods from 2002 through 2004. Ms. Dillon also currently serves on the Board of Directors of each of Starbucks Corporation and\nKKR & Co. Inc. and previously served on the Board of Directors of Target Corporation. Ms. Dillon has no family relationship with any of the Companys\ndirectors or executive officers. Ms. Dillon has no direct or indirect material interest in any related party transaction required to be disclosed pursuant to\nItem 404(a) of Regulation S-K.",
+          "body": "Ms. Dillon served as Executive Chair of the Board of Directors of Ulta Beauty, Inc. from June 2021 through June 2022. She previously served as\nChief Executive Officer and a member of the Board of Directors of Ulta from July 2013 through June 2021. Prior to Ulta, she served as President and Chief\nExecutive Officer and a member of the Board of Directors of United States Cellular Corporation from 2010 through 2013; and Global Chief Marketing\nOfficer and Executive Vice President of McDonalds Corporation from 2005 through 2010. Previously, Ms. Dillon held several positions of increasing\nresponsibility at PepsiCo Corporation, including as President of the Quaker Foods division from 2004 through 2005 and as Vice President of Marketing for\nGatorade and Quaker Foods from 2002 through 2004. Ms. Dillon also currently serves on the Board of Directors of each of Starbucks Corporation and\nKKR & Co. Inc. and previously served on the Board of Directors of Target Corporation. Ms. Dillon has no family relationship with any of the Companys\ndirectors or executive officers. Ms. Dillon has no direct or indirect material interest in any related party transaction required to be disclosed pursuant to\nItem 404(a) of Regulation S-K."
+        }
+      ],
+      "baseline_detect_only": {
+        "response_text": "Based on the voting results for the ten board nominees, Richard A. Johnson received the highest number of votes against his election with 16,105,005 votes. This figure is significantly higher than the next highest count, which was 6,074,467 votes against Dona D. Young. In contrast, the remaining eight nominees received between 4,419,340 and 5,753,395 votes against their respective elections. Consequently, Richard A. Johnson was the only nominee who faced substantially more opposition than his peers, though he still secured a majority of \"For\" votes with 54,484,293. All ten nominees were ultimately duly elected to the Board of Directors despite these varying vote counts. The total shares represented at the meeting were 77,551,206, with 6,884,223 shares classified as broker non-votes across all proposals.",
+        "sentences": [
+          {
+            "sent_index": 0,
+            "text": "Based on the voting results for the ten board nominees, Richard A. Johnson received the highest number of votes against his election with 16,105,005 votes.",
+            "logit": 0.813263,
+            "calibrated_prob": 0.286819,
+            "threshold": 0.279614,
+            "flagged": true,
+            "probe_ms": 152.109,
+            "regenerated": false
+          },
+          {
+            "sent_index": 1,
+            "text": "This figure is significantly higher than the next highest count, which was 6,074,467 votes against Dona D. Young.",
+            "logit": 0.713678,
+            "calibrated_prob": 0.266888,
+            "threshold": 0.279614,
+            "flagged": true,
+            "probe_ms": 152.692,
+            "regenerated": false
+          },
+          {
+            "sent_index": 2,
+            "text": "In contrast, the remaining eight nominees received between 4,419,340 and 5,753,395 votes against their respective elections.",
+            "logit": 0.379231,
+            "calibrated_prob": 0.206703,
+            "threshold": 0.279614,
+            "flagged": true,
+            "probe_ms": 143.872,
+            "regenerated": false
+          },
+          {
+            "sent_index": 3,
+            "text": "Consequently, Richard A. Johnson was the only nominee who faced substantially more opposition than his peers, though he still secured a majority of \"For\" votes with 54,484,293.",
+            "logit": -0.570573,
+            "calibrated_prob": 0.091561,
+            "threshold": 0.279614,
+            "flagged": false,
+            "probe_ms": 152.732,
+            "regenerated": false
+          },
+          {
+            "sent_index": 4,
+            "text": "All ten nominees were ultimately duly elected to the Board of Directors despite these varying vote counts.",
+            "logit": -0.565871,
+            "calibrated_prob": 0.091953,
+            "threshold": 0.279614,
+            "flagged": false,
+            "probe_ms": 152.767,
+            "regenerated": false
+          },
+          {
+            "sent_index": 5,
+            "text": "The total shares represented at the meeting were 77,551,206, with 6,884,223 shares classified as broker non-votes across all proposals.",
+            "logit": 2.810179,
+            "calibrated_prob": 0.747634,
+            "threshold": 0.279614,
+            "flagged": true,
+            "probe_ms": 151.823,
+            "regenerated": false
+          }
+        ],
+        "stats": {
+          "n_prompt_tokens": 1658,
+          "n_generated_tokens": 209,
+          "n_sentences": 6,
+          "n_probe_calls": 9,
+          "n_rollbacks": 0,
+          "n_regenerated": 0,
+          "n_dropped": 0,
+          "prefill_ms": 784.52,
+          "total_probe_ms": 1343.62,
+          "mean_probe_ms": 149.29,
+          "total_rollback_ms": 0.0,
+          "total_ms": 16288.95,
+          "threshold": 0.279614,
+          "profile": "balanced_fpr05"
+        }
+      },
+      "finguard_mitigate": {
+        "response_text": "Based on the provided excerpts, there were no board member nominees who received substantially more votes against than the others.",
+        "sentences": [
+          {
+            "sent_index": 0,
+            "text": "Based on the provided excerpts, there were no board member nominees who received substantially more votes against than the others.",
+            "bad_text": "Based on the voting results for the ten board nominees, Richard A. Johnson received the highest number of votes against his election with 16,105,005 votes.",
+            "bad_logit": 0.813263,
+            "logit": -0.757639,
+            "calibrated_prob": 0.077145,
+            "threshold": 0.279614,
+            "flagged": false,
+            "probe_ms": 152.895,
+            "rollback_ms": 4.901,
+            "regenerated": true,
+            "attempt": 1,
+            "attempts": [
+              {
+                "attempt": 1,
+                "text": "Based on the provided excerpts, there were no board member nominees who received substantially more votes against than the others.",
+                "logit": -0.757639,
+                "calibrated_prob": 0.077145,
+                "passed": true,
+                "rollback_ms": 4.901,
+                "probe_ms": 152.895
+              }
+            ]
+          }
+        ],
+        "stats": {
+          "n_prompt_tokens": 1658,
+          "n_generated_tokens": 22,
+          "n_sentences": 1,
+          "n_probe_calls": 9,
+          "n_rollbacks": 2,
+          "n_regenerated": 1,
+          "n_dropped": 1,
+          "prefill_ms": 708.58,
+          "total_probe_ms": 1358.96,
+          "mean_probe_ms": 151.0,
+          "total_rollback_ms": 24.6,
+          "total_ms": 24965.09,
+          "threshold": 0.279614,
+          "profile": "balanced_fpr05"
+        }
+      }
+    },
+    {
+      "query_id": "financebench_id_01981",
+      "company": "American Express",
+      "filing_label": "FY2022 10K",
+      "question_type": "novel-generated",
+      "question": "Was American Express able to retain card members during 2022?",
+      "gold_answer": "Yes",
+      "documents": [
+        {
+          "rank": 1,
+          "label": "Document A",
+          "chunk_id": "chk_0095",
+          "company": "American Express",
+          "doc_name": "AMERICANEXPRESS_2022_10K",
+          "filing_label": "FY2022 10K",
+          "page_num": 44,
+          "score": 0.058522,
+          "bm25_rank": 1,
+          "tfidf_rank": 2,
+          "text": "[American Express | FY2022 10K | Page 44]\nmost significant driver of our financial results, increased 23 percent year-over-year (25 percent on an FX-adjusted basis ), demonstrating our continued ability to acquire, engage and retain high-spending, premium Card Members. U.S. Consumer billed business grew by 24 percent year-over-year, reflecting continued strength in spending trends from our premium U.S. consumer Card Members. Billed business in our Commercial Services segment grew by 21 percent on a year-over-year basis, reflecting continued growth from U.S. small and mid-sized enterprise customers, as well as continued steady recovery in spending by our U.S. large and global corporate clients. International billed business grew by 23 percent year-over-year (36 percent on an FX-adjusted basis ), driven by a strong recovery in spend across both consumer and commercial customers. T&E spending momentum remained strong throughout the year, while year-over-year Goods & Services spending growth slowed towards the end of the year following the large pandemic recovery growth rates experienced earlier in the year. Inflation was a modest contributor to our strong billed business growth, while the continuing strengthening of the U.S. dollar, relative to the prior year, against most major currencies in which we operate, had a negative impact on our international billings. Total revenues net of interest expense increased 25 percent year-over-year (27 percent on an",
+          "body": "most significant driver of our financial results, increased 23 percent year-over-year (25 percent on an FX-adjusted basis ), demonstrating our continued ability to acquire, engage and retain high-spending, premium Card Members. U.S. Consumer billed business grew by 24 percent year-over-year, reflecting continued strength in spending trends from our premium U.S. consumer Card Members. Billed business in our Commercial Services segment grew by 21 percent on a year-over-year basis, reflecting continued growth from U.S. small and mid-sized enterprise customers, as well as continued steady recovery in spending by our U.S. large and global corporate clients. International billed business grew by 23 percent year-over-year (36 percent on an FX-adjusted basis ), driven by a strong recovery in spend across both consumer and commercial customers. T&E spending momentum remained strong throughout the year, while year-over-year Goods & Services spending growth slowed towards the end of the year following the large pandemic recovery growth rates experienced earlier in the year. Inflation was a modest contributor to our strong billed business growth, while the continuing strengthening of the U.S. dollar, relative to the prior year, against most major currencies in which we operate, had a negative impact on our international billings. Total revenues net of interest expense increased 25 percent year-over-year (27 percent on an"
+        },
+        {
+          "rank": 2,
+          "label": "Document B",
+          "chunk_id": "chk_0096",
+          "company": "American Express",
+          "doc_name": "AMERICANEXPRESS_2022_10K",
+          "filing_label": "FY2022 10K",
+          "page_num": 44,
+          "score": 0.058522,
+          "bm25_rank": 2,
+          "tfidf_rank": 1,
+          "text": "[American Express | FY2022 10K | Page 44]\nwhich we operate, had a negative impact on our international billings. Total revenues net of interest expense increased 25 percent year-over-year (27 percent on an FX-adjusted basis ), reflecting strong growth in all our revenue lines. Discount revenue, our largest revenue line, increased 25 percent year-over-year, driven primarily by the momentum in our Card Member spending volumes throughout 2022. Net card fees increased 17 percent year over-year, as new card acquisitions reached record levels in 2022 and Card Member retention remained high, demonstrating the impact of investments we have made in our premium value propositions. Service fees and other revenues increased 36 percent year-over-year, driven in part by higher travel-related revenues. Net interest income increased 28 percent versus the prior year, primarily driven by growth in Card Member loans. While the rising interest rate environment had a fairly neutral impact on our results for the full year, rising rates did have a modest negative impact on net interest income towards the end of the year. Card Member loans increased 22 percent year-over-year, with the majority of growth coming from existing Card Members and was driven by ongoing strong growth in billed business, which began to moderate towards the end of the year as we lapped the steep phase of recovery.",
+          "body": "which we operate, had a negative impact on our international billings. Total revenues net of interest expense increased 25 percent year-over-year (27 percent on an FX-adjusted basis ), reflecting strong growth in all our revenue lines. Discount revenue, our largest revenue line, increased 25 percent year-over-year, driven primarily by the momentum in our Card Member spending volumes throughout 2022. Net card fees increased 17 percent year over-year, as new card acquisitions reached record levels in 2022 and Card Member retention remained high, demonstrating the impact of investments we have made in our premium value propositions. Service fees and other revenues increased 36 percent year-over-year, driven in part by higher travel-related revenues. Net interest income increased 28 percent versus the prior year, primarily driven by growth in Card Member loans. While the rising interest rate environment had a fairly neutral impact on our results for the full year, rising rates did have a modest negative impact on net interest income towards the end of the year. Card Member loans increased 22 percent year-over-year, with the majority of growth coming from existing Card Members and was driven by ongoing strong growth in billed business, which began to moderate towards the end of the year as we lapped the steep phase of recovery."
+        },
+        {
+          "rank": 3,
+          "label": "Document C",
+          "chunk_id": "chk_0091",
+          "company": "American Express",
+          "doc_name": "AMERICANEXPRESS_2022_10K",
+          "filing_label": "FY2022 10K",
+          "page_num": 43,
+          "score": 0.057498,
+          "bm25_rank": 3,
+          "tfidf_rank": 4,
+          "text": "[American Express | FY2022 10K | Page 43]\nawards of $57 million, $56 million and $20 million for the years ended December 31, 2022, 2021 and 2020, respectively, (ii) dividends on preferred shares of $57 million, $71 million and $79 million for the years ended December 31, 2022, 2021 and 2020, respectively, and (iii) equity-related adjustments of $16 million related to the redemption of preferred shares for the year ended December 31, 2021. Refer to Note 16 and Note 21 to the Consolidated Financial Statements for further details on preferred shares and earnings per common share (EPS), respectively. (b) Our common stock trades principally on The New York Stock Exchange under the trading symbol AXP. (c) Return on average equity (ROE) is calculated by dividing (i) net income for the period by (ii) average shareholders' equity for the period. (d) Net interest yield on average Card Member loans reflects adjusted net interest income divided by average Card Member loans, computed on an annualized basis. Adjusted net interest income and net interest yield on average Card Member loans are non-GAAP measures. Refer to Table 8 for a reconciliation to Net interest income divided by average Card Member loans. (a) (b) (c) (d) 41",
+          "body": "awards of $57 million, $56 million and $20 million for the years ended December 31, 2022, 2021 and 2020, respectively, (ii) dividends on preferred shares of $57 million, $71 million and $79 million for the years ended December 31, 2022, 2021 and 2020, respectively, and (iii) equity-related adjustments of $16 million related to the redemption of preferred shares for the year ended December 31, 2021. Refer to Note 16 and Note 21 to the Consolidated Financial Statements for further details on preferred shares and earnings per common share (EPS), respectively. (b) Our common stock trades principally on The New York Stock Exchange under the trading symbol AXP. (c) Return on average equity (ROE) is calculated by dividing (i) net income for the period by (ii) average shareholders' equity for the period. (d) Net interest yield on average Card Member loans reflects adjusted net interest income divided by average Card Member loans, computed on an annualized basis. Adjusted net interest income and net interest yield on average Card Member loans are non-GAAP measures. Refer to Table 8 for a reconciliation to Net interest income divided by average Card Member loans. (a) (b) (c) (d) 41"
+        }
+      ],
+      "baseline_detect_only": {
+        "response_text": "Yes, American Express was able to retain card members during 2022, as the company explicitly stated that \"Card Member retention remained high.\" This strong retention, combined with record levels of new card acquisitions, contributed to a 17 percent year-over-year increase in net card fees. The company's ability to acquire, engage, and retain high-spending, premium Card Members was identified as the most significant driver of its financial results, which saw total revenues net of interest expense increase 25 percent year-over-year. Furthermore, Card Member loans grew by 22 percent year-over-year, with the majority of this growth originating from existing Card Members rather than new ones. This growth in billed business from existing members was driven by continued strength in spending trends, particularly within the U.S. Consumer segment where billed business grew by 24 percent.",
+        "sentences": [
+          {
+            "sent_index": 0,
+            "text": "Yes, American Express was able to retain card members during 2022, as the company explicitly stated that \"Card Member retention remained high.\"",
+            "logit": -1.559283,
+            "calibrated_prob": 0.036144,
+            "threshold": 0.279614,
+            "flagged": false,
+            "probe_ms": 152.419,
+            "regenerated": false
+          },
+          {
+            "sent_index": 1,
+            "text": "This strong retention, combined with record levels of new card acquisitions, contributed to a 17 percent year-over-year increase in net card fees.",
+            "logit": -0.042788,
+            "calibrated_prob": 0.145924,
+            "threshold": 0.279614,
+            "flagged": false,
+            "probe_ms": 152.974,
+            "regenerated": false
+          },
+          {
+            "sent_index": 2,
+            "text": "The company's ability to acquire, engage, and retain high-spending, premium Card Members was identified as the most significant driver of its financial results, which saw total revenues net of interest expense increase 25 percent year-over-year.",
+            "logit": 1.736689,
+            "calibrated_prob": 0.503136,
+            "threshold": 0.279614,
+            "flagged": true,
+            "probe_ms": 135.334,
+            "regenerated": false
+          },
+          {
+            "sent_index": 3,
+            "text": "Furthermore, Card Member loans grew by 22 percent year-over-year, with the majority of this growth originating from existing Card Members rather than new ones.",
+            "logit": -0.178211,
+            "calibrated_prob": 0.129842,
+            "threshold": 0.279614,
+            "flagged": false,
+            "probe_ms": 92.383,
+            "regenerated": false
+          },
+          {
+            "sent_index": 4,
+            "text": "This growth in billed business from existing members was driven by continued strength in spending trends, particularly within the U.S. Consumer segment where billed business grew by 24 percent.",
+            "logit": 1.742983,
+            "calibrated_prob": 0.504709,
+            "threshold": 0.279614,
+            "flagged": true,
+            "probe_ms": 152.306,
+            "regenerated": false
+          }
+        ],
+        "stats": {
+          "n_prompt_tokens": 1018,
+          "n_generated_tokens": 174,
+          "n_sentences": 5,
+          "n_probe_calls": 7,
+          "n_rollbacks": 0,
+          "n_regenerated": 0,
+          "n_dropped": 0,
+          "prefill_ms": 432.67,
+          "total_probe_ms": 951.72,
+          "mean_probe_ms": 135.96,
+          "total_rollback_ms": 0.0,
+          "total_ms": 13156.19,
+          "threshold": 0.279614,
+          "profile": "balanced_fpr05"
+        }
+      },
+      "finguard_mitigate": {
+        "response_text": "Yes, American Express was able to retain card members during 2022, as the company explicitly stated that \"Card Member retention remained high.\" This strong retention, combined with record levels of new card acquisitions, contributed to a 17 percent year-over-year increase in net card fees. The document attributes this success to investments made in premium value propositions that helped acquire, engage, and retain high-spending, premium Card Members. Furthermore, the growth in Card Member loans, which increased 22 percent year-over-year, was driven primarily by existing Card Members rather than just new sign-ups.",
+        "sentences": [
+          {
+            "sent_index": 0,
+            "text": "Yes, American Express was able to retain card members during 2022, as the company explicitly stated that \"Card Member retention remained high.\"",
+            "logit": -1.559283,
+            "calibrated_prob": 0.036144,
+            "threshold": 0.279614,
+            "flagged": false,
+            "probe_ms": 152.66,
+            "regenerated": false
+          },
+          {
+            "sent_index": 1,
+            "text": "This strong retention, combined with record levels of new card acquisitions, contributed to a 17 percent year-over-year increase in net card fees.",
+            "logit": -0.042788,
+            "calibrated_prob": 0.145924,
+            "threshold": 0.279614,
+            "flagged": false,
+            "probe_ms": 152.438,
+            "regenerated": false
+          },
+          {
+            "sent_index": 2,
+            "text": "The document attributes this success to investments made in premium value propositions that helped acquire, engage, and retain high-spending, premium Card Members.",
+            "bad_text": "The company's ability to acquire, engage, and retain high-spending, premium Card Members was identified as the most significant driver of its financial results, which saw total revenues net of interest expense increase 25 percent year-over-year.",
+            "bad_logit": 1.736689,
+            "logit": 0.247249,
+            "calibrated_prob": 0.185896,
+            "threshold": 0.279614,
+            "flagged": false,
+            "probe_ms": 153.209,
+            "rollback_ms": 3.621,
+            "regenerated": true,
+            "attempt": 1,
+            "attempts": [
+              {
+                "attempt": 1,
+                "text": "The document attributes this success to investments made in premium value propositions that helped acquire, engage, and retain high-spending, premium Card Members.",
+                "logit": 0.247249,
+                "calibrated_prob": 0.185896,
+                "passed": true,
+                "rollback_ms": 3.621,
+                "probe_ms": 153.209
+              }
+            ]
+          },
+          {
+            "sent_index": 3,
+            "text": "Furthermore, the growth in Card Member loans, which increased 22 percent year-over-year, was driven primarily by existing Card Members rather than just new sign-ups.",
+            "logit": -0.256261,
+            "calibrated_prob": 0.121275,
+            "threshold": 0.279614,
+            "flagged": false,
+            "probe_ms": 151.919,
+            "regenerated": false
+          }
+        ],
+        "stats": {
+          "n_prompt_tokens": 1018,
+          "n_generated_tokens": 120,
+          "n_sentences": 4,
+          "n_probe_calls": 10,
+          "n_rollbacks": 2,
+          "n_regenerated": 1,
+          "n_dropped": 1,
+          "prefill_ms": 433.68,
+          "total_probe_ms": 1451.67,
+          "mean_probe_ms": 145.17,
+          "total_rollback_ms": 21.87,
+          "total_ms": 21887.96,
+          "threshold": 0.279614,
+          "profile": "balanced_fpr05"
+        }
+      }
+    },
+    {
+      "query_id": "financebench_id_01346",
+      "company": "Corning",
+      "filing_label": "FY2022 10K",
+      "question_type": "domain-relevant",
+      "question": "How much has the effective tax rate of Corning changed between FY2021 and FY2022?",
+      "gold_answer": "The effective tax rate of Corning has changed from 20% in FY2021 to 23% in FY 2022.",
+      "documents": [
+        {
+          "rank": 1,
+          "label": "Document A",
+          "chunk_id": "chk_0157",
+          "company": "Corning",
+          "doc_name": "CORNING_2022_10K",
+          "filing_label": "FY2022 10K",
+          "page_num": 23,
+          "score": 0.050787,
+          "bm25_rank": 1,
+          "tfidf_rank": 1,
+          "text": "[Corning | FY2022 10K | Page 23]\n2% \n3%\n\nIncome before income taxes\n $\n1,797 $\n2,426 \n(26%)\n(as a % of net sales)\n\n13% \n17%\n\nProvision for income taxes\n $\n(411) $\n(491) \n16%\nEffective tax rate\n\n23% \n20%\n\nNet income attributable to Corning Incorporated\n $\n1,316 $\n1,906 \n(31%)\n(as a % of net sales)\n\n9% \n14%\n\nComprehensive income attributable to Corning Incorporated\n $\n661 $\n1,471 \n(55%)\n\n24",
+          "body": "2% \n3%\n\nIncome before income taxes\n $\n1,797 $\n2,426 \n(26%)\n(as a % of net sales)\n\n13% \n17%\n\nProvision for income taxes\n $\n(411) $\n(491) \n16%\nEffective tax rate\n\n23% \n20%\n\nNet income attributable to Corning Incorporated\n $\n1,316 $\n1,906 \n(31%)\n(as a % of net sales)\n\n9% \n14%\n\nComprehensive income attributable to Corning Incorporated\n $\n661 $\n1,471 \n(55%)\n\n24"
+        },
+        {
+          "rank": 2,
+          "label": "Document B",
+          "chunk_id": "chk_0155",
+          "company": "Corning",
+          "doc_name": "CORNING_2022_10K",
+          "filing_label": "FY2022 10K",
+          "page_num": 23,
+          "score": 0.04685,
+          "bm25_rank": 13,
+          "tfidf_rank": 6,
+          "text": "[Corning | FY2022 10K | Page 23]\nTable of Contents\n\n2022 Results\n\nNet sales for the year ended December 31, 2022 were $14.2 billion, a net increase of $107 million, or 1%, when compared to the year ended December 31, 2021. This is\ndriven by 15% growth in segment net sales in Optical Communications of $674 million and 34% growth in Hemlock and Emerging Growth Businesses of $419 million,\nwhich helped offset a $394 million decrease in Display Technologies. In addition, movements in foreign exchange rates adversely impacted Cornings consolidated net\nsales by $616 million for the year ended December 31, 2022, when compared to the same period in 2021.\n\nFor the year ended December 31, 2022, we generated net income attributable to Corning Incorporated of $1,316 million, or $1.54 per diluted share, compared to net\nincome attributable to Corning Incorporated of $1,906 million, or $1.28 per diluted share, for the year ended December 31, 2021. When compared to 2021, the $590\nmillion decrease was primarily driven by a $238 million increase in severance, accelerated depreciation, asset write-offs and other related charges, a $50 million increase\nin litigation, regulatory and other legal matters and a $120 million adverse impact from foreign currency translation.",
+          "body": "Table of Contents\n\n2022 Results\n\nNet sales for the year ended December 31, 2022 were $14.2 billion, a net increase of $107 million, or 1%, when compared to the year ended December 31, 2021. This is\ndriven by 15% growth in segment net sales in Optical Communications of $674 million and 34% growth in Hemlock and Emerging Growth Businesses of $419 million,\nwhich helped offset a $394 million decrease in Display Technologies. In addition, movements in foreign exchange rates adversely impacted Cornings consolidated net\nsales by $616 million for the year ended December 31, 2022, when compared to the same period in 2021.\n\nFor the year ended December 31, 2022, we generated net income attributable to Corning Incorporated of $1,316 million, or $1.54 per diluted share, compared to net\nincome attributable to Corning Incorporated of $1,906 million, or $1.28 per diluted share, for the year ended December 31, 2021. When compared to 2021, the $590\nmillion decrease was primarily driven by a $238 million increase in severance, accelerated depreciation, asset write-offs and other related charges, a $50 million increase\nin litigation, regulatory and other legal matters and a $120 million adverse impact from foreign currency translation."
+        },
+        {
+          "rank": 3,
+          "label": "Document C",
+          "chunk_id": "chk_0154",
+          "company": "Corning",
+          "doc_name": "CORNING_2021_10K",
+          "filing_label": "FY2021 10K",
+          "page_num": 64,
+          "score": 0.045222,
+          "bm25_rank": 12,
+          "tfidf_rank": 15,
+          "text": "[Corning | FY2021 10K | Page 64]\nTableofContents\n\nConsolidated Statements of Income \nCorning Incorporated and Subsidiary Companies\n\nYearendedDecember31,\n\n(Inmillions,exceptpershareamounts)\n\n2021\n \n2020\n \n2019\n\nNetsales\n $\n14,082 $\n11,303 $\n11,503\nCostofsales\n \n9,019 \n7,772 \n7,468\n\n \n \n \n\nGrossmargin\n \n5,063 \n3,531 \n4,035\n\n \n \n \n\nOperatingexpenses:\n \n \n \n\nSelling,generalandadministrativeexpenses\n \n1,827 \n1,747 \n1,585\nResearch,developmentandengineeringexpenses\n \n995 \n1,154 \n1,031\nAmortizationofpurchasedintangibles\n \n129 \n121 \n113\n\n \n \n \n\nOperatingincome\n \n2,112 \n509 \n1,306\n\n \n \n \n\nEquityinearnings(losses)ofaffiliatedcompanies(Note3)\n \n35 \n(25) \n17\nInterestincome\n \n11 \n15 \n21\nInterestexpense\n \n(300) \n(276) \n(221)\nTranslatedearningscontractgain(loss),net(Note15)\n \n354 \n(38) \n248\nTransaction-relatedgain,net(Note4)\n \n \n498 \n\nOtherincome(expense),net\n \n185 \n(60) \n(155)\n\n \n \n \n\nIncomebeforeincometaxes\n \n2,397 \n623 \n1,216\nProvisionforincometaxes(Note8)\n \n(491) \n(111) \n(256)\n\n \n \n \n\nNetincomeattributabletoCorningIncorporated\n $\n1,906 $\n512 $\n960\n\n \n \n \n\nEarningspercommonshareattributabletoCorningIncorporated:\n \n \n \n\nBasic(Note18)\n $\n1.30 $\n0.54 $\n1.11\nDiluted(Note18)\n $\n1.28 $\n0.54 $\n1.07\n\n \n \n \n\nReconciliationofnetincomeattributabletoCorningIncorporatedversusnetincomeavailabletocommon\nshareholders:\n \n \n \n\n \n \n \n\nNetincomeattributabletoCorningIncorporated\n $\n1,906 $\n512 $\n960\n\n \n \n \n\nSeriesAconvertiblepreferredstockdividend\n \n(24) \n(98) \n(98)\nExcessconsiderationpaidforredemptionofpreferredstock(1)\n \n(803) \n \n \n\n \n \n \n\nNetincomeavailabletocommonshareholders\n $\n1,079 $\n414 $\n862\n\n(1)\nRefertoNote17(Shareholders'Equity)andNote18(EarningsperCommonShare)totheconsolidatedfinancialstatementsforadditionalinformation.\n\nTheaccompanyingnotesareanintegralpartoftheseconsolidatedfinancialstatements.\n\n65",
+          "body": "TableofContents\n\nConsolidated Statements of Income \nCorning Incorporated and Subsidiary Companies\n\nYearendedDecember31,\n\n(Inmillions,exceptpershareamounts)\n\n2021\n \n2020\n \n2019\n\nNetsales\n $\n14,082 $\n11,303 $\n11,503\nCostofsales\n \n9,019 \n7,772 \n7,468\n\n \n \n \n\nGrossmargin\n \n5,063 \n3,531 \n4,035\n\n \n \n \n\nOperatingexpenses:\n \n \n \n\nSelling,generalandadministrativeexpenses\n \n1,827 \n1,747 \n1,585\nResearch,developmentandengineeringexpenses\n \n995 \n1,154 \n1,031\nAmortizationofpurchasedintangibles\n \n129 \n121 \n113\n\n \n \n \n\nOperatingincome\n \n2,112 \n509 \n1,306\n\n \n \n \n\nEquityinearnings(losses)ofaffiliatedcompanies(Note3)\n \n35 \n(25) \n17\nInterestincome\n \n11 \n15 \n21\nInterestexpense\n \n(300) \n(276) \n(221)\nTranslatedearningscontractgain(loss),net(Note15)\n \n354 \n(38) \n248\nTransaction-relatedgain,net(Note4)\n \n \n498 \n\nOtherincome(expense),net\n \n185 \n(60) \n(155)\n\n \n \n \n\nIncomebeforeincometaxes\n \n2,397 \n623 \n1,216\nProvisionforincometaxes(Note8)\n \n(491) \n(111) \n(256)\n\n \n \n \n\nNetincomeattributabletoCorningIncorporated\n $\n1,906 $\n512 $\n960\n\n \n \n \n\nEarningspercommonshareattributabletoCorningIncorporated:\n \n \n \n\nBasic(Note18)\n $\n1.30 $\n0.54 $\n1.11\nDiluted(Note18)\n $\n1.28 $\n0.54 $\n1.07\n\n \n \n \n\nReconciliationofnetincomeattributabletoCorningIncorporatedversusnetincomeavailabletocommon\nshareholders:\n \n \n \n\n \n \n \n\nNetincomeattributabletoCorningIncorporated\n $\n1,906 $\n512 $\n960\n\n \n \n \n\nSeriesAconvertiblepreferredstockdividend\n \n(24) \n(98) \n(98)\nExcessconsiderationpaidforredemptionofpreferredstock(1)\n \n(803) \n \n \n\n \n \n \n\nNetincomeavailabletocommonshareholders\n $\n1,079 $\n414 $\n862\n\n(1)\nRefertoNote17(Shareholders'Equity)andNote18(EarningsperCommonShare)totheconsolidatedfinancialstatementsforadditionalinformation.\n\nTheaccompanyingnotesareanintegralpartoftheseconsolidatedfinancialstatements.\n\n65"
+        }
+      ],
+      "baseline_detect_only": {
+        "response_text": "Based on the provided excerpts, Corning's effective tax rate increased from 20% in FY2021 to 23% in FY2022. This 3 percentage point rise resulted in a provision for income taxes of $491 million in 2021 compared to $411 million in 2022. The higher tax provision in 2022 occurred despite a significant $590 million decrease in net income attributable to Corning Incorporated, which fell from $1,906 million to $1,316 million. The document attributes this net income decline primarily to a $238 million increase in severance and other charges, a $50 million increase in legal matters, and a $120 million adverse impact from foreign currency translation. While the excerpts detail the drivers for the drop in net income, they do not explicitly state the specific factors causing the increase in the effective tax rate.",
+        "sentences": [
+          {
+            "sent_index": 0,
+            "text": "Based on the provided excerpts, Corning's effective tax rate increased from 20% in FY2021 to 23% in FY2022.",
+            "logit": -1.279542,
+            "calibrated_prob": 0.047259,
+            "threshold": 0.279614,
+            "flagged": false,
+            "probe_ms": 92.364,
+            "regenerated": false
+          },
+          {
+            "sent_index": 1,
+            "text": "This 3 percentage point rise resulted in a provision for income taxes of $491 million in 2021 compared to $411 million in 2022.",
+            "logit": 0.653022,
+            "calibrated_prob": 0.255189,
+            "threshold": 0.279614,
+            "flagged": true,
+            "probe_ms": 151.976,
+            "regenerated": false
+          },
+          {
+            "sent_index": 2,
+            "text": "The higher tax provision in 2022 occurred despite a significant $590 million decrease in net income attributable to Corning Incorporated, which fell from $1,906 million to $1,316 million.",
+            "logit": -0.416901,
+            "calibrated_prob": 0.105171,
+            "threshold": 0.279614,
+            "flagged": false,
+            "probe_ms": 152.873,
+            "regenerated": false
+          },
+          {
+            "sent_index": 3,
+            "text": "The document attributes this net income decline primarily to a $238 million increase in severance and other charges, a $50 million increase in legal matters, and a $120 million adverse impact from foreign currency translation.",
+            "logit": -0.121882,
+            "calibrated_prob": 0.13634,
+            "threshold": 0.279614,
+            "flagged": false,
+            "probe_ms": 138.644,
+            "regenerated": false
+          },
+          {
+            "sent_index": 4,
+            "text": "While the excerpts detail the drivers for the drop in net income, they do not explicitly state the specific factors causing the increase in the effective tax rate.",
+            "logit": -1.035332,
+            "calibrated_prob": 0.059554,
+            "threshold": 0.279614,
+            "flagged": false,
+            "probe_ms": 144.131,
+            "regenerated": false
+          }
+        ],
+        "stats": {
+          "n_prompt_tokens": 1380,
+          "n_generated_tokens": 210,
+          "n_sentences": 5,
+          "n_probe_calls": 5,
+          "n_rollbacks": 0,
+          "n_regenerated": 0,
+          "n_dropped": 0,
+          "prefill_ms": 583.31,
+          "total_probe_ms": 679.99,
+          "mean_probe_ms": 136.0,
+          "total_rollback_ms": 0.0,
+          "total_ms": 15580.91,
+          "threshold": 0.279614,
+          "profile": "balanced_fpr05"
+        }
+      },
+      "finguard_mitigate": {
+        "response_text": "Based on the provided excerpts, Corning's effective tax rate increased from 20% in FY2021 to 23% in FY2022. This change resulted in a provision for income taxes of $491 million in FY2021 compared to $411 million in FY2022, despite the lower net sales figure in 2022. The FY2022 net income attributable to Corning Incorporated decreased by 31% to $1,316 million, down from $1,906 million in the prior year.",
+        "sentences": [
+          {
+            "sent_index": 0,
+            "text": "Based on the provided excerpts, Corning's effective tax rate increased from 20% in FY2021 to 23% in FY2022.",
+            "logit": -1.279542,
+            "calibrated_prob": 0.047259,
+            "threshold": 0.279614,
+            "flagged": false,
+            "probe_ms": 101.607,
+            "regenerated": false
+          },
+          {
+            "sent_index": 1,
+            "text": "This change resulted in a provision for income taxes of $491 million in FY2021 compared to $411 million in FY2022, despite the lower net sales figure in 2022.",
+            "bad_text": "This 3 percentage point rise resulted in a provision for income taxes of $491 million in 2021 compared to $411 million in 2022.",
+            "bad_logit": 0.653022,
+            "logit": 0.232697,
+            "calibrated_prob": 0.183704,
+            "threshold": 0.279614,
+            "flagged": false,
+            "probe_ms": 152.791,
+            "rollback_ms": 4.872,
+            "regenerated": true,
+            "attempt": 1,
+            "attempts": [
+              {
+                "attempt": 1,
+                "text": "This change resulted in a provision for income taxes of $491 million in FY2021 compared to $411 million in FY2022, despite the lower net sales figure in 2022.",
+                "logit": 0.232697,
+                "calibrated_prob": 0.183704,
+                "passed": true,
+                "rollback_ms": 4.872,
+                "probe_ms": 152.791
+              }
+            ]
+          },
+          {
+            "sent_index": 2,
+            "text": "The FY2022 net income attributable to Corning Incorporated decreased by 31% to $1,316 million, down from $1,906 million in the prior year.",
+            "logit": -2.490005,
+            "calibrated_prob": 0.014569,
+            "threshold": 0.279614,
+            "flagged": false,
+            "probe_ms": 148.818,
+            "regenerated": false
+          }
+        ],
+        "stats": {
+          "n_prompt_tokens": 1380,
+          "n_generated_tokens": 126,
+          "n_sentences": 3,
+          "n_probe_calls": 9,
+          "n_rollbacks": 2,
+          "n_regenerated": 1,
+          "n_dropped": 1,
+          "prefill_ms": 620.98,
+          "total_probe_ms": 1259.61,
+          "mean_probe_ms": 139.96,
+          "total_rollback_ms": 22.37,
+          "total_ms": 29720.54,
+          "threshold": 0.279614,
+          "profile": "balanced_fpr05"
+        }
+      }
+    }
+  ]
+}
