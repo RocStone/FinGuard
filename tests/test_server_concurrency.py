@@ -30,8 +30,10 @@ class _RaceDetectingFakeEngine:
                 "result": type("Res", (), {"thresholds": {"balanced_fpr05": 1.0}})(),
             },
         )()
+        self.seen_thresholds: list[float | None] = []
 
     def stream_answer(self, prompt: str, **kwargs):
+        self.seen_thresholds.append(kwargs.get("threshold"))
         with self._guard:
             self._in_flight += 1
             if self._in_flight > 1:
@@ -99,6 +101,51 @@ class TestServerConcurrency(unittest.TestCase):
             self.assertEqual(errors, [])
             self.assertEqual(len(done_counts), 4)
             self.assertFalse(eng._overlap_detected, "Concurrent GPU calls overlapped without mutex serialization")
+        finally:
+            server.shutdown()
+            server.server_close()
+
+    def test_playground_demo_routes_and_threshold_override(self) -> None:
+        repo = Path(__file__).resolve().parents[1]
+        chunks = [
+            {
+                "chunk_id": "c0",
+                "company": "NVIDIA",
+                "doc_name": "NVIDIA_2024_10K",
+                "filing_label": "FY2024 10K",
+                "page_num": 40,
+                "body": "Data Center revenue was $47.5 billion.",
+                "text": "[NVIDIA | FY2024 10K | Page 40]\nData Center revenue was $47.5 billion.",
+            }
+        ]
+        ret = FinancialHybridRetriever(chunks, enable_neural=False)
+        eng = _RaceDetectingFakeEngine()
+        svc = FinGuardService(
+            ret,
+            engine=eng,
+            static_dir=repo / "docs",
+            playground_path=repo / "finguard/static/playground.html",
+            model_name="fake-gpu",
+        )
+        server = create_server(svc, host="127.0.0.1", port=0)
+        port = server.server_address[1]
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            with urllib.request.urlopen(f"http://127.0.0.1:{port}/", timeout=5) as r:
+                self.assertIn("Local Live RAG Playground", r.read().decode("utf-8"))
+            with urllib.request.urlopen(f"http://127.0.0.1:{port}/demo", timeout=5) as r:
+                self.assertIn("Real-Time Hallucination Detection", r.read().decode("utf-8"))
+            body = json.dumps({"question": "NVIDIA revenue?", "top_k": "adaptive", "threshold": 0.42}).encode("utf-8")
+            req = urllib.request.Request(
+                f"http://127.0.0.1:{port}/api/stream",
+                data=body,
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=5) as r:
+                raw = r.read().decode("utf-8")
+            self.assertIn("event: done", raw)
+            self.assertEqual(eng.seen_thresholds[-1], 0.42)
         finally:
             server.shutdown()
             server.server_close()

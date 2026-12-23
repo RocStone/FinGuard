@@ -16,9 +16,45 @@ from __future__ import annotations
 
 import json
 import math
+import random
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Sequence
+
+
+BUILTIN_PRESETS: dict[str, dict[str, Any]] = {
+    "qwen35": {
+        "checkpoint": "checkpoints/expanded_sel/rt-qwen35_i101.pt",
+        "prior_shift": 1.724147,
+        "default_profile": "balanced_fpr05",
+        "thresholds": {
+            "conservative_fpr02": 1.325402,
+            "balanced_fpr05": 0.279614,
+            "strict_fpr10": -0.314707,
+        },
+        "source_stats": {
+            "n_train_pos": 2172,
+            "n_train_neg": 12180,
+            "prior_shift": 1.7241468602100618,
+            "n_val_qa_neg": 347,
+            "val_neg_mean": -2.7990051916550835,
+            "val_neg_median": -2.8234214782714844,
+            "source_thresholds": {
+                "conservative_fpr02": 1.3254020977020247,
+                "balanced_fpr05": 0.27961396574974007,
+                "strict_fpr10": -0.31470675468444764,
+            },
+            "n_val_qa_pos": 22,
+            "val_pos_mean": -0.5431949089873921,
+            "source_tpr_at_fpr": {
+                "conservative_fpr02": 0.045454545454545456,
+                "balanced_fpr05": 0.36363636363636365,
+                "strict_fpr10": 0.5454545454545454,
+            },
+        },
+    }
+}
 
 
 def sigmoid(x: float) -> float:
@@ -177,6 +213,141 @@ class CalibrationResult:
             source_stats=dict(data.get("source_stats") or {}),
             anchor_stats=data.get("anchor_stats"),
         )
+
+    @classmethod
+    def builtin(cls, backbone: str = "qwen35") -> "CalibrationResult":
+        """Return pre-calibrated source RAGTruth presets requiring no external dataset download."""
+        if backbone not in BUILTIN_PRESETS:
+            raise ValueError(f"No built-in calibration preset for backbone {backbone!r}; pass --calibration JSON")
+        p = BUILTIN_PRESETS[backbone]
+        return cls(
+            backbone=backbone,
+            checkpoint=str(p["checkpoint"]),
+            prior_shift=float(p["prior_shift"]),
+            default_profile=str(p["default_profile"]),
+            thresholds={k: float(v) for k, v in p["thresholds"].items()},
+            source_stats=json.loads(json.dumps(p["source_stats"])),
+            anchor_stats=None,
+        )
+
+
+def extract_clean_prose_anchors(
+    chunks: Sequence[dict[str, Any]],
+    *,
+    n_anchors: int = 100,
+    seed: int = 42,
+) -> list[dict[str, Any]]:
+    """Sample verbatim factual English prose sentences from a user document corpus (zero labels)."""
+    rng = random.Random(seed)
+    seen: set[str] = set()
+    by_group: dict[str, list[dict[str, Any]]] = {}
+
+    for ch in chunks:
+        body = str(ch.get("body") or ch.get("text") or "").strip()
+        if not body:
+            continue
+        doc_text = str(ch.get("text") or body)
+        group = str(ch.get("company") or ch.get("doc_name") or "default")
+        for m in re.finditer(r"([A-Z][^.!?;\n]{45,260}\.)", body):
+            sent = " ".join(m.group(1).split())
+            words = sent.split()
+            if not (10 <= len(words) <= 45):
+                continue
+            alpha_ratio = sum(1 for c in sent if c.isalpha()) / max(len(sent), 1)
+            if alpha_ratio < 0.65:
+                continue
+            if any(bad in sent.lower() for bad in ("table of contents", "forward-looking statements", "see note", "page ")):
+                continue
+            key = sent.lower()
+            if key in seen:
+                continue
+            seen.add(key)
+            by_group.setdefault(group, []).append(
+                {
+                    "anchor_id": f"anc_{len(seen):04d}",
+                    "company": group,
+                    "chunk_id": str(ch.get("chunk_id") or ""),
+                    "doc_text": doc_text,
+                    "sentence": sent,
+                }
+            )
+
+    for grp in by_group:
+        rng.shuffle(by_group[grp])
+    groups = sorted(by_group.keys())
+    anchors: list[dict[str, Any]] = []
+    idx = 0
+    while len(anchors) < n_anchors:
+        added = False
+        for grp in groups:
+            pool = by_group[grp]
+            if idx < len(pool):
+                anchors.append(pool[idx])
+                added = True
+                if len(anchors) >= n_anchors:
+                    break
+        if not added:
+            break
+        idx += 1
+    return anchors
+
+
+def calibrate_corpus_method_a(
+    bundle: Any,
+    detector: Any,
+    chunks: Sequence[dict[str, Any]],
+    *,
+    backbone: str = "qwen35",
+    checkpoint_label: str | None = None,
+    source_cal: dict[str, Any] | None = None,
+    n_anchors: int = 100,
+    seed: int = 42,
+) -> CalibrationResult:
+    """Method A calibration: built-in source presets checked and aligned upward by verbatim corpus anchors."""
+    from probetok.data import attach_tokens
+    from probetok.train import score_dataset
+
+    base_res = CalibrationResult.builtin(backbone) if source_cal is None else None
+    src_stats = dict(source_cal) if source_cal is not None else dict(base_res.source_stats)  # type: ignore[union-attr]
+    prior_shift = float(src_stats["prior_shift"])
+    ckpt_lbl = checkpoint_label or (base_res.checkpoint if base_res is not None else f"rt-{backbone}")
+
+    anchors = extract_clean_prose_anchors(chunks, n_anchors=n_anchors, seed=seed)
+    if not anchors:
+        raise ValueError("No suitable clean prose anchor sentences found in the provided corpus chunks")
+
+    samples = []
+    for idx, a in enumerate(anchors):
+        prompt = (
+            "Answer the question strictly using the provided document excerpt.\n\n"
+            f"Documents:\nDocument A:\n{a['doc_text']}\n\n"
+            "Question: State a verified fact from this document excerpt.\n\nAnswer:"
+        )
+        sent = str(a["sentence"])
+        rec = {
+            "global_index": idx,
+            "split": "test",
+            "prompt": prompt,
+            "response": sent,
+            "sentences": [{"sent_index": 0, "start": 0, "end": len(sent), "text": sent}],
+        }
+        samp = attach_tokens(rec, bundle.tokenizer, require_labels=False, strict=False, pin_memory=False)
+        if samp is not None:
+            samples.append(samp)
+
+    preds = score_dataset(bundle, detector, samples, mode="packed", truncate_readout=True)
+    anc_logits = [float(r["sents"][0]["logit"]) for r in preds if r["sents"]]
+    anchor_cal = align_with_clean_anchors(src_stats, anc_logits)
+
+    return CalibrationResult(
+        backbone=backbone,
+        checkpoint=ckpt_lbl,
+        prior_shift=prior_shift,
+        default_profile="balanced_fpr05",
+        thresholds=anchor_cal["aligned_thresholds"],
+        source_stats=src_stats,
+        anchor_stats=anchor_cal,
+    )
 
 
 class ThresholdCalibrator:

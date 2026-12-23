@@ -1,20 +1,62 @@
 {
   "bm25": {
-    "recall@1": 0.26,
-    "recall@3": 0.4267,
-    "recall@5": 0.5333,
+    "recall@1": 0.28,
+    "recall@3": 0.46,
+    "recall@5": 0.5733,
+    "recall@6": 0.6267,
+    "recall@8": 0.6867,
+    "all_gold@1": 0.24,
+    "all_gold@3": 0.3867,
+    "all_gold@5": 0.46,
+    "all_gold@6": 0.52,
+    "all_gold@8": 0.5733,
     "n_queries": 150
   },
   "tfidf": {
-    "recall@1": 0.28,
-    "recall@3": 0.4267,
-    "recall@5": 0.5867,
+    "recall@1": 0.2733,
+    "recall@3": 0.42,
+    "recall@5": 0.6067,
+    "recall@6": 0.64,
+    "recall@8": 0.7133,
+    "all_gold@1": 0.22,
+    "all_gold@3": 0.3333,
+    "all_gold@5": 0.5067,
+    "all_gold@6": 0.5533,
+    "all_gold@8": 0.6267,
+    "n_queries": 150
+  },
+  "lexical_hybrid": {
+    "recall@1": 0.48,
+    "recall@3": 0.7467,
+    "recall@5": 0.9,
+    "recall@6": 0.92,
+    "recall@8": 0.9467,
+    "all_gold@1": 0.3667,
+    "all_gold@3": 0.6467,
+    "all_gold@5": 0.82,
+    "all_gold@6": 0.8733,
+    "all_gold@8": 0.9,
     "n_queries": 150
   },
   "hybrid": {
-    "recall@1": 0.4333,
-    "recall@3": 0.6667,
-    "recall@5": 0.7933,
+    "recall@1": 0.6467,
+    "recall@3": 0.8267,
+    "recall@5": 0.9267,
+    "recall@6": 0.9267,
+    "recall@8": 0.9333,
+    "all_gold@1": 0.5,
+    "all_gold@3": 0.7733,
+    "all_gold@5": 0.8667,
+    "all_gold@6": 0.8733,
+    "all_gold@8": 0.9,
+    "n_queries": 150
+  },
+  "hybrid_adaptive": {
+    "any_gold_recall": 0.86,
+    "all_gold_recall": 0.8133,
+    "mean_k": 4.39,
+    "min_k": 3,
+    "max_k": 6,
     "n_queries": 150
   }
 }

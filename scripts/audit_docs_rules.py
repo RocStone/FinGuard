@@ -110,13 +110,17 @@ def main() -> int:
     index_html = REPO_ROOT / "docs/index.html"
     if index_html.is_file():
         issues.extend(audit_html(index_html))
+    playground_html = REPO_ROOT / "finguard/static/playground.html"
+    if playground_html.is_file():
+        issues.extend(audit_html(playground_html))
 
     if issues:
         print("AUDIT FAILED:")
         for item in issues:
             print(" -", item)
         return 1
-    print(f"AUDIT PASSED: {len(md_files)} markdown file(s) and HTML checked.")
+    n_html = int(index_html.is_file()) + int(playground_html.is_file())
+    print(f"AUDIT PASSED: {len(md_files)} markdown file(s) and {n_html} HTML file(s) checked.")
     return 0
 
 

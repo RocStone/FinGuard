@@ -56,12 +56,57 @@ class TestHybridRetriever(unittest.TestCase):
         queries_p = Path(__file__).resolve().parents[1] / "data/eval_queries.jsonl"
         if not corpus_p.is_file() or not queries_p.is_file():
             self.skipTest("FinanceBench corpus not built")
-        ret = FinancialHybridRetriever.from_jsonl(corpus_p)
+        ret = FinancialHybridRetriever.from_jsonl(corpus_p, enable_neural=False)
         queries = [json.loads(line) for line in queries_p.read_text(encoding="utf-8").splitlines() if line.strip()]
         report = ret.evaluate_recall(queries, ks=(1, 3, 5))
-        self.assertGreaterEqual(report["hybrid"]["recall@3"], report["bm25"]["recall@3"])
-        self.assertGreaterEqual(report["hybrid"]["recall@3"], report["tfidf"]["recall@3"])
-        self.assertGreaterEqual(report["hybrid"]["recall@5"], 0.75)
+        self.assertGreaterEqual(report["lexical_hybrid"]["recall@3"], report["bm25"]["recall@3"])
+        self.assertGreaterEqual(report["lexical_hybrid"]["recall@3"], report["tfidf"]["recall@3"])
+        self.assertGreaterEqual(report["lexical_hybrid"]["recall@5"], 0.75)
+
+    def test_two_digit_year_ratio_expansion_and_cover_deboost(self) -> None:
+        chunks = [
+            {
+                "chunk_id": "cover",
+                "company": "AMD",
+                "doc_name": "AMD_2022_10K",
+                "filing_label": "FY2022 10K",
+                "page_num": 0,
+                "body": "Form 10-K Annual Report pursuant to Section 13. Exact name of registrant AMD. Commission file number 001-07882. FY2022.",
+                "text": "[AMD | FY2022 10K | Page 0]\nForm 10-K Annual Report pursuant to Section 13. Exact name of registrant AMD. Commission file number 001-07882. FY2022.",
+            },
+            {
+                "chunk_id": "bs",
+                "company": "AMD",
+                "doc_name": "AMD_2022_10K",
+                "filing_label": "FY2022 10K",
+                "page_num": 58,
+                "body": "Consolidated Balance Sheet. Current assets: Cash and cash equivalents $4,835 million, marketable securities $1,020 million. Total current liabilities $6,369 million.",
+                "text": "[AMD | FY2022 10K | Page 58]\nConsolidated Balance Sheet. Current assets: Cash and cash equivalents $4,835 million, marketable securities $1,020 million. Total current liabilities $6,369 million.",
+            },
+            {
+                "chunk_id": "other1",
+                "company": "Boeing",
+                "doc_name": "BOEING_2022_10K",
+                "filing_label": "FY2022 10K",
+                "page_num": 12,
+                "body": "Boeing manufactures commercial jetliners and defense aircraft.",
+                "text": "[Boeing | FY2022 10K | Page 12]\nBoeing manufactures commercial jetliners and defense aircraft.",
+            },
+            {
+                "chunk_id": "other2",
+                "company": "Costco",
+                "doc_name": "COSTCO_2021_10K",
+                "filing_label": "FY2021 10K",
+                "page_num": 37,
+                "body": "Costco operates membership warehouses worldwide.",
+                "text": "[Costco | FY2021 10K | Page 37]\nCostco operates membership warehouses worldwide.",
+            },
+        ]
+        ret = FinancialHybridRetriever(chunks, enable_neural=False)
+        docs = ret.retrieve("What is AMD quick ratio liquidity for FY22?", top_k=None, min_k=2, max_k=4)
+        self.assertEqual(docs[0].chunk_id, "bs")
+        self.assertGreaterEqual(len(docs), 2)
+        self.assertLessEqual(len(docs), 4)
 
 
 if __name__ == "__main__":

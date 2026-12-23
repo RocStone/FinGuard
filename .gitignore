@@ -9,3 +9,5 @@ build/
 tmp/
 runs/
 data/raw/
+data/.bge_cache*
+*.npz

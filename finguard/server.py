@@ -1,9 +1,13 @@
 """Thread-safe HTTP + SSE streaming server for FinGuard using only the Python standard library.
 
-Why a GPU mutex?
-ProbeTok's layer-truncation and fused Qwen3.5 GDN hooks temporarily mutate runtime flags on the
-shared frozen model instance during forward calls. Serializing GPU inference calls with a single
-mutex lock prevents race conditions under concurrent web requests without altering upstream code.
+Routes:
+- GET /              Local live free-question playground (when playground_path is configured) or static index.html
+- GET /playground    Local live free-question playground
+- GET /demo          Static guided demo (docs/index.html)
+- GET /api/health    Server status, GPU model, neural RAG flag, and Method A threshold presets
+- POST /api/retrieve Retrieve adaptive (3 to 6) or fixed Top-K filing excerpts
+- POST /api/stream   SSE live generation, real-time sentence scoring, rollback, and regeneration
+- POST /api/verify   Verify an external or closed-source LLM answer sentence by sentence
 """
 from __future__ import annotations
 
@@ -12,7 +16,7 @@ import mimetypes
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 from urllib.parse import urlparse
 
 from .retriever import FinancialHybridRetriever, format_rag_prompt
@@ -26,8 +30,27 @@ def _sse_frame(event_name: str, data: dict[str, Any]) -> bytes:
     return f"event: {event_name}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n".encode("utf-8")
 
 
+def _parse_top_k(raw: Any) -> int | None:
+    if raw is None:
+        return None
+    if isinstance(raw, str) and raw.strip().lower() in ("", "none", "adaptive", "auto"):
+        return None
+    val = int(raw)
+    if val <= 0:
+        return None
+    return max(1, min(val, 10))
+
+
+def _parse_optional_float(raw: Any) -> float | None:
+    if raw is None:
+        return None
+    if isinstance(raw, str) and raw.strip() == "":
+        return None
+    return float(raw)
+
+
 class FinGuardService:
-    """Thread-safe facade coordinating CPU hybrid retrieval and mutex-guarded GPU inference."""
+    """Thread-safe facade coordinating CPU neural hybrid retrieval and mutex-guarded GPU inference."""
 
     def __init__(
         self,
@@ -35,12 +58,14 @@ class FinGuardService:
         engine: Any | None = None,
         *,
         static_dir: Path | None = None,
-        model_name: str = "offline-replay-only",
+        playground_path: Path | None = None,
+        model_name: str = "retrieval-only",
         calibration_info: dict[str, Any] | None = None,
     ) -> None:
         self.retriever = retriever
         self.engine = engine
         self.static_dir = Path(static_dir).resolve() if static_dir is not None else None
+        self.playground_path = Path(playground_path).resolve() if playground_path is not None else None
         self.model_name = model_name
         self.calibration_info = calibration_info or {}
         self._gpu_lock = threading.Lock()
@@ -51,23 +76,32 @@ class FinGuardService:
         return {
             "status": "ok",
             "gpu_engine_loaded": self.engine is not None,
+            "neural_retrieval_enabled": bool(getattr(self.retriever, "neural_enabled", False)),
             "model_name": self.model_name,
             "n_corpus_chunks": len(self.retriever.chunks),
             "calibration": self.calibration_info,
         }
 
-    def retrieve(self, question: str, top_k: int = 3) -> list[dict[str, Any]]:
+    def retrieve(self, question: str, top_k: int | None = None) -> list[dict[str, Any]]:
         docs = self.retriever.retrieve(question, top_k=top_k, mode="hybrid")
         return [d.to_dict() for d in docs]
+
+    def _resolve_threshold(self, profile: str | None = None, threshold: float | None = None) -> float | None:
+        if threshold is not None:
+            return float(threshold)
+        if profile and self.engine is not None and hasattr(self.engine, "calibrator"):
+            return float(self.engine.calibrator.result.thresholds.get(profile, self.engine.calibrator.threshold))
+        return None
 
     def stream_events(
         self,
         question: str,
         *,
         mode: str = "mitigate",
-        top_k: int = 3,
+        top_k: int | None = None,
         max_new_tokens: int = 240,
         profile: str | None = None,
+        threshold: float | None = None,
     ):
         docs = self.retriever.retrieve(question, top_k=top_k, mode="hybrid")
         yield ("retrieval", {"question": question, "documents": [d.to_dict() for d in docs]})
@@ -75,9 +109,7 @@ class FinGuardService:
             yield ("error", {"message": "GPU engine is not loaded in this server instance"})
             return
         prompt = format_rag_prompt(question, docs)
-        thr = None
-        if profile and hasattr(self.engine, "calibrator"):
-            thr = float(self.engine.calibrator.result.thresholds.get(profile, self.engine.calibrator.threshold))
+        thr = self._resolve_threshold(profile=profile, threshold=threshold)
         with self._gpu_lock:
             with self._count_guard:
                 self._active_lock_count += 1
@@ -94,13 +126,22 @@ class FinGuardService:
                 with self._count_guard:
                     self._active_lock_count -= 1
 
-    def verify_external(self, question: str, response: str, *, top_k: int = 3) -> dict[str, Any]:
+    def verify_external(
+        self,
+        question: str,
+        response: str,
+        *,
+        top_k: int | None = None,
+        profile: str | None = None,
+        threshold: float | None = None,
+    ) -> dict[str, Any]:
         if self.engine is None:
             raise RuntimeError("GPU engine is not loaded in this server instance")
         docs = self.retriever.retrieve(question, top_k=top_k, mode="hybrid")
         prompt = format_rag_prompt(question, docs)
+        thr = self._resolve_threshold(profile=profile, threshold=threshold)
         with self._gpu_lock:
-            res = self.engine.verify_external_response(prompt, response)
+            res = self.engine.verify_external_response(prompt, response, threshold=thr)
         return {"question": question, "documents": [d.to_dict() for d in docs], **res}
 
 
@@ -110,13 +151,12 @@ def create_server(
     host: str = "127.0.0.1",
     port: int = 8765,
 ) -> ThreadingHTTPServer:
-    """Create a configured `ThreadingHTTPServer` bound to `(host, port)`."""
+    """Create a configured ThreadingHTTPServer bound to (host, port)."""
 
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
 
         def log_message(self, format: str, *args: Any) -> None:
-            # Suppress noisy default stdout logs during tests/serving
             return
 
         def _send_cors(self) -> None:
@@ -124,14 +164,16 @@ def create_server(
             self.send_header("Access-Control-Allow-Headers", "Content-Type")
             self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
 
-        def _send_json(self, code: int, payload: Any) -> None:
-            body = _json_bytes(payload)
+        def _send_bytes(self, code: int, data: bytes, ctype: str) -> None:
             self.send_response(code)
-            self.send_header("Content-Type", "application/json; charset=utf-8")
-            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Length", str(len(data)))
             self._send_cors()
             self.end_headers()
-            self.wfile.write(body)
+            self.wfile.write(data)
+
+        def _send_json(self, code: int, payload: Any) -> None:
+            self._send_bytes(code, _json_bytes(payload), "application/json; charset=utf-8")
 
         def _read_json(self) -> dict[str, Any]:
             length = int(self.headers.get("Content-Length") or "0")
@@ -148,10 +190,16 @@ def create_server(
             if parsed.path == "/api/health":
                 self._send_json(200, service.health())
                 return
+            if parsed.path in ("/", "", "/playground") and service.playground_path is not None and service.playground_path.is_file():
+                self._send_bytes(200, service.playground_path.read_bytes(), "text/html; charset=utf-8")
+                return
             if service.static_dir is None:
                 self._send_json(404, {"error": "Not found"})
                 return
-            rel = "index.html" if parsed.path in ("/", "") else parsed.path.lstrip("/")
+            if parsed.path in ("/demo", "/demo/"):
+                rel = "index.html"
+            else:
+                rel = "index.html" if parsed.path in ("/", "") else parsed.path.lstrip("/")
             candidate = (service.static_dir / rel).resolve()
             try:
                 candidate.relative_to(service.static_dir)
@@ -163,12 +211,9 @@ def create_server(
                 return
             data = candidate.read_bytes()
             ctype = mimetypes.guess_type(str(candidate))[0] or "application/octet-stream"
-            self.send_response(200)
-            self.send_header("Content-Type", f"{ctype}; charset=utf-8" if ctype.startswith("text/") else ctype)
-            self.send_header("Content-Length", str(len(data)))
-            self._send_cors()
-            self.end_headers()
-            self.wfile.write(data)
+            if ctype.startswith("text/"):
+                ctype = f"{ctype}; charset=utf-8"
+            self._send_bytes(200, data, ctype)
 
         def do_POST(self) -> None:
             parsed = urlparse(self.path)
@@ -183,7 +228,11 @@ def create_server(
                 if not question:
                     self._send_json(400, {"error": "Missing 'question'"})
                     return
-                top_k = max(1, min(int(payload.get("top_k") or 3), 10))
+                try:
+                    top_k = _parse_top_k(payload.get("top_k"))
+                except Exception:
+                    self._send_json(400, {"error": "Invalid 'top_k'"})
+                    return
                 self._send_json(200, {"question": question, "documents": service.retrieve(question, top_k=top_k)})
                 return
 
@@ -194,7 +243,16 @@ def create_server(
                     self._send_json(400, {"error": "Missing 'question' or 'response'"})
                     return
                 try:
-                    out = service.verify_external(question, response, top_k=max(1, min(int(payload.get("top_k") or 3), 8)))
+                    top_k = _parse_top_k(payload.get("top_k"))
+                    threshold = _parse_optional_float(payload.get("threshold"))
+                    profile = payload.get("profile")
+                    out = service.verify_external(
+                        question,
+                        response,
+                        top_k=top_k,
+                        profile=str(profile) if profile else None,
+                        threshold=threshold,
+                    )
                     self._send_json(200, out)
                 except Exception as exc:
                     self._send_json(503, {"error": str(exc)})
@@ -209,7 +267,12 @@ def create_server(
                 if mode not in ("detect_only", "mitigate", "plain"):
                     self._send_json(400, {"error": f"Invalid mode {mode!r}"})
                     return
-                top_k = max(1, min(int(payload.get("top_k") or 3), 8))
+                try:
+                    top_k = _parse_top_k(payload.get("top_k"))
+                    threshold = _parse_optional_float(payload.get("threshold"))
+                except Exception:
+                    self._send_json(400, {"error": "Invalid 'top_k' or 'threshold'"})
+                    return
                 max_new_tokens = max(16, min(int(payload.get("max_new_tokens") or 240), 512))
                 profile = payload.get("profile")
 
@@ -226,6 +289,7 @@ def create_server(
                         top_k=top_k,
                         max_new_tokens=max_new_tokens,
                         profile=str(profile) if profile else None,
+                        threshold=threshold,
                     ):
                         self.wfile.write(_sse_frame(ev_name, ev_data))
                         self.wfile.flush()

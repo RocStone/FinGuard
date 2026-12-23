@@ -288,7 +288,7 @@ def phase_e2e(args: argparse.Namespace) -> None:
     backbone = args.backbone
     ckpt_path = args.checkpoint or (PROBETOK_REPO / "checkpoints/expanded_sel" / f"rt-{backbone}_i101.pt")
     cal = CalibrationResult.load(REPO_ROOT / "data/calibration_report.json")
-    retriever = FinancialHybridRetriever.from_jsonl(REPO_ROOT / "data/corpus_10k.jsonl")
+    retriever = FinancialHybridRetriever.from_jsonl(REPO_ROOT / "data/corpus_10k.jsonl", enable_neural=True)
     queries = _load_jsonl(REPO_ROOT / "data/eval_queries.jsonl")
 
     # Deterministic stratified selection across the 3 FinanceBench question types
@@ -330,11 +330,21 @@ def phase_e2e(args: argparse.Namespace) -> None:
     rb_ms_all: list[float] = []
     base_ms_all: list[float] = []
     fg_ms_all: list[float] = []
+    n_docs_all: list[int] = []
+    any_gold_hits = 0
+    all_gold_hits = 0
 
     peak_vram_gb = 0.0
     for qi, q in enumerate(selected, start=1):
         question = str(q["question"])
-        docs = retriever.retrieve(question, top_k=3, mode="hybrid")
+        docs = retriever.retrieve(question, top_k=None, min_k=3, max_k=6, mode="hybrid")
+        n_docs_all.append(len(docs))
+        gold_ids = set(q.get("gold_chunk_ids") or [])
+        got_ids = {d.chunk_id for d in docs}
+        if gold_ids & got_ids:
+            any_gold_hits += 1
+        if gold_ids and gold_ids <= got_ids:
+            all_gold_hits += 1
         prompt = format_rag_prompt(question, docs, style="analyst_brief")
 
         res_det = engine.generate(prompt, mode="detect_only", max_new_tokens=args.max_new_tokens, seed=args.seed + qi)
@@ -418,6 +428,10 @@ def phase_e2e(args: argparse.Namespace) -> None:
         "backbone": backbone,
         "checkpoint": _public_ckpt_path(ckpt_path),
         "n_queries": len(rows_out),
+        "retrieval_mode": "neural_hybrid_rerank_adaptive" if retriever.neural_enabled else "lexical_hybrid_adaptive",
+        "mean_retrieved_chunks": round(sum(n_docs_all) / max(len(n_docs_all), 1), 2),
+        "retrieval_any_gold_hit_rate": round(any_gold_hits / max(len(rows_out), 1), 4),
+        "retrieval_all_gold_hit_rate": round(all_gold_hits / max(len(rows_out), 1), 4),
         "threshold": round(cal.default_threshold, 6),
         "profile": cal.default_profile,
         "baseline_sentences": total_base_sents,

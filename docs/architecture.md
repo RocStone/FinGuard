@@ -8,8 +8,10 @@ FinGuard executes retrieval, autoregressive generation, sentence-level risk prob
 
 ```mermaid
 flowchart TD
-    Q["User Query"] --> R["Hybrid 10-K Retriever (BM25 + TF-IDF + RRF)"]
-    R --> P["Grounded Prompt (Top-3 SEC 10-K Chunks)"]
+    Q["User Query"] --> QP["Stage 1: Year Parsing, Ratio Expansion, Boilerplate Filter"]
+    QP --> R["Stage 2: Tri-Modal RRF (BM25 + TF-IDF + BGE-base)"]
+    R --> RR["Stage 3: BGE Reranker and Adaptive 3 to 6 Chunks"]
+    RR --> P["Grounded Prompt (Complete-Sentence Instruction)"]
     P --> PF["Single Prompt Prefill (Attention KV + GDN States)"]
     PF --> CK["Save Verified Checkpoint (last_green_ckpt)"]
     CK --> GEN["Autoregressive Token Decode (stream_answer)"]
@@ -28,27 +30,24 @@ flowchart TD
 The upstream ProbeTok research repository focuses on academic benchmark evaluation and returns results only after full generation completes. FinGuard adds the serving loop needed for interactive production use:
 
 1. `finguard/splitter.py` provides `split_financial_sentences()` and the incremental sentence tracker for financial prose containing decimals such as $47.5 billion, abbreviations such as Inc. and FY2024., and inline citation markers.
-2. `finguard/retriever.py` provides the hybrid lexical retriever over structured SEC 10-K excerpts with company, ticker alias, and filing-year alignment.
-3. `finguard/calibration.py` provides `compute_source_calibration()` and `align_with_clean_anchors()` to set operational thresholds without labeled financial hallucinations.
+2. `finguard/retriever.py` provides the three-stage neural hybrid retriever with BGE dense embeddings, cross-encoder reranking on CPU, and adaptive 3 to 6 chunk selection.
+3. `finguard/calibration.py` ships built-in Method A presets plus `calibrate_corpus_method_a()` to verify thresholds against verbatim corpus anchors with zero labels.
 4. `finguard/engine.py` provides `FinGuardEngine.stream_answer()`, emitting typed streaming events (`sentence_scored`, `hallucination_interrupted`, `sentence_regenerated`, `sentence_dropped`, plus token and done signals) as each sentence finishes.
-5. `finguard/server.py` wraps retrieval and generation inside a standard-library HTTP server with Server-Sent Events streaming and a process-wide GPU mutex (`_gpu_lock`).
+5. `finguard/sdk.py` exposes FinGuardPipeline for single-load batch generation and external verification in Python.
+6. `finguard/server.py` wraps retrieval and generation inside a standard-library HTTP server with Server-Sent Events streaming, a local live playground at `/`, a guided demo at `/demo`, and a process-wide GPU mutex (`_gpu_lock`).
 
-## 2. Hybrid SEC 10-K Retrieval
+## 2. Three-Stage Adaptive Neural Hybrid Retrieval
 
-Financial questions frequently mix exact line-item numbers, abbreviations, company tickers, and filing years. Dense embeddings or single lexical scorers often miss chunks that match an exact dollar phrase or filing header. The hybrid retriever fuses two complementary lexical views using Reciprocal Rank Fusion:
+Financial questions frequently mix exact line-item numbers, 2-digit fiscal years such as FY22, analytical ratios such as quick ratio or gross margin, and multi-statement dependencies that cannot fit cleanly into a fixed 3-chunk cap. `finguard/retriever.py` resolves these in three stages while defaulting to CPU execution so zero extra GPU VRAM is consumed:
+
+1. **Query parsing and boilerplate filtering**: Extracts 4-digit years, 2-digit fiscal years, and year ranges, appends canonical GAAP statement titles for common financial ratios, and penalizes SEC cover-page boilerplate unless the question asks for filing metadata.
+2. **Tri-modal Reciprocal Rank Fusion**: Combines Okapi BM25, weighted word/char TF-IDF, and dense BGE embeddings (`BAAI/bge-base-en-v1.5`, cached locally in `data/.bge_cache_*.npz`) with company, ticker alias, and fiscal-year alignment bonuses:
 
 $$
-\text{RRF}(d) = \frac{1}{k + r_{\text{BM25}}(d)} + \frac{1}{k + r_{\text{TF-IDF}}(d)}
+\text{RRF}(d) = \frac{1}{k + r_{\text{BM25}}(d)} + \frac{1}{k + r_{\text{TF-IDF}}(d)} + \frac{1.25}{k + r_{\text{BGE}}(d)}
 $$
 
-Here $$k = 60$$, $$r_{\text{BM25}}(d)$$ comes from an Okapi BM25 index parameterized with $$k_1 = 1.5$$ and $$b = 0.75$$, and $$r_{\text{TF-IDF}}(d)$$ combines word bigrams with weight 0.65 and character n-grams from length 3 to 5 with weight 0.35. Character n-grams recover subword matches across concatenated PDF headers and ticker variants.
-
-When a query names a company or fiscal year, FinGuard adds bounded metadata bonuses rather than hard filtering so cross-period context remains reachable:
-
-- Exact company, ticker alias, or short-name match adds 0.018 to the fused score.
-- Filing-header year match adds 0.008, while an early body-text year match adds 0.0036.
-
-Every retrieved chunk preserves a structured header showing company name, filing label, and page number, and the prompt formats the Top-3 passages as Document A, Document B, and Document C.
+3. **Cross-encoder reranking and adaptive Top-K**: Reranks the Top-18 candidates with `BAAI/bge-reranker-base` and keeps ranks 1 through 3 plus additional chunks up to 6 whenever reranker probability meets 0.12 (or 0.45 of the top chunk above 0.04) within a 1,400-word prompt budget.
 
 ## 3. Two-Step Label-Free Threshold Calibration
 

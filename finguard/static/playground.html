@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinGuard — Local Live RAG Playground</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --soft: #f8fafc;
+      --border: #dfe5ee;
+      --border-strong: #c2ccd9;
+      --text: #111827;
+      --muted: #526074;
+      --accent: #1d4ed8;
+      --accent-dark: #1e40af;
+      --accent-soft: #eff6ff;
+      --ok-bg: #dcfce7;
+      --ok-border: #4ade80;
+      --ok-text: #14532d;
+      --bad-bg: #fee2e2;
+      --bad-border: #ef4444;
+      --bad-text: #7f1d1d;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 14.5px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .banner {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      height: 64px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 17.5px;
+      font-weight: 750;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 650;
+      background: var(--soft);
+      border: 1px solid var(--border-strong);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .pill.live {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .banner-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .link-btn {
+      text-decoration: none;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 9px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .link-btn:hover { background: #dbeafe; }
+
+    .layout {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 22px 24px 48px;
+      display: grid;
+      grid-template-columns: 370px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel-title {
+      margin: 0 0 12px;
+      font-size: 13px;
+      font-weight: 750;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    textarea,
+    select,
+    input[type="number"] {
+      width: 100%;
+      font-family: var(--sans);
+      font-size: 14px;
+      color: var(--text);
+      background: var(--soft);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    textarea {
+      min-height: 98px;
+      resize: vertical;
+      line-height: 1.48;
+    }
+
+    textarea:focus,
+    select:focus,
+    input[type="number"]:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #ffffff;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      appearance: none;
+      background: var(--soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      appearance: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.22);
+    }
+
+    .btn-primary:hover:not(:disabled) { background: var(--accent-dark); }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .hint {
+      margin: 6px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .response-area {
+      min-height: 150px;
+      font-size: 15.5px;
+      line-height: 1.9;
+      color: var(--text);
+    }
+
+    .placeholder {
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    .sent {
+      border-radius: 6px;
+      padding: 2px 6px;
+      margin: 0 2px;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+
+    .sent.green {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      box-shadow: inset 0 -2px 0 var(--ok-border);
+    }
+
+    .sent.red {
+      background: var(--bad-bg);
+      color: var(--bad-text);
+      box-shadow: inset 0 -2px 0 var(--bad-border);
+    }
+
+    .sent.regen {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      box-shadow: inset 0 -2px 0 #16a34a;
+    }
+
+    .stream-buf {
+      color: #334155;
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+
+    .docs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .doc-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--soft);
+      padding: 12px 13px;
+    }
+
+    .doc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .doc-title {
+      font-size: 12.5px;
+      font-weight: 750;
+      color: var(--accent);
+    }
+
+    .doc-score {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .doc-body {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.48;
+      color: #334155;
+      max-height: 165px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .log-item {
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+    }
+
+    .log-item.bad {
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+
+    .log-item.fixed {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+
+    .log-item.warn {
+      background: var(--warn-bg);
+      border-color: #fcd34d;
+      color: var(--warn-text);
+    }
+
+    .mono { font-family: var(--mono); }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="banner">
+    <div class="brand">
+      <h1>FinGuard — Local Live RAG Playground</h1>
+      <span class="pill" id="status-pill">Checking backend...</span>
+    </div>
+    <div class="banner-links">
+      <span class="pill" id="rag-pill">RAG loading...</span>
+      <a class="link-btn" href="/demo">Guided Demo →</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card stack">
+      <div>
+        <h2 class="panel-title">Ask Any Question</h2>
+        <label for="question-input">Question over Loaded SEC Filings</label>
+        <textarea id="question-input" placeholder="Ask any financial question about the indexed 10-K filings..."></textarea>
+        <div class="chips" id="sample-chips"></div>
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label for="mode-select">Guardrail Mode</label>
+          <select id="mode-select">
+            <option value="mitigate">Mitigate (Rollback and Regenerate)</option>
+            <option value="detect_only">Detect Only (Score All Sentences)</option>
+          </select>
+        </div>
+        <div>
+          <label for="topk-select">Retrieval Chunks</label>
+          <select id="topk-select">
+            <option value="adaptive">Adaptive (3 to 6 chunks)</option>
+            <option value="3">Fixed Top 3</option>
+            <option value="5">Fixed Top 5</option>
+            <option value="6">Fixed Top 6</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label for="profile-select">Threshold Preset</label>
+          <select id="profile-select">
+            <option value="balanced_fpr05">Balanced (0.28)</option>
+            <option value="strict_fpr10">Strict (-0.31)</option>
+            <option value="conservative_fpr02">Conservative (1.33)</option>
+            <option value="custom">Custom Value</option>
+          </select>
+        </div>
+        <div>
+          <label for="threshold-input">Active Logit Threshold</label>
+          <input id="threshold-input" type="number" step="0.05" value="0.2796" />
+        </div>
+      </div>
+
+      <div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="run-btn" type="button">Run Live Query →</button>
+          <button class="btn btn-secondary" id="retrieve-btn" type="button">Retrieve Only</button>
+        </div>
+        <p class="hint" id="mode-hint">Answers must be complete English sentences so fixed thresholds remain reliable.</p>
+      </div>
+    </section>
+
+    <div class="stack">
+      <section class="card">
+        <h2 class="panel-title">Live Guarded Response</h2>
+        <div class="response-area" id="response-area">
+          <span class="placeholder">Type a question and click Run Live Query to stream tokens, score each sentence in real time, and roll back flagged claims.</span>
+        </div>
+        <div class="stats-bar" id="stats-bar">Ready</div>
+      </section>
+
+      <section class="card">
+        <h2 class="panel-title">Rollback and Verification Log</h2>
+        <ul class="log-list" id="log-list">
+          <li class="log-item">No events yet.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 class="panel-title" id="docs-heading">Retrieved SEC Filing Excerpts</h2>
+        <div class="docs-grid" id="docs-grid">
+          <span class="placeholder">Retrieved chunks will appear here.</span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var SAMPLES = [
+        { label: "PayPal working capital", q: "Does Paypal have positive working capital based on FY2022 data? Explain clearly using balance sheet figures." },
+        { label: "Boeing cyclicality", q: "Is Boeing's business subject to cyclicality based on its FY2022 10-K filing?" },
+        { label: "Costco total assets", q: "Using only the balance sheet, how much total assets did Costco have at the end of FY2021?" },
+        { label: "3M capital intensity", q: "Is 3M a capital-intensive business based on FY2022 data?" }
+      ];
+
+      var presetMap = {
+        balanced_fpr05: 0.2796,
+        strict_fpr10: -0.3147,
+        conservative_fpr02: 1.3254
+      };
+
+      var statusPill = document.getElementById("status-pill");
+      var ragPill = document.getElementById("rag-pill");
+      var qInput = document.getElementById("question-input");
+      var modeSelect = document.getElementById("mode-select");
+      var topkSelect = document.getElementById("topk-select");
+      var profileSelect = document.getElementById("profile-select");
+      var thrInput = document.getElementById("threshold-input");
+      var runBtn = document.getElementById("run-btn");
+      var retrieveBtn = document.getElementById("retrieve-btn");
+      var modeHint = document.getElementById("mode-hint");
+      var respArea = document.getElementById("response-area");
+      var statsBar = document.getElementById("stats-bar");
+      var logList = document.getElementById("log-list");
+      var docsHeading = document.getElementById("docs-heading");
+      var docsGrid = document.getElementById("docs-grid");
+      var sampleChips = document.getElementById("sample-chips");
+
+      var gpuLoaded = false;
+
+      SAMPLES.forEach(function (s) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip";
+        b.textContent = s.label;
+        b.addEventListener("click", function () { qInput.value = s.q; });
+        sampleChips.appendChild(b);
+      });
+      qInput.value = SAMPLES[0].q;
+
+      profileSelect.addEventListener("change", function () {
+        var p = profileSelect.value;
+        if (p !== "custom" && presetMap[p] !== undefined) {
+          thrInput.value = presetMap[p].toFixed(4);
+        }
+      });
+
+      thrInput.addEventListener("input", function () {
+        profileSelect.value = "custom";
+      });
+
+      function renderDocs(docs) {
+        docsHeading.textContent = "Retrieved SEC Filing Excerpts (" + docs.length + " chunks)";
+        docsGrid.innerHTML = "";
+        if (!docs.length) {
+          docsGrid.innerHTML = '<span class="placeholder">No excerpts returned.</span>';
+          return;
+        }
+        docs.forEach(function (d) {
+          var card = document.createElement("div");
+          card.className = "doc-card";
+          var head = document.createElement("div");
+          head.className = "doc-head";
+          var title = document.createElement("span");
+          title.className = "doc-title";
+          title.textContent = d.label + " — " + d.company + " " + d.filing_label + " p." + d.page_num;
+          var score = document.createElement("span");
+          score.className = "doc-score";
+          score.textContent = d.rerank_score !== null && d.rerank_score !== undefined
+            ? "rr=" + Number(d.rerank_score).toFixed(3)
+            : "s=" + Number(d.score).toFixed(4);
+          head.appendChild(title);
+          head.appendChild(score);
+          var body = document.createElement("p");
+          body.className = "doc-body";
+          body.textContent = d.text;
+          card.appendChild(head);
+          card.appendChild(body);
+          docsGrid.appendChild(card);
+        });
+      }
+
+      function addLog(cls, text) {
+        if (logList.children.length === 1 && logList.children[0].textContent === "No events yet.") {
+          logList.innerHTML = "";
+        }
+        var li = document.createElement("li");
+        li.className = "log-item " + cls;
+        li.textContent = text;
+        logList.appendChild(li);
+      }
+
+      function loadHealth() {
+        fetch("/api/health")
+          .then(function (r) { return r.json(); })
+          .then(function (h) {
+            gpuLoaded = !!h.gpu_engine_loaded;
+            if (gpuLoaded) {
+              statusPill.textContent = "Live GPU Ready — " + h.model_name;
+              statusPill.classList.add("live");
+              runBtn.disabled = false;
+              modeHint.textContent = "Answers must be complete English sentences so fixed thresholds remain reliable.";
+            } else {
+              statusPill.textContent = "Retrieval Only Mode (No GPU Loaded)";
+              runBtn.disabled = true;
+              modeHint.textContent = "Server started with --no-gpu. Use Retrieve Only here, or restart without --no-gpu to run live generation.";
+            }
+            ragPill.textContent = (h.neural_retrieval_enabled ? "Neural Hybrid + Reranker" : "Lexical Hybrid") + " · " + h.n_corpus_chunks + " chunks";
+            if (h.calibration && h.calibration.thresholds) {
+              Object.keys(h.calibration.thresholds).forEach(function (k) {
+                presetMap[k] = Number(h.calibration.thresholds[k]);
+              });
+              if (h.calibration.threshold !== undefined) {
+                thrInput.value = Number(h.calibration.threshold).toFixed(4);
+              }
+            }
+          })
+          .catch(function () {
+            statusPill.textContent = "Backend unreachable";
+          });
+      }
+
+      function getTopKPayload() {
+        var v = topkSelect.value;
+        return v === "adaptive" ? "adaptive" : parseInt(v, 10);
+      }
+
+      retrieveBtn.addEventListener("click", function () {
+        var q = qInput.value.trim();
+        if (!q) return;
+        retrieveBtn.disabled = true;
+        statsBar.textContent = "Retrieving excerpts...";
+        fetch("/api/retrieve", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question: q, top_k: getTopKPayload() })
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            renderDocs(data.documents || []);
+            statsBar.textContent = "Retrieved " + (data.documents || []).length + " excerpts";
+          })
+          .finally(function () {
+            retrieveBtn.disabled = false;
+          });
+      });
+
+      runBtn.addEventListener("click", function () {
+        var q = qInput.value.trim();
+        if (!q || !gpuLoaded) return;
+        runBtn.disabled = true;
+        retrieveBtn.disabled = true;
+        respArea.innerHTML = "";
+        logList.innerHTML = '<li class="log-item">Running retrieval and real-time sentence probing...</li>';
+        statsBar.textContent = "Streaming...";
+
+        var streamSpan = document.createElement("span");
+        streamSpan.className = "stream-buf";
+        respArea.appendChild(streamSpan);
+
+        var body = {
+          question: q,
+          mode: modeSelect.value,
+          top_k: getTopKPayload(),
+          profile: profileSelect.value === "custom" ? null : profileSelect.value,
+          threshold: parseFloat(thrInput.value)
+        };
+
+        fetch("/api/stream", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        }).then(function (resp) {
+          var reader = resp.body.getReader();
+          var decoder = new TextDecoder();
+          var buffer = "";
+          function pump() {
+            return reader.read().then(function (res) {
+              if (res.done) return;
+              buffer += decoder.decode(res.value, { stream: true });
+              var parts = buffer.split("\n\n");
+              buffer = parts.pop();
+              parts.forEach(function (frame) {
+                var ev = "message";
+                var dataLine = "";
+                frame.split("\n").forEach(function (line) {
+                  if (line.indexOf("event: ") === 0) ev = line.slice(7).trim();
+                  else if (line.indexOf("data: ") === 0) dataLine = line.slice(6);
+                });
+                if (!dataLine) return;
+                var data = JSON.parse(dataLine);
+                handleEvent(ev, data);
+              });
+              return pump();
+            });
+          }
+          function handleEvent(ev, data) {
+            if (ev === "retrieval") {
+              renderDocs(data.documents || []);
+              logList.innerHTML = '<li class="log-item">Retrieved ' + (data.documents || []).length + ' filing excerpts.</li>';
+            } else if (ev === "token") {
+              streamSpan.textContent += data.text || "";
+            } else if (ev === "sentence_scored") {
+              streamSpan.textContent = "";
+              if (!data.flagged || modeSelect.value === "detect_only") {
+                var sp = document.createElement("span");
+                sp.className = "sent " + (data.flagged ? "red" : "green");
+                sp.textContent = data.text + " ";
+                sp.title = "logit=" + Number(data.logit).toFixed(2);
+                respArea.insertBefore(sp, streamSpan);
+                if (data.flagged) {
+                  addLog("bad", "Sentence " + (data.sent_index + 1) + " flagged (logit " + Number(data.logit).toFixed(2) + "): " + data.text);
+                }
+              }
+            } else if (ev === "hallucination_interrupted") {
+              streamSpan.textContent = "";
+              addLog("bad", "Interrupted sentence " + (data.sent_index + 1) + " (logit " + Number(data.logit).toFixed(2) + "). Rolling back cache and regenerating: " + data.bad_text);
+            } else if (ev === "sentence_regenerated") {
+              streamSpan.textContent = "";
+              var sp2 = document.createElement("span");
+              sp2.className = "sent regen";
+              sp2.textContent = data.text + " ";
+              sp2.title = "Regenerated logit=" + Number(data.logit).toFixed(2) + " (attempt " + data.attempt + ")";
+              respArea.insertBefore(sp2, streamSpan);
+              addLog("fixed", "Replaced sentence " + (data.sent_index + 1) + " on attempt " + data.attempt + " (logit " + Number(data.bad_logit).toFixed(2) + " -> " + Number(data.logit).toFixed(2) + ").");
+            } else if (ev === "sentence_dropped") {
+              streamSpan.textContent = "";
+              if (data.fallback_text) {
+                var sp3 = document.createElement("span");
+                sp3.className = "sent green";
+                sp3.textContent = data.fallback_text + " ";
+                respArea.insertBefore(sp3, streamSpan);
+              }
+              addLog("warn", "All retries remained flagged on sentence " + (data.sent_index + 1) + ". Stopped conservatively to prevent unsupported claims.");
+            } else if (ev === "done") {
+              streamSpan.textContent = "";
+              var st = data.stats || {};
+              statsBar.textContent = "Sentences: " + st.n_sentences + " | Rollbacks: " + st.n_rollbacks + " | Regenerated: " + st.n_regenerated + " | Stopped: " + st.n_dropped + " | Threshold: " + st.threshold + " | Total: " + (Number(st.total_ms || 0) / 1000).toFixed(2) + "s";
+            } else if (ev === "error") {
+              addLog("bad", "Error: " + (data.message || "unknown"));
+              statsBar.textContent = "Error";
+            }
+          }
+          return pump();
+        }).catch(function (err) {
+          addLog("bad", "Request failed: " + err);
+          statsBar.textContent = "Error";
+        }).finally(function () {
+          runBtn.disabled = !gpuLoaded;
+          retrieveBtn.disabled = false;
+        });
+      });
+
+      loadHealth();
+    })();
+  </script>
+</body>
+</html>

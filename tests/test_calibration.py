@@ -15,6 +15,7 @@ from finguard.calibration import (
     align_with_clean_anchors,
     calibrated_prob,
     compute_source_calibration,
+    extract_clean_prose_anchors,
 )
 
 
@@ -63,6 +64,25 @@ class TestCalibration(unittest.TestCase):
         cal = ThresholdCalibrator(loaded)
         self.assertFalse(cal.classify(1.9)["flagged"])
         self.assertTrue(cal.classify(2.5)["flagged"])
+
+    def test_builtin_preset_and_anchor_extraction(self) -> None:
+        cal = CalibrationResult.builtin("qwen35")
+        self.assertEqual(cal.default_profile, "balanced_fpr05")
+        self.assertAlmostEqual(cal.default_threshold, 0.279614, places=5)
+        self.assertLess(cal.thresholds["strict_fpr10"], cal.thresholds["balanced_fpr05"])
+        self.assertLess(cal.thresholds["balanced_fpr05"], cal.thresholds["conservative_fpr02"])
+
+        chunks = [
+            {
+                "chunk_id": "c0",
+                "company": "Acme",
+                "text": "[Acme | FY2024 10K | Page 10]\nTotal revenue grew by twelve percent during fiscal year 2024 across all regional retail operations.",
+                "body": "Total revenue grew by twelve percent during fiscal year 2024 across all regional retail operations. Operating income also improved steadily across domestic stores throughout the fourth quarter period.",
+            }
+        ]
+        anchors = extract_clean_prose_anchors(chunks, n_anchors=2, seed=42)
+        self.assertEqual(len(anchors), 2)
+        self.assertTrue(any("Total revenue" in a["sentence"] for a in anchors))
 
 
 if __name__ == "__main__":
