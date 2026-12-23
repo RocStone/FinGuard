@@ -29,6 +29,7 @@ _CODE_TOKEN_RE = re.compile(
 # Forbidden backticked terms: model names, methods, datasets, metrics, hardware, bare numbers, abbreviations
 _FORBIDDEN_BACKTICK_RE = re.compile(
     r"^(probetok(?:-[a-z0-9]+)?|finguard|qwen.*|gemma.*|ministral.*|granite.*|lettuce.*|modernbert.*|minicheck.*|"
+    r"baai/.*|bge-.*|meta-llama/.*|mistralai/.*|google/.*|ibm-granite/.*|gpt-.*|"
     r"financebench|ragtruth|halubench|auroc|auprc|fpr|tpr|f1|recall@\d+|bm25|tf-idf|rrf|"
     r"gated-deltanet|gdn|kv|sse|http|json|rag|llm|a100|l40|h200|rtx.*|10-k|fy\d+|best-of-\d+|"
     r"[+-]?\d+(\.\d+)?%?|p\d+)$",

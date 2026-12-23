@@ -303,7 +303,7 @@ def calibrate_corpus_method_a(
     n_anchors: int = 100,
     seed: int = 42,
 ) -> CalibrationResult:
-    """Method A calibration: built-in source presets checked and aligned upward by verbatim corpus anchors."""
+    """Label-free two-step calibration: built-in source presets verified and aligned upward by verbatim corpus anchors."""
     from probetok.data import attach_tokens
     from probetok.train import score_dataset
 

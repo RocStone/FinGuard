@@ -10,10 +10,11 @@ from typing import Any
 
 from .calibration import CalibrationResult, ThresholdCalibrator, calibrate_corpus_method_a
 from .retriever import FinancialHybridRetriever, format_rag_prompt
+from .sdk import _default_probetok_repo
 from .server import FinGuardService, create_server
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_PROBETOK_REPO = Path(os.environ.get("PROBETOK_REPO") or (REPO_ROOT.parent / "ProbeTok-ICLR-2027-Code"))
+DEFAULT_PROBETOK_REPO = _default_probetok_repo()
 
 
 def _ensure_probetok_importable(probetok_repo: Path) -> None:
@@ -106,7 +107,7 @@ def main(argv: list[str] | None = None) -> int:
     p_eval_ret.add_argument("--retriever-device", default="cpu")
     p_eval_ret.add_argument("--out", type=Path, default=None)
 
-    p_cal = sub.add_parser("calibrate", help="Run Method A threshold verification on a custom document corpus.")
+    p_cal = sub.add_parser("calibrate", help="Verify built-in threshold presets with clean anchors from a custom document corpus.")
     p_cal.add_argument("--corpus", type=Path, required=True)
     p_cal.add_argument("--out", type=Path, required=True)
     p_cal.add_argument("--n-anchors", type=int, default=100)

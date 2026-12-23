@@ -31,7 +31,7 @@ The upstream ProbeTok research repository focuses on academic benchmark evaluati
 
 1. `finguard/splitter.py` provides `split_financial_sentences()` and the incremental sentence tracker for financial prose containing decimals such as $47.5 billion, abbreviations such as Inc. and FY2024., and inline citation markers.
 2. `finguard/retriever.py` provides the three-stage neural hybrid retriever with BGE dense embeddings, cross-encoder reranking on CPU, and adaptive 3 to 10 chunk selection.
-3. `finguard/calibration.py` ships built-in Method A presets plus `calibrate_corpus_method_a()` to verify thresholds against verbatim corpus anchors with zero labels.
+3. `finguard/calibration.py` ships built-in label-free presets plus `calibrate_corpus_method_a()` to verify thresholds against verbatim corpus anchors with zero labels.
 4. `finguard/engine.py` provides `FinGuardEngine.stream_answer()`, emitting typed streaming events (`sentence_scored`, `hallucination_interrupted`, `sentence_regenerated`, `sentence_dropped`, plus token and done signals) as each sentence finishes.
 5. `finguard/sdk.py` exposes FinGuardPipeline for single-load batch generation and external verification in Python.
 6. `finguard/server.py` wraps retrieval and generation inside a standard-library HTTP server with Server-Sent Events streaming, a local live playground at `/`, a guided demo at `/demo`, and a process-wide GPU mutex (`_gpu_lock`).
@@ -41,13 +41,13 @@ The upstream ProbeTok research repository focuses on academic benchmark evaluati
 Financial questions frequently mix exact line-item numbers, 2-digit fiscal years such as FY22, analytical ratios such as quick ratio or gross margin, and multi-statement dependencies that cannot fit cleanly into a fixed 3-chunk cap. `finguard/retriever.py` resolves these in three stages while defaulting to CPU execution so zero extra GPU VRAM is consumed:
 
 1. **Query parsing and boilerplate filtering**: Extracts 4-digit years, 2-digit fiscal years, and year ranges, appends canonical GAAP statement titles for common financial ratios, and penalizes SEC cover-page boilerplate unless the question asks for filing metadata.
-2. **Tri-modal Reciprocal Rank Fusion**: Combines Okapi BM25, weighted word/char TF-IDF, and dense BGE embeddings (`BAAI/bge-base-en-v1.5`, cached locally in `data/.bge_cache_*.npz`) with company, ticker alias, and fiscal-year alignment bonuses:
+2. **Tri-modal Reciprocal Rank Fusion**: Combines Okapi BM25, weighted word/char TF-IDF, and dense BGE embeddings (BAAI/bge-base-en-v1.5, cached locally in `data/.bge_cache_*.npz`) with company, ticker alias, and fiscal-year alignment bonuses:
 
 $$
 \text{RRF}(d) = \frac{1}{k + r_{\text{BM25}}(d)} + \frac{1}{k + r_{\text{TF-IDF}}(d)} + \frac{1.25}{k + r_{\text{BGE}}(d)}
 $$
 
-3. **Cross-encoder reranking and adaptive Top-K**: Reranks the Top-24 candidates with `BAAI/bge-reranker-base` and keeps ranks 1 through 3 plus additional chunks up to 10 whenever reranker probability meets 0.025, reaches 0.18 of the top chunk above 0.005, or belongs to the same filing as the top chunk above 0.003, within a 2,600-word prompt budget.
+3. **Cross-encoder reranking and adaptive Top-K**: Reranks the Top-24 candidates with BAAI/bge-reranker-base and keeps ranks 1 through 3 plus additional chunks up to 10 whenever reranker probability meets 0.025, reaches 0.18 of the top chunk above 0.005, or belongs to the same filing as the top chunk above 0.003, within a 2,600-word prompt budget.
 
 ## 3. Two-Step Label-Free Threshold Calibration
 
@@ -124,8 +124,8 @@ sequenceDiagram
 
     C1->>HTTP: POST /api/stream
     C2->>HTTP: POST /api/stream
-    HTTP->>RET: Retrieve Top-3 10-K Chunks (Parallel CPU)
-    HTTP->>RET: Retrieve Top-3 10-K Chunks (Parallel CPU)
+    HTTP->>RET: Retrieve Adaptive 3 to 10 Chunks (Parallel CPU)
+    HTTP->>RET: Retrieve Adaptive 3 to 10 Chunks (Parallel CPU)
     HTTP-->>C1: SSE event retrieval
     HTTP-->>C2: SSE event retrieval
     HTTP->>LOCK: Client A acquires _gpu_lock
@@ -138,7 +138,7 @@ sequenceDiagram
     LOCK-->>HTTP: Client B releases _gpu_lock
 ```
 
-Retrieval runs concurrently on CPU so waiting clients immediately receive their Top-3 filing excerpts over SSE. GPU generation, rollback, and external response verification serialize cleanly behind `_gpu_lock`, requiring zero modifications to the upstream ProbeTok library and zero extra web-framework dependencies beyond the Python standard library.
+Retrieval runs concurrently on CPU so waiting clients immediately receive their retrieved filing excerpts over SSE. GPU generation, rollback, and external response verification serialize cleanly behind `_gpu_lock`, requiring zero modifications to the upstream ProbeTok library and zero extra web-framework dependencies beyond the Python standard library.
 
 ## 6. External Response Verification Path
 

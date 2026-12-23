@@ -1,6 +1,7 @@
 """High-level Python SDK for local deployment and large-scale batch calling of FinGuard."""
 from __future__ import annotations
 
+import importlib.util
 import os
 import sys
 from pathlib import Path
@@ -15,7 +16,17 @@ def _default_probetok_repo() -> Path:
     env = os.environ.get("PROBETOK_REPO")
     if env:
         return Path(env)
-    return Path(__file__).resolve().parents[2] / "ProbeTok-ICLR-2027-Code"
+    repo_root = Path(__file__).resolve().parents[1]
+    for name in ("ProbeTok", "ProbeTok-ICLR-2027-Code"):
+        cand = repo_root.parent / name
+        if cand.is_dir():
+            return cand
+    spec = importlib.util.find_spec("probetok")
+    if spec is not None and spec.origin is not None:
+        origin_parent = Path(spec.origin).resolve().parents[1]
+        if origin_parent.is_dir():
+            return origin_parent
+    return repo_root.parent / "ProbeTok"
 
 
 class FinGuardPipeline:
@@ -44,7 +55,7 @@ class FinGuardPipeline:
         device: str = "cuda",
         retriever_device: str = "cpu",
         enable_neural_retrieval: bool | None = None,
-        local_files_only: bool = True,
+        local_files_only: bool = False,
         reserve_gb: float = 1.5,
     ) -> "FinGuardPipeline":
         pt_repo = Path(probetok_repo) if probetok_repo is not None else _default_probetok_repo()

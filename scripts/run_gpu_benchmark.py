@@ -5,7 +5,7 @@ Phases (run separately or chained so each phase cleanly releases GPU memory):
   --phase calibrate    Verify exact sentence-boundary cache rollback + run two-step label-free calibration
   --phase halubench    Zero-shot AUROC check on PatronusAI/HaluBench FinanceBench subset
   --phase e2e          Paired Baseline RAG vs FinGuard (Rollback + Mitigation) on FinanceBench questions
-  --phase judge        Independent Lettuce-Large blind scoring of Baseline vs FinGuard sentences
+  --phase judge        Independent GPT-6.1-Sol blind scoring of Baseline vs FinGuard sentences
 """
 from __future__ import annotations
 
@@ -20,7 +20,18 @@ from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-PROBETOK_REPO = Path(os.environ.get("PROBETOK_REPO") or (REPO_ROOT.parent / "ProbeTok-ICLR-2027-Code"))
+def _resolve_probetok_repo() -> Path:
+    env = os.environ.get("PROBETOK_REPO")
+    if env:
+        return Path(env)
+    for name in ("ProbeTok", "ProbeTok-ICLR-2027-Code"):
+        cand = REPO_ROOT.parent / name
+        if cand.is_dir():
+            return cand
+    return REPO_ROOT.parent / "ProbeTok"
+
+
+PROBETOK_REPO = _resolve_probetok_repo()
 for p in (str(REPO_ROOT), str(PROBETOK_REPO)):
     if p not in sys.path:
         sys.path.insert(0, p)

@@ -4,8 +4,8 @@ Routes:
 - GET /              Local live free-question playground (when playground_path is configured) or static index.html
 - GET /playground    Local live free-question playground
 - GET /demo          Static guided demo (docs/index.html)
-- GET /api/health    Server status, GPU model, neural RAG flag, and Method A threshold presets
-- POST /api/retrieve Retrieve adaptive (3 to 6) or fixed Top-K filing excerpts
+- GET /api/health    Server status, GPU model, neural RAG flag, and calibrated threshold presets
+- POST /api/retrieve Retrieve adaptive (3 to 10) or fixed Top-K filing excerpts
 - POST /api/stream   SSE live generation, real-time sentence scoring, rollback, and regeneration
 - POST /api/verify   Verify an external or closed-source LLM answer sentence by sentence
 """
