@@ -85,7 +85,7 @@ def _add_model_args(p: argparse.ArgumentParser) -> None:
     p.add_argument("--local-files-only", action="store_true")
     p.add_argument("--reserve-gb", type=float, default=1.5)
     p.add_argument("--no-neural-retrieval", action="store_true", help="Disable BGE bi-encoder and reranker (lexical hybrid only).")
-    p.add_argument("--top-k", default="adaptive", help="Integer K or 'adaptive' for dynamic 3 to 6 chunks.")
+    p.add_argument("--top-k", default="adaptive", help="Integer K or 'adaptive' for dynamic 3 to 10 chunks.")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -95,7 +95,7 @@ def main(argv: list[str] | None = None) -> int:
     p_ret = sub.add_parser("retrieve", help="Test hybrid + neural reranker retrieval on a financial question.")
     p_ret.add_argument("--corpus", type=Path, default=REPO_ROOT / "data/corpus_10k.jsonl")
     p_ret.add_argument("--question", required=True)
-    p_ret.add_argument("--top-k", default="adaptive", help="Integer K or 'adaptive' (3 to 6 chunks).")
+    p_ret.add_argument("--top-k", default="adaptive", help="Integer K or 'adaptive' (3 to 10 chunks).")
     p_ret.add_argument("--mode", choices=("hybrid", "lexical_hybrid", "bm25", "tfidf"), default="hybrid")
     p_ret.add_argument("--no-neural-retrieval", action="store_true")
 

@@ -38,7 +38,7 @@ def _parse_top_k(raw: Any) -> int | None:
     val = int(raw)
     if val <= 0:
         return None
-    return max(1, min(val, 10))
+    return max(1, min(val, 12))
 
 
 def _parse_optional_float(raw: Any) -> float | None:

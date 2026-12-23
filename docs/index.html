@@ -409,7 +409,7 @@
       font-size: 12.5px;
       line-height: 1.5;
       color: #334155;
-      max-height: 180px;
+      max-height: 145px;
       overflow-y: auto;
       padding-right: 4px;
     }
@@ -808,7 +808,7 @@
       var CASES = [
       {
             "id": "financebench_id_02981",
-            "label": "Corning — FY2021 10-K (10.2% to 10.3% Fix)",
+            "label": "Corning — FY2021 10-K (14.6% to 10.3% Fix)",
             "query": "Taking into account the information outlined in the income statement, what is the FY2019 - FY2021 3 year average unadjusted operating income % margin for Corning? Answer in units of percents and round to one decimal place.",
             "documents": [
                   {
@@ -822,61 +822,94 @@
                   {
                         "title": "Document C",
                         "text": "[Corning | FY2020 10K | Page 69] Index Consolidated Statements of Income Corning Incorporated and Subsidiary Companies YearendedDecember31, (Inmillions,exceptpershareamounts) 2020 2019 2018 Netsales $ 11,303 $ 11,503 $ 11,290 Costofsales 7,772 7,468 6,829 Grossmargin 3,531 4,035 4,461 Operatingexpenses: Selling,generalandadministrativeexpenses 1,747 1,585 1,799 Research,developmentandengineeringexpenses 1,154 1,031 993 Amortizationofpurchasedintangibles 121 113 94 Operatingincome 509 1,306 1,575 Equityin(losses)earningsofaffiliatedcompanies(Note3) (25) 17 390 Interestincome 15 21 38 Interestexpense (276) (221) (191) Translatedearningscontract(loss)gain,net(Note15) (38) 248 (93) Transaction-relatedgain,net(Note4) 498 Otherexpense,net (60) (155) (216) Incomebeforeincometaxes 623 1,216 1,503 Provisionforincometaxes(Note8) (111) (256) (437) NetincomeattributabletoCorningIncorporated $ 512 $ 960 $ 1,066 Earningspercommonshareattributableto CorningIncorporated: Basic(Note18) $ 0.54 $ 1.11 $ 1.19 Diluted(Note18) $ 0.54 $ 1.07 $ 1.13 Theaccompanyingnotesareanintegralpartoftheseconsolidatedfinancialstatements. 70"
+                  },
+                  {
+                        "title": "Document D",
+                        "text": "[Corning | FY2022 10K | Page 23] Diluted earnings per share for the year ended December 31, 2022 increased by $0.26 per diluted share, or 20%, when compared to the year ended December 31, 2021, primarily driven by the immediate repurchase and retirement of 35 million common shares which resulted in an $803 million one-time reduction to net income available to common shareholders in 2021, partially offset by the decrease in net income attributable to Corning Incorporated as described above. Refer to Note 16 (Shareholders Equity) and Note 17 (Earnings per Common Share) in the accompanying notes to the consolidated financial statements for additional information. 2023 Corporate Outlook For the first quarter 2023, we anticipate core sales in the range of $3.2 billion to $3.4 billion. RESULTS OF OPERATIONS The following table presents selected highlights from our operations (in millions): Year ended December 31, % change 2022 2021 22 vs. 21 Net sales $ 14,189 $ 14,082 1% Gross margin $ 4,506 $ 5,063 (11%) (gross margin %) 32% 36% Selling, general and administrative expenses $ 1,898 $ 1,827 4% (as a % of net sales) 13% 13% Research, development and engineering expenses $ 1,047 $ 995 5% (as a % of net sales) 7% 7% Translated earnings contract gain, net $ 351 $ 354 (1%) (as a % of net sales)"
+                  },
+                  {
+                        "title": "Document E",
+                        "text": "[Corning | FY2022 10K | Page 59] Table of Contents Consolidated Balance Sheets Corning Incorporated and Subsidiary Companies December 31, (in millions, except share and per share amounts) 2022 2021 Assets Current assets: Cash and cash equivalents $ 1,671 $ 2,148 Trade accounts receivable, net of doubtful accounts - $40 and $42 1,721 2,004 Inventories (Note 5) 2,904 2,481 Other current assets (Notes 10 and 14) 1,157 1,026 Total current assets 7,453 7,659 Property, plant and equipment, net of accumulated depreciation - $14,147 and $13,969 (Note 8) 15,371 15,804 Goodwill, net (Note 9) 2,394 2,421 Other intangible assets, net (Note 9) 1,029 1,148 Deferred income taxes (Note 7) 1,073 1,066 Other assets (Notes 10 and 14) 2,179 2,056 Total Assets $ 29,499 $ 30,154 Liabilities and Equity Current liabilities: Current portion of long-term debt and short-term borrowings (Note 11) $ 224 $ 55 Accounts payable 1,804 1,612 Other accrued liabilities (Notes 10 and 13) 3,147 3,139 Total current liabilities 5,175 4,806 Long-term debt (Note 11) 6,687 6,989 Postretirement benefits other than pensions (Note 12) 407 622 Other liabilities (Notes 10 and 13) 4,955 5,192 Total liabilities 17,224 17,609 Commitments and contingencies (Note 13) Shareholders equity (Note 16): Common stock Par value $0.50 per share; Shares authorized 3.8 billion; Shares issued: 1.8 billion and 1.8 billion 910 907 Additional paid-in capital common stock 16,682 16,475 Retained earnings 16,778 16,389 Treasury stock, at cost; Shares held: 977 million and 970 million (20,532) (20,263) Accumulated other comprehensive loss (1,830) (1,175) Total Corning Incorporated shareholders equity 12,008 12,333 Non-controlling interest 267 212 Total equity 12,275 12,545 Total Liabilities and Equity $ 29,499 $ 30,154 The accompanying notes are an integral part of these consolidated financial statements. 60"
+                  },
+                  {
+                        "title": "Document F",
+                        "text": "[Corning | FY2020 10K | Page 71] Index Consolidated Balance Sheets Corning Incorporated and Subsidiary Companies December31, (Inmillions,exceptshareandpershareamounts) 2020 2019 Assets Currentassets: Cashandcashequivalents $ 2,672 $ 2,434 Tradeaccountsreceivable,netofdoubtfulaccounts-$46and$41 2,133 1,836 Inventories,net(Note6) 2,438 2,320 Othercurrentassets(Note11and15) 761 873 Totalcurrentassets 8,004 7,463 Property,plantandequipment,netofaccumulateddepreciation- $13,663and$12,995(Note9) 15,742 15,337 Goodwill,net(Note10) 2,460 1,935 Otherintangibleassets,net(Note10) 1,308 1,185 Deferredincometaxes(Note8) 1,121 1,157 Otherassets(Note11and15) 2,140 1,821 Total Assets $ 30,775 $ 28,898 Liabilities and Equity Currentliabilities: Currentportionoflong-termdebtandshort-termborrowings(Note12) $ 156 $ 11 Accountspayable 1,174 1,587 Otheraccruedliabilities(Note11and14) 2,437 1,923 Totalcurrentliabilities 3,767 3,521 Long-termdebt(Note12) 7,816 7,729 Postretirementbenefitsotherthanpensions(Note13) 727 671 Otherliabilities(Note11and14) 5,017 3,980 Totalliabilities 17,327 15,901 Commitments,contingenciesandguarantees(Note14) Shareholdersequity(Note17): Convertiblepreferredstock,SeriesAParvalue$100pershare; Sharesauthorized3,100;Sharesissued:2,300 2,300 2,300 CommonstockParvalue$0.50pershare;Sharesauthorized:3.8billion; Sharesissued:1,726millionand1,718million 863 859 Additionalpaid-incapitalcommonstock 14,642 14,323 Retainedearnings 16,120 16,408 Treasurystock,atcost;sharesheld:961millionand956million (19,928) (19,812) Accumulatedothercomprehensiveloss (740) (1,171) TotalCorningIncorporatedshareholdersequity 13,257 12,907 Noncontrollinginterests 191 90 Totalequity 13,448 12,997 Total Liabilities and Equity $ 30,775 $ 28,898 Theaccompanyingnotesareanintegralpartoftheseconsolidatedfinancialstatements. 72"
+                  },
+                  {
+                        "title": "Document G",
+                        "text": "[Corning | FY2022 10K | Page 23] Table of Contents 2022 Results Net sales for the year ended December 31, 2022 were $14.2 billion, a net increase of $107 million, or 1%, when compared to the year ended December 31, 2021. This is driven by 15% growth in segment net sales in Optical Communications of $674 million and 34% growth in Hemlock and Emerging Growth Businesses of $419 million, which helped offset a $394 million decrease in Display Technologies. In addition, movements in foreign exchange rates adversely impacted Cornings consolidated net sales by $616 million for the year ended December 31, 2022, when compared to the same period in 2021. For the year ended December 31, 2022, we generated net income attributable to Corning Incorporated of $1,316 million, or $1.54 per diluted share, compared to net income attributable to Corning Incorporated of $1,906 million, or $1.28 per diluted share, for the year ended December 31, 2021. When compared to 2021, the $590 million decrease was primarily driven by a $238 million increase in severance, accelerated depreciation, asset write-offs and other related charges, a $50 million increase in litigation, regulatory and other legal matters and a $120 million adverse impact from foreign currency translation."
+                  },
+                  {
+                        "title": "Document H",
+                        "text": "[Verizon | FY2021 10K | Page 93] to an increase in our discount rate assumption used to determine the current year liabilities of our pension plans and postretirement benefit plans from a weighted- average of 2.6% at December 31, 2020 to a weighted-average of 2.9% at December 31, 2021, a credit of $847 million due to the difference between our estimated and our actual return on assets and a credit of $453 million due to other actuarial assumption adjustments. During 2021, we also recorded net pre-tax severance charges of $233 million in Selling, general and administrative expense in our consolidated statements of income. During 2020, we recorded net pre-tax pension and benefits charges of $1.6 billion in our pension and postretirement benefit plans. The charges were recorded in Other income (expense), net in our consolidated statement of income and were primarily driven by a charge of $3.2 billion due to a decrease in our discount rate assumption used to determine the current year liabilities of our pension plans and postretirement benefit plans from a weighted-average of 3.3% at December 31, 2019 to a weighted-average of 2.6% at December 31, 2020, partially offset by a credit of $1.6 billion due to the difference between our estimated and our actual return on assets. During 2020, we also recorded net"
+                  },
+                  {
+                        "title": "Document I",
+                        "text": "[American Water Works | FY2021 10K | Page 85] Table of Contents American Water Works Company, Inc. and Subsidiary Companies Consolidated Statements of Operations (In millions, except per share data) For the Years Ended December 31, 2021 2020 2019 Operating revenues $ 3,930 $ 3,777 $ 3,610 Operating expenses: Operation and maintenance 1,777 1,622 1,544 Depreciation and amortization 636 604 582 General taxes 321 303 280 Other (10) Total operating expenses, net 2,734 2,529 2,396 Operating income 1,196 1,248 1,214 Other income (expense): Interest expense (403) (397) (386) Interest income 4 2 4 Non-operating benefit costs, net 78 49 16 Gain or (loss) on sale of businesses 747 (44) Other, net 18 22 29 Total other income (expense) 444 (324) (381) Income before income taxes 1,640 924 833 Provision for income taxes 377 215 212 Net income attributable to common shareholders $ 1,263 $ 709 $ 621 Basic earnings per share: (a) Net income attributable to common shareholders $ 6.96 $ 3.91 $ 3.44 Diluted earnings per share: (a) Net income attributable to common shareholders $ 6.95 $ 3.91 $ 3.43 Weighted average common shares outstanding: Basic 182 181 181 Diluted 182 182 181 (a) Amounts may not calculate due to rounding. The accompanying notes are an integral part of these Consolidated Financial Statements. 84"
+                  },
+                  {
+                        "title": "Document J",
+                        "text": "[Nike | FY2021 10K | Page 58] Table of Contents NIKE, INC. CONSOLIDATED STATEMENTS OF INCOME YEAR ENDED MAY 31, (In millions, except per share data) 2021 2020 2019 Revenues $ 44,538 $ 37,403 $ 39,117 Cost of sales 24,576 21,162 21,643 Gross profit 19,962 16,241 17,474 Demand creation expense 3,114 3,592 3,753 Operating overhead expense 9,911 9,534 8,949 Total selling and administrative expense 13,025 13,126 12,702 Interest expense (income), net 262 89 49 Other (income) expense, net 14 139 (78) Income before income taxes 6,661 2,887 4,801 Income tax expense 934 348 772 NET INCOME $ 5,727 $ 2,539 $ 4,029 Earnings per common share: Basic $ 3.64 $ 1.63 $ 2.55 Diluted $ 3.56 $ 1.60 $ 2.49 Weighted average common shares outstanding: Basic 1,573.0 1,558.8 1,579.7 Diluted 1,609.4 1,591.6 1,618.4 The accompanying Notes to the Consolidated Financial Statements are an integral part of this statement. 2021 FORM 10-K 57"
                   }
             ],
             "b1Sentences": [
                   {
-                        "text": "Based on the provided financial statements, Corning's unadjusted operating income margin for fiscal year 2019 was 11.4%, calculated by dividing the $1,306 million operating income by the $11,503 million net sales.",
+                        "text": "The three-year average unadjusted operating income margin for Corning from fiscal years 2019 to 2021 is 14.6%.",
                         "flagged": true,
                         "msg": "Hallucination detected: this red sentence is not supported by the retrieved documents."
                   },
                   {
-                        "text": "In fiscal year 2020, the margin decreased to 4.5% as operating income fell to $509 million against net sales of $11,303 million.",
+                        "text": "This figure is calculated by averaging the operating income margins of 11.4% in 2019, 4.5% in 2020, and 15.0% in 2021, based on the data provided in the Consolidated Statements of Income.",
+                        "flagged": true,
+                        "msg": "Another hallucination is detected here in real time."
+                  },
+                  {
+                        "text": "In 2019, the company reported $1,306 million in operating income on $11,503 million in net sales, resulting in a margin of approximately 11.4%.",
                         "flagged": false,
                         "msg": ""
                   },
                   {
-                        "text": "For fiscal year 2021, the margin improved significantly to 14.7% with operating income reaching $2,112 million on net sales of $14,082 million.",
-                        "flagged": true,
-                        "msg": "Another hallucination is detected here in real time."
+                        "text": "For 2020, operating income decreased to $509 million on net sales of $11,303 million, yielding a margin of roughly 4.5%.",
+                        "flagged": false,
+                        "msg": ""
                   },
                   {
-                        "text": "Averaging these three specific annual margins results in a 3-year unadjusted operating income margin of 10.2%.",
-                        "flagged": true,
-                        "msg": "Another hallucination is detected here in real time."
-                  },
-                  {
-                        "text": "This figure is derived strictly from the operating income and net sales figures presented in the Consolidated Statements of Income for the years 2019, 2020, and 2021.",
+                        "text": "In 2021, operating income rose significantly to $2,112 million with net sales of $14,082 million, creating a margin of about 15.0%.",
                         "flagged": false,
                         "msg": ""
                   }
             ],
             "b2Sentences": [
                   {
-                        "bad": "Based on the provided financial statements, Corning's unadjusted operating income margin for fiscal year 2019 was 11.4%, calculated by dividing the $1,306 million operating income by the $11,503 million net sales.",
-                        "good": "Based on the provided excerpts, Corning reported operating income of $1,306 million for FY2019, $509 million for FY2020, and $2,112 million for FY2021.",
+                        "bad": "The three-year average unadjusted operating income margin for Corning from fiscal years 2019 to 2021 is 14.6%.",
+                        "good": "Based on the provided financial statements, Corning's unadjusted operating income for fiscal year 2019 was $1,306 million, while the figures for 2020 and 2021 were $509 million and $2,112 million respectively.",
                         "msg": "Hallucination detected! Generation paused immediately."
                   },
                   {
                         "bad": null,
-                        "good": "The corresponding net sales for these three fiscal years were $11,503 million, $11,303 million, and $14,082 million, respectively.",
+                        "good": "The corresponding net sales for these three years were $11,503 million, $11,303 million, and $14,082 million.",
                         "msg": ""
                   },
                   {
                         "bad": null,
-                        "good": "To calculate the unadjusted operating income margin for each year, the operating income is divided by the net sales, resulting in approximately 11.4% for 2019, 4.5% for 2020, and 15.0% for 2021.",
+                        "good": "Calculating the individual operating margin percentages yields approximately 11.4% for 2019, 4.5% for 2020, and 15.0% for 2021.",
                         "msg": ""
                   },
                   {
                         "bad": null,
-                        "good": "Averaging these three annual margins yields a 3-year unadjusted operating income margin of 10.3%.",
+                        "good": "The average of these three percentages results in a 3-year unadjusted operating income margin of 10.3%.",
                         "msg": ""
+                  },
+                  {
+                        "bad": "This metric reflects the significant volatility in operating performance driven by factors such as the one-time transaction gain in 2020 and the recovery in 2021.",
+                        "good": "This metric reflects the significant volatility in Corning's performance over this period, particularly the sharp decline in 2020 followed by a recovery in 2021.",
+                        "msg": "Another hallucination detected! Click to regenerate."
                   }
             ]
       },
       {
             "id": "financebench_id_08135",
-            "label": "Amazon — FY2017 10-K (2 Mitigations)",
+            "label": "Amazon — FY2017 10-K (Breakdown Error Fix)",
             "query": "What is Amazon's year-over-year change in revenue from FY2016 to FY2017 (in units of percents and round to one decimal place)? Calculate what was asked by utilizing the line items clearly shown in the statement of income.",
             "documents": [
                   {
@@ -890,6 +923,18 @@
                   {
                         "title": "Document C",
                         "text": "[Amazon | FY2019 10K | Page 37] Table of Contents AMAZON.COM, INC. CONSOLIDATED STATEMENTS OF OPERATIONS (in millions, except per share data) Year Ended December 31, 2017 2018 2019 Net product sales $ 118,573 $ 141,915 $ 160,408 Net service sales 59,293 90,972 120,114 Total net sales 177,866 232,887 280,522 Operating expenses: Cost of sales 111,934 139,156 165,536 Fulfillment 25,249 34,027 40,232 Technology and content 22,620 28,837 35,931 Marketing 10,069 13,814 18,878 General and administrative 3,674 4,336 5,203 Other operating expense (income), net 214 296 201 Total operating expenses 173,760 220,466 265,981 Operating income 4,106 12,421 14,541 Interest income 202 440 832 Interest expense (848) (1,417) (1,600) Other income (expense), net 346 (183) 203 Total non-operating income (expense) (300) (1,160) (565) Income before income taxes 3,806 11,261 13,976 Provision for income taxes (769) (1,197) (2,374) Equity-method investment activity, net of tax (4) 9 (14) Net income $ 3,033 $ 10,073 $ 11,588 Basic earnings per share $ 6.32 $ 20.68 $ 23.46 Diluted earnings per share $ 6.15 $ 20.14 $ 23.01 Weighted-average shares used in computation of earnings per share: Basic 480 487 494 Diluted 493 500 504 See accompanying notes to consolidated financial statements. 38"
+                  },
+                  {
+                        "title": "Document D",
+                        "text": "[Microsoft | FY2016 10K | Page 51] Table of Contents PART II Item 8 ITEM 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA INCOME STATEMENTS (In millions, except per share amounts) Year Ended June 30, 2016 2015 2014 Revenue: Product $ 61,502 $ 75,956 $ 72,948 Service and other 23,818 17,624 13,885 Total revenue 85,320 93,580 86,833 Cost of revenue: Product 17,880 21,410 16,681 Service and other 14,900 11,628 10,397 Total cost of revenue 32,780 33,038 27,078 Gross margin 52,540 60,542 59,755 Research and development 11,988 12,046 11,381 Sales and marketing 14,697 15,713 15,811 General and administrative 4,563 4,611 4,677 Impairment, integration, and restructuring 1,110 10,011 127 Operating income 20,182 18,161 27,759 Other income (expense), net (431) 346 61 Income before income taxes 19,751 18,507 27,820 Provision for income taxes 2,953 6,314 5,746 Net income $ 16,798 $ 12,193 $ 22,074 Earnings per share: Basic $ 2.12 $ 1.49 $ 2.66 Diluted $ 2.10 $ 1.48 $ 2.63 Weighted average shares outstanding: Basic 7,925 8,177 8,299 Diluted 8,013 8,254 8,399 Cash dividends declared per common share $ 1.44 $ 1.24 $ 1.12 See accompanying notes. 52"
+                  },
+                  {
+                        "title": "Document E",
+                        "text": "[Adobe | FY2017 10K | Page 60] Table of Contents 61 ADOBE SYSTEMS INCORPORATED CONSOLIDATED STATEMENTS OF CASH FLOWS (In thousands) Years Ended December 1, 2017 December 2, 2016 November 27, 2015 Cash flows from operating activities: Net income $ 1,693,954 $ 1,168,782 $ 629,551 Adjustments to reconcile net income to net cash provided by operating activities: Depreciation, amortization and accretion 325,997 331,535 339,473 Stock-based compensation 451,451 349,912 335,859 Deferred income taxes 51,605 24,222 (69,657) Gain on the sale of property (21,415) Unrealized (gains) losses on investments (5,494) 3,145 (9,210) Excess tax benefits from stock-based compensation (75,105) (68,153) Other non-cash items 4,625 2,022 1,216 Changes in operating assets and liabilities, net of acquired assets and assumed liabilities: Trade receivables, net (187,173) (160,416) (79,502) Prepaid expenses and other current assets 28,040 (71,021) (7,701) Trade payables (45,186) (6,281) 22,870 Accrued expenses 154,125 64,978 (22,564) Income taxes payable (34,493) 43,115 97,934 Deferred revenue 475,402 524,840 320,801 Net cash provided by operating activities 2,912,853 2,199,728 1,469,502 Cash flows from investing activities: Purchases of short-term investments (1,931,011) (2,285,222) (2,064,833) Maturities of short-term investments 759,737 769,228 371,790 Proceeds from sales of short-term investments 1,393,929 860,849 1,176,476 Acquisitions, net of cash acquired (459,626) (48,427) (826,004) Purchases of property and equipment (178,122) (203,805) (184,936) Proceeds from sale of property 57,779 Purchases of long-term investments, intangibles and other assets (29,918) (58,433) (22,779) Proceeds from sale of long-term investments 2,134 5,777 4,149 Net cash used for investing activities (442,877) (960,033) (1,488,358) Cash flows from financing activities:"
+                  },
+                  {
+                        "title": "Document F",
+                        "text": "[Adobe | FY2016 10K | Page 61] Table of Contents 62 ADOBE SYSTEMS INCORPORATED CONSOLIDATED STATEMENTS OF INCOME (In thousands, except per share data) Years Ended December 2, 2016 November 27, 2015 November 28, 2014 Revenue: Subscription $ 4,584,833 $ 3,223,904 $ 2,076,584 Product 800,498 1,125,146 1,627,803 Services and support 469,099 446,461 442,678 Total revenue 5,854,430 4,795,511 4,147,065 Cost of revenue: Subscription 461,860 409,194 335,432 Product 68,917 90,035 97,099 Services and support 289,131 245,088 189,549 Total cost of revenue 819,908 744,317 622,080 Gross profit 5,034,522 4,051,194 3,524,985 Operating expenses: Research and development 975,987 862,730 844,353 Sales and marketing 1,910,197 1,683,242 1,652,308 General and administrative 577,710 531,919 543,332 Restructuring and other charges (1,508) 1,559 19,883 Amortization of purchased intangibles 78,534 68,649 52,424 Total operating expenses 3,540,920 3,148,099 3,112,300 Operating income 1,493,602 903,095 412,685 Non-operating income (expense): Interest and other income (expense), net 13,548 33,909 7,267 Interest expense (70,442) (64,184) (59,732) Investment gains (losses), net (1,570) 961 1,156 Total non-operating income (expense), net (58,464) (29,314) (51,309) Income before income taxes 1,435,138 873,781 361,376 Provision for income taxes 266,356 244,230 92,981 Net income $ 1,168,782 $ 629,551 $ 268,395 Basic net income per share $ 2.35 $ 1.26 $ 0.54 Shares used to compute basic net income per share 498,345 498,764 497,867 Diluted net income per share $ 2.32 $ 1.24 $ 0.53 Shares used to compute diluted net income per share 504,299 507,164 508,480 See accompanying Notes to Consolidated Financial Statements."
                   }
             ],
             "b1Sentences": [
@@ -899,240 +944,222 @@
                         "msg": "Hallucination detected: this red sentence is not supported by the retrieved documents."
                   },
                   {
-                        "text": "This significant expansion was driven primarily by a 25.3% increase in net product sales, which rose from $94,665 million to $118,573 million.",
+                        "text": "This significant expansion was driven primarily by a 25.4% increase in net product sales, which rose from $94,665 million to $118,573 million.",
                         "flagged": true,
                         "msg": "Another hallucination is detected here in real time."
                   },
                   {
-                        "text": "Additionally, net service sales grew substantially by 43.4%, climbing from $41,322 million to $59,293 million over the same period.",
+                        "text": "Additionally, net service sales grew substantially by 42.5%, climbing from $41,322 million to $59,293 million over the same period.",
                         "flagged": true,
                         "msg": "Another hallucination is detected here in real time."
                   },
                   {
-                        "text": "The combined effect of these sales categories pushed the company's overall revenue up by approximately $41.9 million.",
-                        "flagged": true,
-                        "msg": "Another hallucination is detected here in real time."
-                  },
-                  {
-                        "text": "These figures are derived directly from the Consolidated Statements of Operations provided in the FY2017 10-K filing.",
+                        "text": "The combined effect of these increases in both product and service categories propelled the overall revenue surge.",
                         "flagged": false,
                         "msg": ""
                   },
                   {
-                        "text": "Consequently, the revenue growth reflects Amazon's accelerating scale in both its retail and service divisions during this fiscal year.",
-                        "flagged": true,
-                        "msg": "Another hallucination is detected here in real time."
+                        "text": "These figures are explicitly detailed in the Consolidated Statements of Operations provided in the excerpts.",
+                        "flagged": false,
+                        "msg": ""
                   }
             ],
             "b2Sentences": [
                   {
                         "bad": "Amazon's total net sales increased from $135,987 million in FY2016 to $177,866 million in FY2017, representing a year-over-year growth of 30.8%.",
-                        "good": "Amazon's total net sales increased from $135,987 million in FY2016 to $177,866 million in FY2017.",
+                        "good": "Amazon's total net sales increased from $135,987 million in fiscal year 2016 to $177,866 million in fiscal year 2017.",
                         "msg": "Hallucination detected! Generation paused immediately."
                   },
                   {
                         "bad": null,
-                        "good": "This growth was driven by significant increases in both net product sales, which rose from $94,665 million to $118,573 million, and net service sales, which grew from $41,322 million to $59,293 million.",
+                        "good": "This growth was driven by a rise in net product sales from $94,665 million to $118,573 million and an increase in net service sales from $41,322 million to $59,293 million.",
                         "msg": ""
                   },
                   {
                         "bad": null,
-                        "good": "By calculating the difference between these two years' total net sales and dividing by the FY2016 figure, the year-over-year revenue change is determined to be 30.8%.",
+                        "good": "The year-over-year change in revenue for this period is approximately 30.8%.",
                         "msg": ""
                   },
                   {
-                        "bad": "This substantial expansion reflects the company's continued scaling of its core retail and service operations during this period.",
-                        "good": "This calculation reflects a substantial expansion in Amazon's overall revenue base over that single fiscal period.",
-                        "msg": "Another hallucination detected! Click to regenerate."
+                        "bad": null,
+                        "good": "This calculation is derived by taking the difference between the 2017 and 2016 total net sales figures and dividing by the 2016 total.",
+                        "msg": ""
                   },
                   {
                         "bad": null,
-                        "good": "The data confirms that revenue grew at a rate of 30.8% from FY2016 to FY2017 based on the provided financial statements.",
+                        "good": "The resulting percentage reflects the significant expansion in both product and service revenue streams during that fiscal year.",
                         "msg": ""
                   }
             ]
       },
       {
-            "id": "financebench_id_01009",
-            "label": "PepsiCo — FY2022 10-K (1 Mitigation)",
-            "query": "What are the geographies that Pepsico primarily operates in as of FY2022?",
+            "id": "financebench_id_01491",
+            "label": "Johnson & Johnson — 2023 8-K (1 Mitigation)",
+            "query": "What is the amount of the cash proceeds that JnJ realised from the separation of Kenvue (formerly Consumer Health business segment), as of August 30, 2023?",
             "documents": [
                   {
                         "title": "Document A",
-                        "text": "[PepsiCo | FY2022 10K | Page 4] began to distribute Hard MTN Dew, an alcoholic beverage manufactured and owned by the Boston Beer Company. In the first quarter of 2022, we sold our Tropicana, Naked and other select juice brands to PAI Partners, while retaining a 39% noncontrolling interest in a newly formed joint venture, Tropicana Brands Group (TBG), operating across North America and Europe (Juice Transaction). In the United States, PepsiCo acts as the exclusive distributor for TBGs portfolio of brands for small-format and foodservice customers with chilled direct-store-delivery (DSD). See Note 13 to our consolidated financial statements for further information. Latin America Either independently or in conjunction with third parties, LatAm makes, markets, distributes and sells a number of convenient food brands including Cheetos, Doritos, Emperador, Lays, Marias Gamesa, Ruffles, Sabritas, Saladitas and Tostitos, as well as many Quaker-branded convenient foods. LatAm also, either independently or in conjunction with third parties, makes, markets, distributes and sells beverage concentrates, fountain syrups and finished goods under various beverage brands including 7UP, Diet 7UP, Gatorade, H2oh!, Manzanita Sol, Mirinda, Pepsi, Pepsi Black, San Carlos and Toddy. These branded products are sold to authorized and independent bottlers, independent distributors and retailers. LatAm 3"
+                        "text": "[Johnson & Johnson | JOHNSON JOHNSON 2023 8K dated-2023-08-30 | Page 3] Company maintains its quarterly dividend of $1.19 per share New Brunswick, N.J. (August 30, 2023) Johnson & Johnson (NYSE: JNJ) (the Company) today announced updates to its financials and 2023 guidance which reflect its operations as a company focused on transformational innovation in Pharmaceutical and MedTech. The Company has published a recorded webinar for investors to provide additional context behind the updated financials and 2023 guidance found in this release, which may be accessed by visiting the Investors section of the Company's website at webcasts & presentations. The completion of this transaction uniquely positions Johnson & Johnson as a Pharmaceutical and MedTech company focused on delivering transformative healthcare solutions to patients, said Joaquin Duato, Chairman of the Board and Chief Executive Officer. We are incredibly proud of the focus and dedication of our employees worldwide to achieve this milestone, which we are confident will unlock near- and long- term value for all of our stakeholders. As previously announced, the Company recently completed an exchange offer to finalize the separation of Kenvue Inc., formerly Johnson & Johnsons Consumer Health business. As a result of the completion of the exchange offer, Johnson & Johnson will now present its Consumer Health business financial results as discontinued operations, including a gain of approximately $20 billion in the third quarter of 2023."
                   },
                   {
                         "title": "Document B",
-                        "text": "[PepsiCo | FY2022 10K | Page 3] SodaStream. Through our operations, authorized bottlers, contract manufacturers and other third parties, we make, market, distribute and sell a wide variety of beverages and convenient foods, serving customers and consumers in more than 200 countries and territories. Our Operations We are organized into seven reportable segments (also referred to as divisions), as follows: 1) Frito-Lay North America (FLNA), which includes our branded convenient food businesses in the United States and Canada; 2) Quaker Foods North America (QFNA), which includes our branded convenient food businesses, such as cereal, rice, pasta and other branded food, in the United States and Canada; 3) PepsiCo Beverages North America (PBNA), which includes our beverage businesses in the United States and Canada; 4) Latin America (LatAm), which includes all of our beverage and convenient food businesses in Latin America; 5) Europe, which includes all of our beverage and convenient food businesses in Europe; 2"
+                        "text": "[Johnson & Johnson | JOHNSON JOHNSON 2023 8K dated-2023-08-30 | Page 3] Exhibit 99.1 Johnson & Johnson Announces Updated Financials and 2023 Guidance Following Completion of the Kenvue Separation Company expects increased 2023 Reported Sales Growth of 7.0% - 8.0%, Operational Sales Growth of 7.5% - 8.5%, and Adjusted Operational Sales Growth of 6.2% - 7.2%; Figures exclude the COVID-19 Vaccine Company expects 2023 Adjusted Reported Earnings Per Share (EPS) of $10.00 - $10.10, reflecting increased growth of 12.5% at the mid-point and Adjusted Operational EPS of $9.90 - $10.00, reflecting increased growth of 11.5% at the mid- point Company reduced outstanding share count by approximately 191 million; 2023 guidance reflects only a partial-year benefit of approximately 73.5 million shares or $0.28 benefit to EPS Company secured $13.2 billion in cash proceeds from the Kenvue debt offering and initial public offering and maintains 9.5% of equity stake in Kenvue"
                   },
                   {
                         "title": "Document C",
-                        "text": "[PepsiCo | FY2022 10K | Page 4] Table of Contents 6) Africa, Middle East and South Asia (AMESA), which includes all of our beverage and convenient food businesses in Africa, the Middle East and South Asia; and 7) Asia Pacific, Australia and New Zealand and China Region (APAC), which includes all of our beverage and convenient food businesses in Asia Pacific, Australia and New Zealand, and China region. Frito-Lay North America Either independently or in conjunction with third parties, FLNA makes, markets, distributes and sells branded convenient foods. These foods include branded dips, Cheetos cheese-flavored snacks, Doritos tortilla chips, Fritos corn chips, Lays potato chips, Ruffles potato chips and Tostitos tortilla chips. FLNAs branded products are sold to independent distributors and retailers. In addition, FLNAs joint venture with Strauss Group makes, markets, distributes and sells Sabra refrigerated dips and spreads. Quaker Foods North America Either independently or in conjunction with third parties, QFNA makes, markets, distributes and sells branded convenient foods, which include cereals, rice, pasta and other branded products. QFNAs products include Capn Crunch cereal, Life cereal, Pearl Milling Company syrups and mixes, Quaker Chewy granola bars, Quaker grits, Quaker oatmeal, Quaker rice cakes, Quaker Simply Granola and Rice-A-Roni side dishes. QFNAs branded products are sold to independent distributors and retailers. PepsiCo Beverages North America Either"
+                        "text": "[Johnson & Johnson | JOHNSON JOHNSON 2022 10K | Page 45] JOHNSON & JOHNSON AND SUBSIDIARIES CONSOLIDATED BALANCE SHEETS At January 1, 2023 and January 2, 2022 (Dollars in Millions Except Share and Per Share Amounts) (Note 1) 2022 2021 Assets Current assets Cash and cash equivalents (Notes 1 and 2) $ 14,127 14,487 Marketable securities (Notes 1 and 2) 9,392 17,121 Accounts receivable trade, less allowances for doubtful accounts $203 (2021, $230) 16,160 15,283 Inventories (Notes 1 and 3) 12,483 10,387 Prepaid expenses and other receivables 3,132 3,701 Total current assets 55,294 60,979 Property, plant and equipment, net (Notes 1 and 4) 19,803 18,962 Intangible assets, net (Notes 1 and 5) 48,325 46,392 Goodwill (Notes 1 and 5) 45,231 35,246 Deferred taxes on income (Note 8) 9,123 10,223 Other assets 9,602 10,216 Total assets $ 187,378 182,018 Liabilities and Shareholders Equity Current liabilities Loans and notes payable (Note 7) $ 12,771 3,766 Accounts payable 11,703 11,055 Accrued liabilities 11,456 13,612 Accrued rebates, returns and promotions 14,417 12,095 Accrued compensation and employee related obligations 3,328 3,586 Accrued taxes on income (Note 8) 2,127 1,112 Total current liabilities 55,802 45,226 Long-term debt (Note 7) 26,888 29,985 Deferred taxes on income (Note 8) 6,374 7,487 Employee related obligations (Notes 9 and 10) 6,767 8,898 Long-term taxes payable (Note 1) 4,306 5,713 Other liabilities 10,437 10,686 Total liabilities 110,574 107,995 Commitments and Contingencies (Note 19) Shareholders equity"
                   },
                   {
                         "title": "Document D",
-                        "text": "[PepsiCo | FY2022 10K | Page 4] Quaker rice cakes, Quaker Simply Granola and Rice-A-Roni side dishes. QFNAs branded products are sold to independent distributors and retailers. PepsiCo Beverages North America Either independently or in conjunction with third parties, PBNA makes, markets and sells beverage concentrates, fountain syrups and finished goods under various beverage brands including Aquafina, Diet Mountain Dew, Diet Pepsi, Gatorade, Gatorade Zero, Mountain Dew, Pepsi and Propel. PBNA operates its own bottling plants and distribution facilities and sells branded finished goods directly to independent distributors and retailers. PBNA also sells concentrate and finished goods for our brands to authorized and independent bottlers, who in turn sell our branded finished goods to independent distributors and retailers in certain markets. PBNA also, either independently or in conjunction with third parties, makes, markets, distributes and sells ready- to-drink tea and coffee products through joint ventures with Unilever (under the Lipton brand name) and Starbucks, respectively. Further, PBNA manufactures and distributes certain brands licensed from Keurig Dr Pepper Inc., including Crush, Dr Pepper and Schweppes, and certain juice brands licensed from Dole Food Company, Inc. and Ocean Spray Cranberries, Inc. In 2022, PBNA began to distribute Hard MTN Dew, an alcoholic beverage manufactured and owned by the Boston Beer Company. In the first quarter of 2022, we sold"
-                  },
-                  {
-                        "title": "Document E",
-                        "text": "[PepsiCo | FY2022 10K | Page 25] Table of Contents Item 2. Properties. Our principal executive office located in Purchase, New York and our facilities located in Plano, Texas, all of which we own, are our most significant corporate properties. In connection with making, marketing, distributing and selling our products, each division utilizes manufacturing, processing, bottling and production plants, warehouses, distribution centers, storage facilities, offices, including division headquarters, research and development facilities and other facilities, all of which are either owned or leased. Significant properties by division are as follows: Property Type Location Owned/ Leased FLNA Research and development facility Plano, Texas Owned QFNA Convenient food plant Cedar Rapids, Iowa Owned PBNA Research and development facility Valhalla, New York Owned PBNA Concentrate plant Arlington, Texas Owned LatAm Convenient food plant Celaya, Mexico Owned LatAm Two convenient food plants Vallejo, Mexico Owned Europe Convenient food plant Leicester, United Kingdom Leased Europe Convenient food plant Kashira, Russia Owned Europe Manufacturing plant Lehavim, Israel Owned Europe Dairy plant Moscow, Russia Owned AMESA Convenient food plant Riyadh, Saudi Arabia Owned APAC Convenient food plant Wuhan, China Owned FLNA, QFNA, PBNA Shared service center Winston Salem, North Carolina Leased PBNA, LatAm Concentrate plant Colonia, Uruguay Owned PBNA, Europe, AMESA Two concentrate plants Cork, Ireland Owned PBNA, AMESA, APAC Concentrate plant Singapore Owned"
-                  },
-                  {
-                        "title": "Document F",
-                        "text": "[PepsiCo | FY2022 10K | Page 63] Table of Contents Consolidated Statement of Cash Flows PepsiCo, Inc. and Subsidiaries Fiscal years ended December 31, 2022, December 25, 2021 and December 26, 2020 (in millions) 2022 2021 2020 Operating Activities Net income $ 8,978 $ 7,679 $ 7,175 Depreciation and amortization 2,763 2,710 2,548 Gain associated with the Juice Transaction (3,321) Impairment and other charges 3,618 Operating lease right-of-use asset amortization 517 505 478 Share-based compensation expense 343 301 264 Restructuring and impairment charges 411 247 289 Cash payments for restructuring charges (224) (256) (255) Acquisition and divestiture-related charges 80 (4) 255 Cash payments for acquisition and divestiture-related charges (46) (176) (131) Pension and retiree medical plan expenses 419 123 408 Pension and retiree medical plan contributions (384) (785) (562) Deferred income taxes and other tax charges and credits (873) 298 361 Tax expense related to the TCJ Act 86 190 Tax payments related to the TCJ Act (309) (309) (78) Change in assets and liabilities: Accounts and notes receivable (1,763) (651) (420) Inventories (1,142) (582) (516) Prepaid expenses and other current assets 118 159 26 Accounts payable and other current liabilities 1,842 1,762 766 Income taxes payable 57 30 (159) Other, net (359) 375 164 Net Cash Provided by Operating Activities 10,811 11,616 10,613 Investing Activities Capital spending (5,207) (4,625) (4,240) Sales of property, plant and equipment 251 166 55 Acquisitions, net of cash acquired, investments in noncontrolled affiliates and purchases of intangible and other assets (873) (61) (6,372) Proceeds associated with the Juice Transaction 3,456"
+                        "text": "[Johnson & Johnson | JOHNSON JOHNSON 2023Q2 EARNINGS | Page 9] Johnson & Johnson and Subsidiaries Condensed Consolidated Statement of Earnings (Unaudited; in Millions Except Per Share Figures) Percent Percent Percent Increase Amount to Sales Amount to Sales (Decrease) Sales to customers 25,530 $ 100.0 24,020 $ 100.0 6.3 Cost of products sold 8,212 32.2 7,919 33.0 3.7 Gross Profit 17,318 67.8 16,101 67.0 7.6 Selling, marketing and administrative expenses 6,665 26.1 6,226 25.9 7.1 Research and development expense 3,829 15.0 3,703 15.4 3.4 Interest (income) expense, net (23) (0.1) (26) (0.1) Other (income) expense, net* (60) (0.2) 273 1.1 Restructuring 145 0.5 85 0.4 Earnings before provision for taxes on income 6,762 26.5 5,840 24.3 15.8 Provision for taxes on income 1,618 6.4 1,026 4.3 57.7 Net earnings 5,144 $ 20.1 4,814 $ 20.0 6.9 Net earnings per share (Diluted) $ 1.96 1.80 $ 8.9 Average shares outstanding (Diluted) 2,625.7 2,667.9 Effective tax rate 23.9 % 17.6 % Adjusted earnings before provision for taxes and net earnings (1) Earnings before provision for taxes on income 8,824 $ 34.6 8,171 $ 34.0 8.0 Net earnings 7,358 $ 28.8 6,912 $ 28.8 6.5 Net earnings per share (Diluted) $ 2.80 2.59 $ 8.1 Effective tax rate 16.6 % 15.4 % (1) See Reconciliation of Non-GAAP Financial Measures. SECOND QUARTER 2023 2022 * Fiscal second quarter Other (income) expense, net includes $37 million related to the Company's 10.4% non-controlling interest in Kenvue, Inc. from the time of the initial public offering on May 8, 2023 through the end of the fiscal second quarter."
                   }
             ],
             "b1Sentences": [
                   {
-                        "text": "Based on the provided excerpts, PepsiCo organizes its operations into seven reportable segments that cover specific global geographies.",
+                        "text": "Based on the August 30, 2023 filing, Johnson & Johnson secured $13.2 billion in cash proceeds from the Kenvue debt offering and initial public offering.",
                         "flagged": false,
                         "msg": ""
                   },
                   {
-                        "text": "These regions include Frito-Lay North America and Quaker Foods North America, which serve the United States and Canada.",
+                        "text": "This transaction finalized the separation of the Consumer Health business, which is now presented as discontinued operations.",
                         "flagged": false,
                         "msg": ""
                   },
                   {
-                        "text": "The company also operates distinct divisions for Latin America, Europe, Africa, Middle East and South Asia, and the Asia Pacific, Australia, New Zealand, and China region.",
+                        "text": "The company also maintains a 9.5% equity stake in Kenvue following the exchange offer.",
                         "flagged": false,
                         "msg": ""
                   },
                   {
-                        "text": "Collectively, these segments allow PepsiCo to make, market, distribute, and sell a wide variety of beverages and convenient foods in more than 200 countries and territories.",
+                        "text": "Additionally, the separation resulted in a gain of approximately $20 billion recognized in the third quarter of 2023.",
                         "flagged": false,
                         "msg": ""
                   },
                   {
-                        "text": "Specific operational details confirm that Latin America handles brands like Cheetos and Gatorade, while the Europe segment includes facilities in the United Kingdom, Russia, and Israel.",
+                        "text": "These financial updates reflect the company's transition to a focus on Pharmaceutical and MedTech operations.",
+                        "flagged": false,
+                        "msg": ""
+                  },
+                  {
+                        "text": "The cash proceeds and equity stake represent the primary financial realizations from this strategic restructuring.",
                         "flagged": true,
                         "msg": "Hallucination detected: this red sentence is not supported by the retrieved documents."
-                  },
-                  {
-                        "text": "The Asia Pacific division explicitly includes China, Australia, and New Zealand alongside the broader Asia Pacific region.",
-                        "flagged": false,
-                        "msg": ""
                   }
             ],
             "b2Sentences": [
                   {
                         "bad": null,
-                        "good": "Based on the provided excerpts, PepsiCo organizes its operations into seven reportable segments that cover specific global geographies.",
+                        "good": "Based on the August 30, 2023 filing, Johnson & Johnson secured $13.2 billion in cash proceeds from the Kenvue debt offering and initial public offering.",
                         "msg": ""
                   },
                   {
                         "bad": null,
-                        "good": "These regions include Frito-Lay North America and Quaker Foods North America, which serve the United States and Canada.",
+                        "good": "This transaction finalized the separation of the Consumer Health business, which is now presented as discontinued operations.",
                         "msg": ""
                   },
                   {
                         "bad": null,
-                        "good": "The company also operates distinct divisions for Latin America, Europe, Africa, Middle East and South Asia, and the Asia Pacific, Australia, New Zealand, and China region.",
+                        "good": "The company also maintains a 9.5% equity stake in Kenvue following the exchange offer.",
                         "msg": ""
                   },
                   {
                         "bad": null,
-                        "good": "Collectively, these segments allow PepsiCo to make, market, distribute, and sell a wide variety of beverages and convenient foods in more than 200 countries and territories.",
+                        "good": "Additionally, the separation resulted in a gain of approximately $20 billion recognized in the third quarter of 2023.",
                         "msg": ""
                   },
                   {
-                        "bad": "Specific operational details confirm that Latin America handles brands like Cheetos and Gatorade, while the Europe segment includes facilities in the United Kingdom, Russia, and Israel.",
-                        "good": "Specific geographic locations for significant properties are further detailed, including facilities in Plano, Texas; Purchase, New York; Celaya and Vallejo, Mexico; Leicester and Kashira, United Kingdom and Russia respectively; Riyadh, Saudi Arabia; and Wuhan, China.",
+                        "bad": null,
+                        "good": "These financial updates reflect the company's transition to a focus on Pharmaceutical and MedTech operations.",
+                        "msg": ""
+                  },
+                  {
+                        "bad": "The cash proceeds and equity stake represent the primary financial realizations from this strategic restructuring.",
+                        "good": "The cash proceeds are distinct from the non-cash equity interest retained by Johnson & Johnson.",
                         "msg": "Hallucination detected! Generation paused immediately."
-                  },
-                  {
-                        "bad": null,
-                        "good": "This global footprint supports the company's strategy of utilizing both owned and leased manufacturing, processing, and distribution facilities across these diverse markets.",
-                        "msg": ""
                   }
             ]
       },
       {
-            "id": "financebench_id_01981",
-            "label": "American Express — FY2022 10-K (1 Mitigation)",
-            "query": "Was American Express able to retain card members during 2022?",
+            "id": "financebench_id_03882",
+            "label": "Amcor — FY2020 10-K (1 Mitigation)",
+            "query": "What is Amcor's year end FY2020 net AR (in USD millions)? Address the question by adopting the perspective of a financial analyst who can only use the details shown within the balance sheet.",
             "documents": [
                   {
                         "title": "Document A",
-                        "text": "[American Express | FY2022 10K | Page 44] most significant driver of our financial results, increased 23 percent year-over-year (25 percent on an FX-adjusted basis ), demonstrating our continued ability to acquire, engage and retain high-spending, premium Card Members. U.S. Consumer billed business grew by 24 percent year-over-year, reflecting continued strength in spending trends from our premium U.S. consumer Card Members. Billed business in our Commercial Services segment grew by 21 percent on a year-over-year basis, reflecting continued growth from U.S. small and mid-sized enterprise customers, as well as continued steady recovery in spending by our U.S. large and global corporate clients. International billed business grew by 23 percent year-over-year (36 percent on an FX-adjusted basis ), driven by a strong recovery in spend across both consumer and commercial customers. T&E spending momentum remained strong throughout the year, while year-over-year Goods & Services spending growth slowed towards the end of the year following the large pandemic recovery growth rates experienced earlier in the year. Inflation was a modest contributor to our strong billed business growth, while the continuing strengthening of the U.S. dollar, relative to the prior year, against most major currencies in which we operate, had a negative impact on our international billings. Total revenues net of interest expense increased 25 percent year-over-year (27 percent on an"
+                        "text": "[Amcor | FY2020 10K | Page 49] Amcor plc and Subsidiaries Consolidated Balance Sheet (in millions) As of June 30, 2020 2019 Assets Current assets: Cash and cash equivalents $ 742.6 $ 601.6 Trade receivables, net 1,615.9 1,864.3 Inventories, net 1,831.9 1,953.8 Prepaid expenses and other current assets 344.3 374.3 Assets held for sale 416.1 Total current assets 4,534.7 5,210.1 Non-current assets: Investments in affiliated companies 77.7 98.9 Property, plant and equipment, net 3,614.8 3,975.0 Operating lease assets 525.3 Deferred tax assets 135.4 190.9 Other intangible assets, net 1,994.3 2,306.8 Goodwill 5,339.3 5,156.0 Employee benefit assets 43.4 40.2 Other non-current assets 177.2 187.1 Total non-current assets 11,907.4 11,954.9 Total assets $ 16,442.1 $ 17,165.0 Liabilities Current liabilities: Current portion of long-term debt $ 11.1 $ 5.4 Short-term debt 195.2 788.8 Trade payables 2,170.8 2,303.4 Accrued employee costs 476.5 378.4 Other current liabilities 1,120.0 1,044.9 Liabilities held for sale 20.9 Total current liabilities 3,973.6 4,541.8 Non-current liabilities: Long-term debt, less current portion 6,028.4 5,309.0 Operating lease liabilities 465.7 Deferred tax liabilities 672.4 1,011.7 Employee benefit obligations 391.7 386.8 Other non-current liabilities 223.2 241.0 Total non-current liabilities 7,781.4 6,948.5 Total liabilities 11,755.0 11,490.3 Commitments and contingencies (See Note 19) Shareholders' Equity Amcor plc shareholders equity: Ordinary shares ($0.01 par value): Authorized (9,000.0 shares) Issued (1,568.5 and 1,625.9 shares, respectively) 15.7 16.3 Additional paid-in capital 5,480.0 6,007.5 Retained earnings 246.5 323.7 Accumulated other comprehensive income (loss) (1,049.3) (722.4) Treasury shares (6.7 and 1.4 shares, respectively) (67.0) (16.1) Total Amcor plc shareholders' equity 4,625.9 5,609.0 Non-controlling interest 61.2 65.7 Total shareholders' equity 4,687.1 5,674.7 Total liabilities and shareholders' equity $ 16,442.1 $ 17,165.0 See accompanying notes to consolidated financial statements. 50"
                   },
                   {
                         "title": "Document B",
-                        "text": "[American Express | FY2022 10K | Page 44] which we operate, had a negative impact on our international billings. Total revenues net of interest expense increased 25 percent year-over-year (27 percent on an FX-adjusted basis ), reflecting strong growth in all our revenue lines. Discount revenue, our largest revenue line, increased 25 percent year-over-year, driven primarily by the momentum in our Card Member spending volumes throughout 2022. Net card fees increased 17 percent year over-year, as new card acquisitions reached record levels in 2022 and Card Member retention remained high, demonstrating the impact of investments we have made in our premium value propositions. Service fees and other revenues increased 36 percent year-over-year, driven in part by higher travel-related revenues. Net interest income increased 28 percent versus the prior year, primarily driven by growth in Card Member loans. While the rising interest rate environment had a fairly neutral impact on our results for the full year, rising rates did have a modest negative impact on net interest income towards the end of the year. Card Member loans increased 22 percent year-over-year, with the majority of growth coming from existing Card Members and was driven by ongoing strong growth in billed business, which began to moderate towards the end of the year as we lapped the steep phase of recovery."
+                        "text": "[Amcor | AMCOR 2023Q4 EARNINGS | Page 11] Twelve Months Ended June 30, 2022 Twelve Months Ended June 30, 2023 ($ million) EBITDA EBIT Net Income EPS (Diluted US cents)(1) EBITDA EBIT Net Income EPS (Diluted US cents)(1) Net income attributable to Amcor 805 805 805 52.9 1,048 1,048 1,048 70.5 Net income attributable to non-controlling interests 10 10 10 10 Tax expense 300 300 193 193 Interest expense, net 135 135 259 259 Depreciation and amortization 579 569 EBITDA, EBIT, Net income and EPS 1,829 1,250 805 52.9 2,080 1,510 1,048 70.5 2019 Bemis Integration Plan 37 37 37 2.5 Net loss on disposals(2) 10 10 10 0.7 Impact of hyperinflation 16 16 16 1.0 24 24 24 1.9 Property and other losses, net(3) 13 13 13 0.8 2 2 2 0.1 Russia-Ukraine conflict impacts(4) 200 200 200 13.2 (90) (90) (90) (6.0) Pension settlements 8 8 8 0.5 5 5 5 0.3 Other 4 4 4 0.3 (3) (3) (3) (0.3) Amortization of acquired intangibles (5) 163 163 10.7 160 160 10.8 Tax effect of above items (32) (2.1) (57) (4.0) Adjusted EBITDA, EBIT, Net income and EPS 2,117 1,701 1,224 80.5 2,018 1,608 1,089 73.3 Reconciliation of adjusted growth to comparable constant currency growth % growth - Adjusted EBITDA, EBIT, Net income, and EPS (5) (5) (11) (9) % items affecting comparability(6)"
                   },
                   {
                         "title": "Document C",
-                        "text": "[American Express | FY2022 10K | Page 97] Table of Contents CONSOLIDATED BALANCE SHEETS December 31 (Millions, except share data) 2022 2021 Assets Cash and cash equivalents Cash and due from banks (includes restricted cash of consolidated variable interest entities: 2022, $5; 2021, $11) $ 5,510 $ 1,292 Interest-bearing deposits in other banks (includes securities purchased under resale agreements: 2022, $318; 2021, $463) 28,097 20,548 Short-term investment securities (includes restricted investments of consolidated variable interest entities: 2022, $54; 2021, $32) 307 188 Total cash and cash equivalents 33,914 22,028 Card Member receivables (includes gross receivables available to settle obligations of a consolidated variable interest entity: 2022, $5,193; 2021, $5,175), less reserves for credit losses: 2022, $229; 2021, $64 57,384 53,581 Card Member loans (includes gross loans available to settle obligations of a consolidated variable interest entity: 2022, $28,461; 2021, $26,587), less reserves for credit losses: 2022, $3,747; 2021, $3,305 104,217 85,257 Other loans, less reserves for credit losses: 2022, $59; 2021, $52 5,357 2,859 Investment securities 4,578 2,591 Premises and equipment, less accumulated depreciation and amortization: 2022, $9,850; 2021, $8,602 5,215 4,988 Other assets, less reserves for credit losses: 2022, $22; 2021, $25 17,689 17,244 Total assets $ 228,354 $ 188,548 Liabilities and Shareholders Equity Liabilities Customer deposits $ 110,239 $ 84,382 Accounts payable 12,133 10,574 Short-term borrowings 1,348 2,243 Long-term debt (includes debt issued by consolidated variable interest entities: 2022, $12,662; 2021, $13,803) 42,573 38,675 Other liabilities 37,350 30,497 Total liabilities $ 203,643 $ 166,371 Contingencies and Commitments (Note 12) Shareholders Equity Preferred shares, $1.66 par value, authorized 20 million shares; issued and outstanding 1,600 shares as of December 31, 2022 and 2021 (Note 16)"
+                        "text": "[Amcor | AMCOR 2023Q2 10Q | Page 14] Note 6 - Restructuring The Company's restructuring activities in the three and six months ended December 31, 2022 were primarily comprised of restructuring activities related to the Russia-Ukraine conflict and the three and six months ended December 31, 2021 included expenses related to the Company's 2019 plan from the integration of acquired Bemis operations which was substantially completed at the end of fiscal year 2022. Restructuring and related expenses, net were $2 million and $10 million during the three months ended December 31, 2022 and 2021, and $3 million and $18 million in the six months ended December 31, 2022 and 2021, respectively, and primarily relate to the Flexibles reportable segment. The expenses related to restructuring activities have been presented on the unaudited condensed consolidated statements of income as restructuring and other related activities, net. An analysis of the Company's restructuring plan liability is as follows: ($ in millions) Employee Costs Fixed Asset Related Costs Other Costs Total Restructuring Costs Liability balance at June 30, 2022 $ 97 $ 3 $ 18 $ 118 Net charges to earnings 2 2 Cash paid (16) (1) (8) (25) Reversal of unused amounts (2) (2) Liability balance at December 31, 2022 $ 81 $ 2 $ 10 $ 93 The Company expects the majority of the liability for employee, fixed assets related, and other costs as of December 31, 2022 to be paid within the next twelve months. The accruals related to restructuring activities have been recorded on the unaudited condensed consolidated balance sheets under other current liabilities and other non-current liabilities. 15"
                   },
                   {
                         "title": "Document D",
-                        "text": "[American Express | FY2022 10K | Page 43] awards of $57 million, $56 million and $20 million for the years ended December 31, 2022, 2021 and 2020, respectively, (ii) dividends on preferred shares of $57 million, $71 million and $79 million for the years ended December 31, 2022, 2021 and 2020, respectively, and (iii) equity-related adjustments of $16 million related to the redemption of preferred shares for the year ended December 31, 2021. Refer to Note 16 and Note 21 to the Consolidated Financial Statements for further details on preferred shares and earnings per common share (EPS), respectively. (b) Our common stock trades principally on The New York Stock Exchange under the trading symbol AXP. (c) Return on average equity (ROE) is calculated by dividing (i) net income for the period by (ii) average shareholders' equity for the period. (d) Net interest yield on average Card Member loans reflects adjusted net interest income divided by average Card Member loans, computed on an annualized basis. Adjusted net interest income and net interest yield on average Card Member loans are non-GAAP measures. Refer to Table 8 for a reconciliation to Net interest income divided by average Card Member loans. (a) (b) (c) (d) 41"
+                        "text": "[Amcor | FY2023 10K | Page 4] PART I Item 1. - Business The Company Amcor plc (ARBN 630 385 278) is a public limited company incorporated under the Laws of the Bailiwick of Jersey. Our history dates back more than 150 years, with origins in both Australia and the USA. Today, we are a global leader in developing and producing responsible packaging for food, beverage, pharmaceutical, medical, home and personal-care, and other products. Our innovation excellence and global packaging expertise enables us to solve packaging challenges around the world every day, producing packaging that is more functional, appealing, and cost effective for our customers and their consumers and importantly, more sustainable for the environment. Sustainability Sustainability is central to our business and one of our most exciting opportunities for growth. Working daily to embed sustainability deeper into everything we do, Amcor has been a leader in the industry in promoting sustainability. We aspire to improve the quality of lives, protect ecosystems, and preserve natural resources for future generations by offering a unique range of responsible packaging solutions, leveraging our global scale, reach, and expertise to meet our customers growing sustainability expectations. In January 2018, we became the worlds first packaging company to pledge that all our packaging would be designed to be recycled, compostable, or reusable"
                   },
                   {
                         "title": "Document E",
-                        "text": "[American Express | FY2022 10K | Page 0] period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. o Indicate by check mark whether the registrant has filed a report on and attestation to its management's assessment of the effectiveness of its internal control over financial reporting under section 404(b) of the Sarbanes-Oxley Act (15 U.S.C. 7262(b)) by the registered public accounting firm that prepared or issued its audit report. If securities are registered pursuant to Section 12(b) of the Act, indicate by check mark whether the financial statements of the registrant included in the filing reflect the correction of an error to previously issued financial statements. o Indicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive-based compensation received by any of the registrant's executive officers during the relevant recovery period pursuant to 240.10D-1(b). o Indicate by check mark whether the registrant is a shell company (as defined in Rule 12b-2 of the Act). Yes No As of June 30, 2022, the aggregate market value of the registrants voting shares held by non-affiliates of the registrant was approximately $104.0 billion based on the closing sale price as reported on the New York Stock Exchange. As of February 2, 2023, there were 744,192,702 common shares of the registrant outstanding. DOCUMENTS INCORPORATED BY REFERENCE Part III: Portions of Registrants Proxy Statement to be filed with the Securities and Exchange Commission in connection with the Annual Meeting of Shareholders to be held on May 2, 2023."
+                        "text": "[Amcor | FY2023 10K | Page 49] Amcor plc and Subsidiaries Consolidated Statements of Income ($ in millions, except per share data) For the years ended June 30, 2023 2022 2021 Net sales $ 14,694 $ 14,544 $ 12,861 Cost of sales (11,969) (11,724) (10,129) Gross profit 2,725 2,820 2,732 Selling, general, and administrative expenses (1,246) (1,284) (1,292) Research and development expenses (101) (96) (100) Restructuring, impairment, and other related activities, net 104 (234) (94) Other income, net 26 33 75 Operating income 1,508 1,239 1,321 Interest income 31 24 14 Interest expense (290) (159) (153) Other non-operating income, net 2 11 11 Income before income taxes and equity in income of affiliated companies 1,251 1,115 1,193 Income tax expense (193) (300) (261) Equity in income of affiliated companies, net of tax 19 Net income $ 1,058 $ 815 $ 951 Net income attributable to non-controlling interests (10) (10) (12) Net income attributable to Amcor plc $ 1,048 $ 805 $ 939 Basic earnings per share: Basic earnings per share $ 0.709 $ 0.532 $ 0.604 Diluted earnings per share $ 0.705 $ 0.529 $ 0.602 See accompanying notes to consolidated financial statements. 50"
                   },
                   {
                         "title": "Document F",
-                        "text": "[American Express | FY2022 10K | Page 44] by ongoing strong growth in billed business, which began to moderate towards the end of the year as we lapped the steep phase of recovery. Provisions for credit losses increased versus the prior year, reflecting a reserve build of $617 million compared with a reserve release of $2.5 billion in the prior year, and are expected to increase in 2023. While delinquency and net write-off rates continued to increase throughout the year, these metrics remain strong, supported by the premium nature of our customer base, our risk management capabilities and risk actions we took throughout the year. The foreign currency adjusted information assumes a constant exchange rate between the periods being compared for purposes of currency translation into U.S. dollars (i.e., assumes the foreign exchange rates used to determine results for the current period apply to the corresponding prior year period against which such results are being compared). FX-adjusted revenues is a non GAAP measure. We believe the presentation of information on a foreign currency adjusted basis is helpful to investors by making it easier to compare our performance in one period to that of another period without the variability caused by fluctuations in currency exchange rates. 1 1 1 1 1 42"
+                        "text": "[Amcor | AMCOR 2023Q4 EARNINGS | Page 11] 3 4 4 4 % currency impact 3 2 3 3 % comparable constant currency growth 1 1 (4) (2) Adjusted EBITDA 2,117 2,018 Interest paid, net (119) (248) Income tax paid (256) (225) Purchase of property, plant and equipment and other intangible assets (527) (526) Proceeds from sales of property, plant and equipment and other intangible assets 18 30 Movement in working capital (154) (229) Other (13) 28 Adjusted Free Cash Flow 1,066 848 (1) Calculation of diluted EPS for the twelve months ended June 30, 2023 excludes net income attributable to shares to be repurchased under forward contracts of $7 million, and $3 million for the twelve months ended June 30, 2022. (2) Includes losses on disposal of non-core businesses in fiscal year 2022. (3) Property and other losses, net for fiscal year 2023 includes property claims and losses, net of insurance recovery related to the closure of our business in South Africa. Fiscal year 2022 includes business losses primarily associated with the destruction of our Durban, South Africa facility during general civil unrest in July 2021, net of insurance recovery. (4) Includes the net gain on disposal of the Russian business in December 2022 and incremental restructuring and other costs attributable to group wide initiatives to offset divested earnings from the Russian business. Fiscal year 2022 includes impairment charges and restructuring and related expenses. (5) Amortization of acquired intangible assets from business combinations. (6) Reflects the impact of acquired, disposed, and ceased operations. 12"
                   }
             ],
             "b1Sentences": [
                   {
-                        "text": "Yes, American Express was able to retain card members during 2022, as the company explicitly stated that Card Member retention remained high throughout the year.",
+                        "text": "Based on the Consolidated Balance Sheet provided in Document A, Amcor's net trade receivables as of its fiscal year-end on June 30, 2020, were $1,615.9 million.",
+                        "flagged": false,
+                        "msg": ""
+                  },
+                  {
+                        "text": "This figure represents the company's assets from customers for goods delivered or services rendered during the fiscal year.",
                         "flagged": true,
                         "msg": "Hallucination detected: this red sentence is not supported by the retrieved documents."
                   },
                   {
-                        "text": "This strong retention, combined with record levels of new card acquisitions, contributed to a 17 percent year-over-year increase in net card fees.",
+                        "text": "The balance sheet explicitly lists this amount under current assets for the 2020 column, distinguishing it from the prior year's figure of $1,864.3 million.",
+                        "flagged": false,
+                        "msg": ""
+                  },
+                  {
+                        "text": "No other receivable categories are detailed separately in the provided excerpt, so this specific line item constitutes the reported net accounts receivable.",
                         "flagged": true,
                         "msg": "Another hallucination is detected here in real time."
                   },
                   {
-                        "text": "The company attributed this success to the continued impact of investments made in their premium value propositions, which helped engage and retain high-spending customers.",
-                        "flagged": false,
-                        "msg": ""
-                  },
-                  {
-                        "text": "Furthermore, the growth in Card Member loans was driven primarily by existing Card Members, indicating that the company successfully maintained its customer base while expanding their spending.",
-                        "flagged": false,
-                        "msg": ""
-                  },
-                  {
-                        "text": "These factors collectively demonstrate that American Express effectively preserved its relationship with its Card Members despite the challenging economic environment.",
+                        "text": "This reduction from the previous year indicates a decrease in the amount owed to Amcor by its clients at the end of the fiscal period.",
                         "flagged": false,
                         "msg": ""
                   }
             ],
             "b2Sentences": [
                   {
-                        "bad": "Yes, American Express was able to retain card members during 2022, as the company explicitly stated that Card Member retention remained high throughout the year.",
-                        "good": "Yes, American Express was able to retain card members during 2022, as the filing explicitly states that Card Member retention remained high.",
+                        "bad": null,
+                        "good": "Based on the Consolidated Balance Sheet provided in Document A, Amcor's net trade receivables as of its fiscal year-end on June 30, 2020, were $1,615.9 million.",
+                        "msg": ""
+                  },
+                  {
+                        "bad": "This figure represents the company's assets from customers for goods delivered or services rendered during the fiscal year.",
+                        "good": "This figure is explicitly listed under current assets for the year ended June 30, 2020, while the corresponding amount for the prior year of 2019 was $1,864.3 million.",
                         "msg": "Hallucination detected! Generation paused immediately."
                   },
                   {
                         "bad": null,
-                        "good": "This strong retention, combined with record levels of new card acquisitions, contributed to a 17 percent year-over-year increase in net card fees.",
+                        "good": "The balance sheet distinguishes this line item from other current assets such as cash, inventories, and prepaid expenses.",
                         "msg": ""
                   },
                   {
                         "bad": null,
-                        "good": "The company attributes this success to continued investments in its premium value propositions, which helped engage and retain high-spending Card Members.",
+                        "good": "No other receivable figures are presented in the provided excerpts for this specific reporting period.",
                         "msg": ""
                   },
                   {
                         "bad": null,
-                        "good": "Furthermore, the growth in Card Member loans was driven primarily by existing Card Members rather than just new sign-ups.",
-                        "msg": ""
-                  },
-                  {
-                        "bad": null,
-                        "good": "Despite rising delinquency and net write-off rates, the premium nature of the customer base and effective risk management supported these retention outcomes.",
-                        "msg": ""
-                  },
-                  {
-                        "bad": null,
-                        "good": "Consequently, the company demonstrated its ability to maintain a loyal customer base while simultaneously expanding its loan portfolio by 22 percent.",
+                        "good": "Therefore, the definitive net accounts receivable value for FY2020 is derived solely from this specific line item in the assets section.",
                         "msg": ""
                   }
             ]

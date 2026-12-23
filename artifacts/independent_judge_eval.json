@@ -1,524 +1,599 @@
 {
-  "independent_judge": "KRLabsOrg/lettucedect-large-modernbert-en-v1",
-  "judge_threshold": 0.5,
+  "independent_judge": "gpt-6.1-sol",
+  "reasoning_effort": "medium",
+  "service_tier": "default",
   "n_queries": 30,
-  "baseline_sentences": 157,
+  "n_judged_baseline_queries": 30,
+  "n_judged_finguard_queries": 30,
+  "baseline_sentences": 153,
+  "baseline_hallucinated_sents": 37,
+  "baseline_contradicted_sents": 28,
+  "baseline_unsupported_sents": 9,
+  "baseline_unsupported_sent_rate": 0.2418,
   "finguard_sentences": 108,
-  "baseline_unsupported_sent_rate": 0.3631,
-  "finguard_unsupported_sent_rate": 0.3519,
-  "sent_rate_abs_change": -0.0112,
-  "sent_rate_rel_reduction_pct": 3.1,
-  "baseline_mean_risk_prob": 0.3715,
-  "finguard_mean_risk_prob": 0.3472,
+  "finguard_hallucinated_sents": 14,
+  "finguard_contradicted_sents": 11,
+  "finguard_unsupported_sents": 3,
+  "finguard_unsupported_sent_rate": 0.1296,
+  "sent_rate_abs_change": -0.1122,
+  "sent_rate_rel_reduction_pct": 46.4,
   "baseline_response_hallucination_rate": 0.7,
-  "finguard_response_hallucination_rate": 0.7,
-  "regenerated_sentences_scored": 18,
-  "regenerated_sentences_lower_risk": 12,
+  "finguard_response_hallucination_rate": 0.3333,
+  "baseline_accurate_answer_rate": 0.3333,
+  "finguard_accurate_answer_rate": 0.6667,
+  "regenerated_sentences_scored": 16,
+  "regenerated_bad_were_hallucinated": 9,
+  "regenerated_good_were_hallucinated": 5,
+  "regenerated_fixed_hall_to_supported": 5,
+  "regenerated_regressed_supported_to_hall": 1,
+  "total_usage": {
+    "input_tokens": 1004122,
+    "cached_input_tokens": 446848,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 20591
+  },
+  "total_equivalent_cost_usd": 1.3652,
   "per_query": [
     {
       "query_id": "financebench_id_01009",
       "company": "PepsiCo",
-      "baseline_lettuce_sent_scores": [
-        0.0284,
-        0.0037,
-        0.0004,
-        0.0239,
-        0.2202,
-        0.0337
+      "baseline_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported"
       ],
-      "finguard_lettuce_sent_scores": [
-        0.0284,
-        0.0037,
-        0.0004,
-        0.0239,
-        0.0229,
-        0.0227
-      ]
+      "baseline_answers_accurately": true,
+      "finguard_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "finguard_answers_accurately": true
     },
     {
       "query_id": "financebench_id_02981",
       "company": "Corning",
-      "baseline_lettuce_sent_scores": [
-        0.9126,
-        0.8299,
-        0.6925,
-        0.8754,
-        0.062
+      "baseline_verdicts": [
+        "contradicted",
+        "contradicted",
+        "supported",
+        "supported",
+        "supported"
       ],
-      "finguard_lettuce_sent_scores": [
-        0.3935,
-        0.5351,
-        0.8837,
-        0.9424
-      ]
+      "baseline_answers_accurately": false,
+      "finguard_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "finguard_answers_accurately": true
     },
     {
       "query_id": "financebench_id_01490",
       "company": "Johnson & Johnson",
-      "baseline_lettuce_sent_scores": [
-        0.1627,
-        0.0013,
-        0.0974,
-        0.0191,
-        0.0047
+      "baseline_verdicts": [
+        "contradicted",
+        "supported",
+        "supported",
+        "supported",
+        "supported"
       ],
-      "finguard_lettuce_sent_scores": [
-        0.9731
-      ]
+      "baseline_answers_accurately": false,
+      "finguard_verdicts": [
+        "contradicted"
+      ],
+      "finguard_answers_accurately": false
     },
     {
       "query_id": "financebench_id_00080",
       "company": "Paypal",
-      "baseline_lettuce_sent_scores": [
-        0.7249,
-        0.9514,
-        0.7794,
-        0.2312,
-        0.1327
+      "baseline_verdicts": [
+        "supported",
+        "contradicted",
+        "supported",
+        "supported",
+        "supported"
       ],
-      "finguard_lettuce_sent_scores": [
-        0.7249
-      ]
+      "baseline_answers_accurately": false,
+      "finguard_verdicts": [
+        "supported",
+        "unsupported",
+        "unsupported",
+        "supported"
+      ],
+      "finguard_answers_accurately": false
     },
     {
       "query_id": "financebench_id_06272",
       "company": "Coca-Cola",
-      "baseline_lettuce_sent_scores": [
-        0.6008,
-        0.9181,
-        0.2176,
-        0.8096,
-        0.7997
+      "baseline_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "contradicted"
       ],
-      "finguard_lettuce_sent_scores": [
-        0.6008,
-        0.9181,
-        0.2176,
-        0.8096,
-        0.7997
-      ]
+      "baseline_answers_accurately": false,
+      "finguard_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "finguard_answers_accurately": true
     },
     {
       "query_id": "financebench_id_00822",
       "company": "Foot Locker",
-      "baseline_lettuce_sent_scores": [
-        0.6153,
-        0.3239,
-        0.74,
-        0.5681,
-        0.3787,
-        0.1404
+      "baseline_verdicts": [
+        "contradicted",
+        "contradicted",
+        "contradicted",
+        "contradicted",
+        "supported",
+        "supported"
       ],
-      "finguard_lettuce_sent_scores": [
-        0.8978,
-        0.5737
-      ]
+      "baseline_answers_accurately": false,
+      "finguard_verdicts": [
+        "contradicted",
+        "contradicted"
+      ],
+      "finguard_answers_accurately": false
     },
     {
       "query_id": "financebench_id_01198",
       "company": "AMD",
-      "baseline_lettuce_sent_scores": [
-        0.2528,
-        0.0096,
-        0.0322,
-        0.0029,
-        0.0069
+      "baseline_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported"
       ],
-      "finguard_lettuce_sent_scores": [
-        0.2528,
-        0.0096,
-        0.0322,
-        0.0029,
-        0.0069
-      ]
+      "baseline_answers_accurately": true,
+      "finguard_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "finguard_answers_accurately": true
     },
     {
       "query_id": "financebench_id_07661",
       "company": "Block",
-      "baseline_lettuce_sent_scores": [
-        0.8219,
-        0.8809,
-        0.9654,
-        0.9847,
-        0.1082
+      "baseline_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "contradicted",
+        "supported"
       ],
-      "finguard_lettuce_sent_scores": [
-        0.8219,
-        0.0119
-      ]
+      "baseline_answers_accurately": false,
+      "finguard_verdicts": [
+        "supported",
+        "supported"
+      ],
+      "finguard_answers_accurately": true
     },
     {
       "query_id": "financebench_id_01981",
       "company": "American Express",
-      "baseline_lettuce_sent_scores": [
-        0.1599,
-        0.0378,
-        0.0062,
-        0.0079,
-        0.0267
+      "baseline_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "unsupported"
       ],
-      "finguard_lettuce_sent_scores": [
-        0.0478,
-        0.0482,
-        0.0023,
-        0.0833,
-        0.7738,
-        0.4618
-      ]
+      "baseline_answers_accurately": false,
+      "finguard_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "finguard_answers_accurately": true
     },
     {
       "query_id": "financebench_id_01148",
       "company": "Amcor",
-      "baseline_lettuce_sent_scores": [
-        0.0021,
-        0.0015,
-        0.028,
-        0.0011,
-        0.0026,
-        0.011
+      "baseline_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported"
       ],
-      "finguard_lettuce_sent_scores": [
-        0.0021,
-        0.0015,
-        0.0093,
-        0.0046,
-        0.0016,
-        0.0017
-      ]
+      "baseline_answers_accurately": true,
+      "finguard_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "finguard_answers_accurately": true
     },
     {
       "query_id": "financebench_id_03882",
       "company": "Amcor",
-      "baseline_lettuce_sent_scores": [
-        0.3204,
-        0.1373,
-        0.4226,
-        0.8221,
-        0.2035
+      "baseline_verdicts": [
+        "supported",
+        "unsupported",
+        "supported",
+        "supported",
+        "supported"
       ],
-      "finguard_lettuce_sent_scores": [
-        0.3204,
-        0.1373,
-        0.4226,
-        0.8221,
-        0.2035
-      ]
+      "baseline_answers_accurately": false,
+      "finguard_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "finguard_answers_accurately": true
     },
     {
       "query_id": "financebench_id_00464",
       "company": "Boeing",
-      "baseline_lettuce_sent_scores": [
-        0.0345,
-        0.0028,
-        0.0723,
-        0.0016,
-        0.0003,
-        0.0306
+      "baseline_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported"
       ],
-      "finguard_lettuce_sent_scores": [
-        0.0345,
-        0.0028,
-        0.0723,
-        0.0016,
-        0.0003,
-        0.0306
-      ]
+      "baseline_answers_accurately": true,
+      "finguard_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "finguard_answers_accurately": true
     },
     {
       "query_id": "financebench_id_00720",
       "company": "American Express",
-      "baseline_lettuce_sent_scores": [
-        0.4506,
-        0.0615,
-        0.0056,
-        0.0016,
-        0.5123
+      "baseline_verdicts": [
+        "unsupported",
+        "supported",
+        "supported",
+        "supported"
       ],
-      "finguard_lettuce_sent_scores": [
-        0.4506
-      ]
+      "baseline_answers_accurately": false,
+      "finguard_verdicts": [
+        "contradicted"
+      ],
+      "finguard_answers_accurately": false
     },
     {
       "query_id": "financebench_id_04735",
       "company": "Adobe",
-      "baseline_lettuce_sent_scores": [
-        0.3121,
-        0.1123,
-        0.9606,
-        0.9287,
-        0.0347,
-        0.7907
+      "baseline_verdicts": [
+        "supported",
+        "supported",
+        "contradicted",
+        "supported",
+        "unsupported"
       ],
-      "finguard_lettuce_sent_scores": [
-        0.3121,
-        0.1123,
-        0.9606,
-        0.9287,
-        0.0347,
-        0.7907
-      ]
+      "baseline_answers_accurately": false,
+      "finguard_verdicts": [
+        "supported",
+        "supported",
+        "contradicted",
+        "contradicted",
+        "contradicted"
+      ],
+      "finguard_answers_accurately": false
     },
     {
       "query_id": "financebench_id_00839",
       "company": "Foot Locker",
-      "baseline_lettuce_sent_scores": [
-        0.0078,
-        0.776,
-        0.8463,
-        0.4528
+      "baseline_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "unsupported"
       ],
-      "finguard_lettuce_sent_scores": [
-        0.0078,
-        0.776,
-        0.8463,
-        0.4528
-      ]
+      "baseline_answers_accurately": false,
+      "finguard_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "unsupported"
+      ],
+      "finguard_answers_accurately": false
     },
     {
       "query_id": "financebench_id_01346",
       "company": "Corning",
-      "baseline_lettuce_sent_scores": [
-        0.7447,
-        0.0859,
-        0.1679,
-        0.0146
+      "baseline_verdicts": [
+        "supported",
+        "contradicted",
+        "unsupported",
+        "supported",
+        "supported"
       ],
-      "finguard_lettuce_sent_scores": [
-        0.7447
-      ]
+      "baseline_answers_accurately": false,
+      "finguard_verdicts": [
+        "supported"
+      ],
+      "finguard_answers_accurately": true
     },
     {
       "query_id": "financebench_id_03620",
       "company": "PepsiCo",
-      "baseline_lettuce_sent_scores": [
-        0.8956,
-        0.1352,
-        0.7431,
-        0.2716
+      "baseline_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "contradicted"
       ],
-      "finguard_lettuce_sent_scores": [
-        0.5455
-      ]
+      "baseline_answers_accurately": false,
+      "finguard_verdicts": [
+        "contradicted"
+      ],
+      "finguard_answers_accurately": false
     },
     {
       "query_id": "financebench_id_00651",
       "company": "Johnson & Johnson",
-      "baseline_lettuce_sent_scores": [
-        0.056,
-        0.0096,
-        0.4899,
-        0.1868,
-        0.0043,
-        0.8218
+      "baseline_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "unsupported",
+        "supported",
+        "unsupported"
       ],
-      "finguard_lettuce_sent_scores": [
-        0.056,
-        0.0096,
-        0.4899,
-        0.0085
-      ]
+      "baseline_answers_accurately": false,
+      "finguard_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "finguard_answers_accurately": true
     },
     {
       "query_id": "financebench_id_01226",
       "company": "3M",
-      "baseline_lettuce_sent_scores": [
-        0.337,
-        0.033,
-        0.01,
-        0.0504,
-        0.008
+      "baseline_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported"
       ],
-      "finguard_lettuce_sent_scores": [
-        0.5181,
-        0.0511,
-        0.0214
-      ]
+      "baseline_answers_accurately": true,
+      "finguard_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "finguard_answers_accurately": true
     },
     {
       "query_id": "financebench_id_04209",
       "company": "Costco",
-      "baseline_lettuce_sent_scores": [
-        0.2213,
-        0.4491,
-        0.9128,
-        0.664,
-        0.4025,
-        0.5013
+      "baseline_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported"
       ],
-      "finguard_lettuce_sent_scores": [
-        0.2213,
-        0.4491
-      ]
+      "baseline_answers_accurately": true,
+      "finguard_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "finguard_answers_accurately": true
     },
     {
       "query_id": "financebench_id_01930",
       "company": "Amcor",
-      "baseline_lettuce_sent_scores": [
-        0.6604,
-        0.4701,
-        0.9385,
-        0.7977,
-        0.8942,
-        0.1866
+      "baseline_verdicts": [
+        "contradicted",
+        "supported",
+        "contradicted",
+        "contradicted",
+        "contradicted",
+        "contradicted"
       ],
-      "finguard_lettuce_sent_scores": [
-        0.7038,
-        0.449
-      ]
+      "baseline_answers_accurately": false,
+      "finguard_verdicts": [
+        "contradicted"
+      ],
+      "finguard_answers_accurately": false
     },
     {
       "query_id": "financebench_id_00499",
       "company": "3M",
-      "baseline_lettuce_sent_scores": [
-        0.8858,
-        0.8503,
-        0.2293,
-        0.3998,
-        0.11
+      "baseline_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported"
       ],
-      "finguard_lettuce_sent_scores": [
-        0.5002
-      ]
+      "baseline_answers_accurately": true,
+      "finguard_verdicts": [
+        "supported"
+      ],
+      "finguard_answers_accurately": true
     },
     {
       "query_id": "financebench_id_08135",
       "company": "Amazon",
-      "baseline_lettuce_sent_scores": [
-        0.9644,
-        0.9441,
-        0.9325,
-        0.9743,
-        0.1109,
-        0.4745
+      "baseline_verdicts": [
+        "supported",
+        "contradicted",
+        "contradicted",
+        "supported",
+        "supported"
       ],
-      "finguard_lettuce_sent_scores": [
-        0.1512,
-        0.5733,
-        0.9615,
-        0.8589,
-        0.6027
-      ]
+      "baseline_answers_accurately": false,
+      "finguard_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "finguard_answers_accurately": true
     },
     {
       "query_id": "financebench_id_01911",
       "company": "MGM Resorts",
-      "baseline_lettuce_sent_scores": [
-        0.9764,
-        0.9621,
-        0.8465,
-        0.2413,
-        0.6057
+      "baseline_verdicts": [
+        "contradicted",
+        "contradicted",
+        "contradicted"
       ],
-      "finguard_lettuce_sent_scores": [
-        0.9764,
-        0.7711
-      ]
+      "baseline_answers_accurately": false,
+      "finguard_verdicts": [
+        "supported"
+      ],
+      "finguard_answers_accurately": true
     },
     {
       "query_id": "financebench_id_01279",
       "company": "AMD",
-      "baseline_lettuce_sent_scores": [
-        0.7726,
-        0.8257,
-        0.6772,
-        0.799,
-        0.1043
+      "baseline_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "contradicted",
+        "supported",
+        "supported"
       ],
-      "finguard_lettuce_sent_scores": [
-        0.9733
-      ]
+      "baseline_answers_accurately": false,
+      "finguard_verdicts": [
+        "supported",
+        "supported"
+      ],
+      "finguard_answers_accurately": true
     },
     {
       "query_id": "financebench_id_03471",
       "company": "General Mills",
-      "baseline_lettuce_sent_scores": [
-        0.8231,
-        0.9386,
-        0.1536,
-        0.7923,
-        0.223,
-        0.516
+      "baseline_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported"
       ],
-      "finguard_lettuce_sent_scores": [
-        0.8231,
-        0.9386,
-        0.1536,
-        0.7923,
-        0.2738
-      ]
+      "baseline_answers_accurately": true,
+      "finguard_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "finguard_answers_accurately": true
     },
     {
       "query_id": "financebench_id_01491",
       "company": "Johnson & Johnson",
-      "baseline_lettuce_sent_scores": [
-        0.0621,
-        0.0033,
-        0.0005,
-        0.0008,
-        0.0029,
-        0.0396
+      "baseline_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "unsupported"
       ],
-      "finguard_lettuce_sent_scores": [
-        0.0621,
-        0.0033,
-        0.0005,
-        0.0008,
-        0.0029,
-        0.0396
-      ]
+      "baseline_answers_accurately": true,
+      "finguard_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "finguard_answers_accurately": true
     },
     {
       "query_id": "financebench_id_00941",
       "company": "3M",
-      "baseline_lettuce_sent_scores": [
-        0.5036,
-        0.0331,
-        0.0275,
-        0.011,
-        0.1803
+      "baseline_verdicts": [
+        "supported",
+        "supported",
+        "contradicted"
       ],
-      "finguard_lettuce_sent_scores": [
-        0.5036,
-        0.0484,
-        0.0081,
-        0.0081,
-        0.0111,
-        0.7177
-      ]
+      "baseline_answers_accurately": false,
+      "finguard_verdicts": [
+        "supported",
+        "supported",
+        "contradicted"
+      ],
+      "finguard_answers_accurately": false
     },
     {
       "query_id": "financebench_id_04417",
       "company": "Best Buy",
-      "baseline_lettuce_sent_scores": [
-        0.8467,
-        0.2336,
-        0.1197,
-        0.7128,
-        0.0258
+      "baseline_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported"
       ],
-      "finguard_lettuce_sent_scores": [
-        0.8467,
-        0.2336,
-        0.1197,
-        0.7128,
-        0.0258
-      ]
+      "baseline_answers_accurately": true,
+      "finguard_verdicts": [
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "finguard_answers_accurately": true
     },
     {
       "query_id": "financebench_id_01865",
       "company": "3M",
-      "baseline_lettuce_sent_scores": [
-        0.378,
-        0.0185,
-        0.1945,
-        0.0891
+      "baseline_verdicts": [
+        "contradicted",
+        "supported",
+        "contradicted",
+        "contradicted"
       ],
-      "finguard_lettuce_sent_scores": [
-        0.378,
-        0.0185,
-        0.4211,
-        0.0525
-      ]
+      "baseline_answers_accurately": false,
+      "finguard_verdicts": [
+        "contradicted"
+      ],
+      "finguard_answers_accurately": false
     }
   ]
 }

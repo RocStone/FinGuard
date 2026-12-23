@@ -88,7 +88,7 @@ class FinGuardPipeline:
         *,
         top_k: int | None = None,
         min_k: int = 3,
-        max_k: int = 6,
+        max_k: int = 10,
         mode: str = "hybrid",
     ) -> list[RetrievedDocument]:
         return self.retriever.retrieve(question, top_k=top_k, mode=mode, min_k=min_k, max_k=max_k)
@@ -100,7 +100,7 @@ class FinGuardPipeline:
         mode: str = "mitigate",
         top_k: int | None = None,
         min_k: int = 3,
-        max_k: int = 6,
+        max_k: int = 10,
         max_new_tokens: int = 240,
         profile: str | None = None,
         threshold: float | None = None,
@@ -128,7 +128,7 @@ class FinGuardPipeline:
         mode: str = "mitigate",
         top_k: int | None = None,
         min_k: int = 3,
-        max_k: int = 6,
+        max_k: int = 10,
         max_new_tokens: int = 240,
         profile: str | None = None,
         threshold: float | None = None,
@@ -162,7 +162,7 @@ class FinGuardPipeline:
         mode: str = "mitigate",
         top_k: int | None = None,
         min_k: int = 3,
-        max_k: int = 6,
+        max_k: int = 10,
         max_new_tokens: int = 240,
         profile: str | None = None,
         threshold: float | None = None,
@@ -190,7 +190,7 @@ class FinGuardPipeline:
         *,
         top_k: int | None = None,
         min_k: int = 3,
-        max_k: int = 6,
+        max_k: int = 10,
         profile: str | None = None,
         threshold: float | None = None,
     ) -> dict[str, Any]:
@@ -206,7 +206,7 @@ class FinGuardPipeline:
         *,
         top_k: int | None = None,
         min_k: int = 3,
-        max_k: int = 6,
+        max_k: int = 10,
         profile: str | None = None,
         threshold: float | None = None,
     ) -> list[dict[str, Any]]:

@@ -10,7 +10,7 @@ FinGuard executes retrieval, autoregressive generation, sentence-level risk prob
 flowchart TD
     Q["User Query"] --> QP["Stage 1: Year Parsing, Ratio Expansion, Boilerplate Filter"]
     QP --> R["Stage 2: Tri-Modal RRF (BM25 + TF-IDF + BGE-base)"]
-    R --> RR["Stage 3: BGE Reranker and Adaptive 3 to 6 Chunks"]
+    R --> RR["Stage 3: BGE Reranker and Adaptive 3 to 10 Chunks"]
     RR --> P["Grounded Prompt (Complete-Sentence Instruction)"]
     P --> PF["Single Prompt Prefill (Attention KV + GDN States)"]
     PF --> CK["Save Verified Checkpoint (last_green_ckpt)"]
@@ -30,7 +30,7 @@ flowchart TD
 The upstream ProbeTok research repository focuses on academic benchmark evaluation and returns results only after full generation completes. FinGuard adds the serving loop needed for interactive production use:
 
 1. `finguard/splitter.py` provides `split_financial_sentences()` and the incremental sentence tracker for financial prose containing decimals such as $47.5 billion, abbreviations such as Inc. and FY2024., and inline citation markers.
-2. `finguard/retriever.py` provides the three-stage neural hybrid retriever with BGE dense embeddings, cross-encoder reranking on CPU, and adaptive 3 to 6 chunk selection.
+2. `finguard/retriever.py` provides the three-stage neural hybrid retriever with BGE dense embeddings, cross-encoder reranking on CPU, and adaptive 3 to 10 chunk selection.
 3. `finguard/calibration.py` ships built-in Method A presets plus `calibrate_corpus_method_a()` to verify thresholds against verbatim corpus anchors with zero labels.
 4. `finguard/engine.py` provides `FinGuardEngine.stream_answer()`, emitting typed streaming events (`sentence_scored`, `hallucination_interrupted`, `sentence_regenerated`, `sentence_dropped`, plus token and done signals) as each sentence finishes.
 5. `finguard/sdk.py` exposes FinGuardPipeline for single-load batch generation and external verification in Python.
@@ -47,7 +47,7 @@ $$
 \text{RRF}(d) = \frac{1}{k + r_{\text{BM25}}(d)} + \frac{1}{k + r_{\text{TF-IDF}}(d)} + \frac{1.25}{k + r_{\text{BGE}}(d)}
 $$
 
-3. **Cross-encoder reranking and adaptive Top-K**: Reranks the Top-18 candidates with `BAAI/bge-reranker-base` and keeps ranks 1 through 3 plus additional chunks up to 6 whenever reranker probability meets 0.12 (or 0.45 of the top chunk above 0.04) within a 1,400-word prompt budget.
+3. **Cross-encoder reranking and adaptive Top-K**: Reranks the Top-24 candidates with `BAAI/bge-reranker-base` and keeps ranks 1 through 3 plus additional chunks up to 10 whenever reranker probability meets 0.025, reaches 0.18 of the top chunk above 0.005, or belongs to the same filing as the top chunk above 0.003, within a 2,600-word prompt budget.
 
 ## 3. Two-Step Label-Free Threshold Calibration
 

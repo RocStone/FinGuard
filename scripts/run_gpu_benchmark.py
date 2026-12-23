@@ -337,7 +337,7 @@ def phase_e2e(args: argparse.Namespace) -> None:
     peak_vram_gb = 0.0
     for qi, q in enumerate(selected, start=1):
         question = str(q["question"])
-        docs = retriever.retrieve(question, top_k=None, min_k=3, max_k=6, mode="hybrid")
+        docs = retriever.retrieve(question, top_k=None, min_k=3, max_k=10, mode="hybrid")
         n_docs_all.append(len(docs))
         gold_ids = set(q.get("gold_chunk_ids") or [])
         got_ids = {d.chunk_id for d in docs}
@@ -454,120 +454,20 @@ def phase_e2e(args: argparse.Namespace) -> None:
 
 
 def phase_judge(args: argparse.Namespace) -> None:
-    """Independent blind evaluation using locally cached Lettuce-Large ModernBERT detector."""
-    import torch
-    from transformers import AutoModelForTokenClassification, AutoTokenizer
+    """Independent blind evaluation using gpt-6.1-sol (medium) via isolated codex exec."""
+    import subprocess
 
-    rows = _load_jsonl(REPO_ROOT / "artifacts/e2e_financebench_results.jsonl")
-    model_id = "KRLabsOrg/lettucedect-large-modernbert-en-v1"
-    from probetok.backbones.base import resolve_local_snapshot
-
-    src = resolve_local_snapshot(model_id)
-    tok = AutoTokenizer.from_pretrained(src, local_files_only=True)
-    model = AutoModelForTokenClassification.from_pretrained(src, local_files_only=True).to("cuda").eval()
-    _reserve_vram(1.0)
-
-    def _score_sentence(context_text: str, answer_prefix_plus_sent: str, sent_text: str) -> float:
-        text_a = context_text
-        enc = tok(
-            text_a,
-            answer_prefix_plus_sent,
-            return_tensors="pt",
-            truncation=True,
-            max_length=2048,
-            return_offsets_mapping=True,
-        )
-        offsets = enc.pop("offset_mapping")[0].tolist()
-        seq_ids = enc.sequence_ids(0)
-        enc = {k: v.to("cuda") for k, v in enc.items()}
-        with torch.no_grad():
-            logits = model(**enc).logits[0]
-            probs = torch.softmax(logits.float(), dim=-1)[:, 1].cpu().tolist()
-        sent_start = max(0, answer_prefix_plus_sent.rfind(sent_text))
-        sent_end = sent_start + len(sent_text)
-        vals = [
-            probs[i]
-            for i, (sid, (cs, ce)) in enumerate(zip(seq_ids, offsets))
-            if sid == 1 and ce > sent_start and cs < sent_end
-        ]
-        if not vals:
-            ans_vals = [probs[i] for i, sid in enumerate(seq_ids) if sid == 1]
-            vals = ans_vals if ans_vals else [0.0]
-        return float(max(vals))
-
-    base_scores: list[float] = []
-    fg_scores: list[float] = []
-    base_resp_bad = 0
-    fg_resp_bad = 0
-    regen_improved = 0
-    regen_total = 0
-
-    per_query = []
-    for r in rows:
-        ctx = "\n\n".join(d["text"] for d in r["documents"])
-        b_sents = r["baseline_detect_only"]["sentences"]
-        m_sents = r["finguard_mitigate"]["sentences"]
-
-        b_sc = []
-        prefix = ""
-        for s in b_sents:
-            prefix = (prefix + " " + s["text"]).strip()
-            p = _score_sentence(ctx, prefix, s["text"])
-            b_sc.append(p)
-            base_scores.append(p)
-        if b_sc and max(b_sc) >= 0.5:
-            base_resp_bad += 1
-
-        m_sc = []
-        prefix = ""
-        for s in m_sents:
-            prefix = (prefix + " " + s["text"]).strip()
-            p = _score_sentence(ctx, prefix, s["text"])
-            m_sc.append(p)
-            fg_scores.append(p)
-            if s.get("regenerated") and s.get("bad_text"):
-                old_prefix = (prefix[: max(0, prefix.rfind(s["text"]))] + s["bad_text"]).strip()
-                p_bad = _score_sentence(ctx, old_prefix, s["bad_text"])
-                regen_total += 1
-                if p < p_bad:
-                    regen_improved += 1
-        if m_sc and max(m_sc) >= 0.5:
-            fg_resp_bad += 1
-
-        per_query.append(
-            {
-                "query_id": r["query_id"],
-                "company": r["company"],
-                "baseline_lettuce_sent_scores": [round(x, 4) for x in b_sc],
-                "finguard_lettuce_sent_scores": [round(x, 4) for x in m_sc],
-            }
-        )
-
-    b_rate = sum(1 for x in base_scores if x >= 0.5) / max(len(base_scores), 1)
-    m_rate = sum(1 for x in fg_scores if x >= 0.5) / max(len(fg_scores), 1)
-    b_resp_rate = base_resp_bad / max(len(rows), 1)
-    m_resp_rate = fg_resp_bad / max(len(rows), 1)
-
-    report = {
-        "independent_judge": model_id,
-        "judge_threshold": 0.5,
-        "n_queries": len(rows),
-        "baseline_sentences": len(base_scores),
-        "finguard_sentences": len(fg_scores),
-        "baseline_unsupported_sent_rate": round(b_rate, 4),
-        "finguard_unsupported_sent_rate": round(m_rate, 4),
-        "sent_rate_abs_change": round(m_rate - b_rate, 4),
-        "sent_rate_rel_reduction_pct": round(100.0 * (b_rate - m_rate) / max(b_rate, 1e-6), 1) if b_rate > 0 else 0.0,
-        "baseline_mean_risk_prob": round(sum(base_scores) / max(len(base_scores), 1), 4),
-        "finguard_mean_risk_prob": round(sum(fg_scores) / max(len(fg_scores), 1), 4),
-        "baseline_response_hallucination_rate": round(b_resp_rate, 4),
-        "finguard_response_hallucination_rate": round(m_resp_rate, 4),
-        "regenerated_sentences_scored": regen_total,
-        "regenerated_sentences_lower_risk": regen_improved,
-        "per_query": per_query,
-    }
-    _write_json(REPO_ROOT / "artifacts/independent_judge_eval.json", report)
-    print(json.dumps({k: v for k, v in report.items() if k != "per_query"}, indent=2), flush=True)
+    cmd = [
+        sys.executable,
+        str(REPO_ROOT / "scripts/run_gpt_sol_judge.py"),
+        "--results",
+        str(REPO_ROOT / "artifacts/e2e_financebench_results.jsonl"),
+        "--out-details",
+        str(REPO_ROOT / "artifacts/gpt_sol_judge_details.jsonl"),
+        "--out-summary",
+        str(REPO_ROOT / "artifacts/independent_judge_eval.json"),
+    ]
+    subprocess.run(cmd, check=True)
 
 
 def main() -> int:

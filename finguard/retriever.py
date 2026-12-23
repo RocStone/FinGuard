@@ -10,8 +10,8 @@ Stage 2 (Tri-Modal Reciprocal Rank Fusion):
     (BAAI/bge-base-en-v1.5, cached locally on disk) with company, alias, and fiscal-year alignment.
 
 Stage 3 (Cross-Encoder Reranking & Adaptive Top-K):
-    Optionally reranks Top-18 candidates with BAAI/bge-reranker-base on CPU (0 MB GPU VRAM) and
-    selects 3 to 6 relevant chunks dynamically while respecting a prompt word budget.
+    Optionally reranks Top-24 candidates with BAAI/bge-reranker-base on CPU (0 MB GPU VRAM) and
+    selects 3 to 10 relevant chunks dynamically while respecting a prompt word budget.
 """
 from __future__ import annotations
 
@@ -364,7 +364,7 @@ class FinancialHybridRetriever:
         company_boost: float = 0.024,
         year_boost: float = 0.011,
         cover_penalty: float = 0.015,
-        rerank_candidates: int = 18,
+        rerank_candidates: int = 24,
         enable_neural: bool | None = None,
         embed_model_id: str = DEFAULT_EMBED_MODEL,
         rerank_model_id: str = DEFAULT_RERANK_MODEL,
@@ -533,6 +533,7 @@ class FinancialHybridRetriever:
 
         top1 = ordered_indices[0]
         top1_rr = rerank_probs.get(top1, 0.0) if rerank_probs is not None else 0.0
+        top1_doc = str(self.chunks[top1].get("doc_name") or "")
         top1_s = float(score_vec[top1])
 
         for pos, idx in enumerate(ordered_indices[:max_k]):
@@ -545,7 +546,12 @@ class FinancialHybridRetriever:
                 break
             if rerank_probs is not None:
                 p = rerank_probs.get(idx, 0.0)
-                if p >= 0.12 or (p >= 0.04 and top1_rr > 0.0 and p >= 0.45 * top1_rr):
+                same_doc = bool(top1_doc) and str(self.chunks[idx].get("doc_name") or "") == top1_doc
+                if (
+                    p >= 0.025
+                    or (p >= 0.005 and top1_rr > 0.0 and p >= 0.18 * top1_rr)
+                    or (same_doc and p >= 0.003)
+                ):
                     picked.append(idx)
                     used_words += w
             else:
@@ -561,8 +567,8 @@ class FinancialHybridRetriever:
         top_k: int | None = None,
         mode: str = "hybrid",
         min_k: int = 3,
-        max_k: int = 6,
-        max_words: int = 1400,
+        max_k: int = 10,
+        max_words: int = 2600,
     ) -> list[RetrievedDocument]:
         if mode not in ("hybrid", "lexical_hybrid", "bm25", "tfidf"):
             raise ValueError(f"Unknown retrieval mode {mode!r}")
@@ -603,7 +609,7 @@ class FinancialHybridRetriever:
                         if self._companies_norm[int(i)] in matched_companies
                         and (not query_years or bool(query_years & self._years_by_chunk[int(i)]))
                     ]
-                    for ei in extra[:8]:
+                    for ei in extra[:10]:
                         if int(ei) not in cand_idxs:
                             cand_idxs.append(int(ei))
                 cand_texts = [self._texts[i] for i in cand_idxs]
@@ -671,9 +677,10 @@ class FinancialHybridRetriever:
         self,
         eval_queries: Sequence[dict[str, Any]],
         *,
-        ks: Sequence[int] = (1, 3, 5, 6, 8),
+        ks: Sequence[int] = (1, 3, 5, 8, 10),
         min_k: int = 3,
-        max_k: int = 6,
+        max_k: int = 10,
+        max_words: int = 2600,
     ) -> dict[str, dict[str, float]]:
         max_req_k = max(ks)
         modes = ["bm25", "tfidf", "lexical_hybrid", "hybrid"] if self._neural is not None else ["bm25", "tfidf", "lexical_hybrid"]
@@ -715,16 +722,22 @@ class FinancialHybridRetriever:
                 picked = []
                 used_words = 0
                 top1_rr = docs_full[0].rerank_score or 0.0 if docs_full else 0.0
+                top1_doc = docs_full[0].doc_name if docs_full else ""
                 for pos, d in enumerate(docs_full):
                     w = len(d.body.split())
                     if pos < min_k:
                         picked.append(d)
                         used_words += w
                         continue
-                    if used_words + w > 1400:
+                    if used_words + w > max_words:
                         break
                     p = d.rerank_score or 0.0
-                    if p >= 0.12 or (p >= 0.04 and top1_rr > 0.0 and p >= 0.45 * top1_rr):
+                    same_doc = bool(top1_doc) and d.doc_name == top1_doc
+                    if (
+                        p >= 0.025
+                        or (p >= 0.005 and top1_rr > 0.0 and p >= 0.18 * top1_rr)
+                        or (same_doc and p >= 0.003)
+                    ):
                         picked.append(d)
                         used_words += w
                 s_got = {d.chunk_id for d in picked}
