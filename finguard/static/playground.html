@@ -407,7 +407,7 @@
     </div>
     <div class="banner-links">
       <span class="pill" id="rag-pill">RAG loading...</span>
-      <a class="link-btn" href="/demo">Guided Demo →</a>
+      <a class="link-btn" id="demo-link" href="/demo">Guided Demo →</a>
     </div>
   </header>
 
@@ -418,6 +418,7 @@
         <label for="question-input">Question over Loaded SEC Filings</label>
         <textarea id="question-input" placeholder="Ask any financial question about the indexed 10-K filings..."></textarea>
         <div class="chips" id="sample-chips"></div>
+        <p class="hint" id="corpus-hint"></p>
       </div>
 
       <div class="row-2">
@@ -458,8 +459,8 @@
 
       <div>
         <div class="btn-row">
-          <button class="btn btn-primary" id="run-btn" type="button">Run Live Query →</button>
-          <button class="btn btn-secondary" id="retrieve-btn" type="button">Retrieve Only</button>
+          <button class="btn btn-primary" id="run-btn" type="button" disabled>Run Live Query →</button>
+          <button class="btn btn-secondary" id="retrieve-btn" type="button" disabled>Retrieve Only</button>
         </div>
         <p class="hint" id="mode-hint">Answers must be complete English sentences so fixed thresholds remain reliable.</p>
       </div>
@@ -496,6 +497,8 @@
 
       var SAMPLES = [
         { label: "PayPal working capital", q: "Does Paypal have positive working capital based on FY2022 data? Explain clearly using balance sheet figures." },
+        { label: "AMD FY22 revenue", q: "What drove revenue change as of the FY22 for AMD?" },
+        { label: "Amex card retention", q: "Was American Express able to retain card members during 2022?" },
         { label: "Boeing cyclicality", q: "Is Boeing's business subject to cyclicality based on its FY2022 10-K filing?" },
         { label: "Costco total assets", q: "Using only the balance sheet, how much total assets did Costco have at the end of FY2021?" },
         { label: "3M capital intensity", q: "Is 3M a capital-intensive business based on FY2022 data?" }
@@ -523,8 +526,38 @@
       var docsHeading = document.getElementById("docs-heading");
       var docsGrid = document.getElementById("docs-grid");
       var sampleChips = document.getElementById("sample-chips");
+      var corpusHint = document.getElementById("corpus-hint");
+      var demoLink = document.getElementById("demo-link");
 
       var gpuLoaded = false;
+      var apiBase = "";
+      var retryTimer = null;
+
+      function getCandidateApiBases() {
+        var params = new URLSearchParams(window.location.search || "");
+        var explicit = params.get("api");
+        if (explicit) {
+          return [explicit.replace(/\/+$/, "")];
+        }
+        var candidates = [];
+        if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+          candidates.push("");
+        }
+        var fallback = "http://127.0.0.1:8765";
+        if (candidates.indexOf(fallback) === -1 && window.location.origin !== fallback) {
+          candidates.push(fallback);
+        }
+        return candidates;
+      }
+
+      function updateDemoLink(base) {
+        if (!demoLink) return;
+        demoLink.href = base ? (base + "/demo") : (window.location.protocol === "http:" || window.location.protocol === "https:" ? "/demo" : "../../docs/index.html");
+      }
+
+      function apiUrl(path) {
+        return apiBase + path;
+      }
 
       SAMPLES.forEach(function (s) {
         var b = document.createElement("button");
@@ -588,11 +621,37 @@
         logList.appendChild(li);
       }
 
-      function loadHealth() {
-        fetch("/api/health")
-          .then(function (r) { return r.json(); })
+      function probeHealthCandidate(candidates, idx) {
+        if (idx >= candidates.length) {
+          return Promise.reject(new Error("No reachable backend"));
+        }
+        var base = candidates[idx];
+        return fetch(base + "/api/health")
+          .then(function (r) {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json();
+          })
           .then(function (h) {
+            return { base: base, health: h };
+          })
+          .catch(function () {
+            return probeHealthCandidate(candidates, idx + 1);
+          });
+      }
+
+      function loadHealth() {
+        var candidates = getCandidateApiBases();
+        probeHealthCandidate(candidates, 0)
+          .then(function (res) {
+            if (retryTimer) {
+              clearTimeout(retryTimer);
+              retryTimer = null;
+            }
+            apiBase = res.base;
+            updateDemoLink(apiBase);
+            var h = res.health;
             gpuLoaded = !!h.gpu_engine_loaded;
+            retrieveBtn.disabled = false;
             if (gpuLoaded) {
               statusPill.textContent = "Live GPU Ready — " + h.model_name;
               statusPill.classList.add("live");
@@ -600,10 +659,19 @@
               modeHint.textContent = "Answers must be complete English sentences so fixed thresholds remain reliable.";
             } else {
               statusPill.textContent = "Retrieval Only Mode (No GPU Loaded)";
+              statusPill.classList.remove("live");
               runBtn.disabled = true;
               modeHint.textContent = "Server started with --no-gpu. Use Retrieve Only here, or restart without --no-gpu to run live generation.";
             }
             ragPill.textContent = (h.neural_retrieval_enabled ? "Neural Hybrid + Reranker" : "Lexical Hybrid") + " · " + h.n_corpus_chunks + " chunks";
+            if (corpusHint) {
+              var comps = Array.isArray(h.companies) ? h.companies : [];
+              if (comps.length) {
+                corpusHint.textContent = "Indexed " + comps.length + " companies (" + h.n_corpus_chunks + " SEC 10-K chunks): " + comps.join(", ");
+              } else {
+                corpusHint.textContent = "";
+              }
+            }
             if (h.calibration && h.calibration.thresholds) {
               Object.keys(h.calibration.thresholds).forEach(function (k) {
                 presetMap[k] = Number(h.calibration.thresholds[k]);
@@ -614,7 +682,20 @@
             }
           })
           .catch(function () {
+            gpuLoaded = false;
+            statusPill.classList.remove("live");
             statusPill.textContent = "Backend unreachable";
+            ragPill.textContent = "Backend offline";
+            runBtn.disabled = true;
+            retrieveBtn.disabled = true;
+            updateDemoLink("");
+            modeHint.textContent = "Backend offline. Start finguard serve and open http://127.0.0.1:8765 (over SSH, forward port 8765 to localhost first).";
+            if (!retryTimer) {
+              retryTimer = setTimeout(function () {
+                retryTimer = null;
+                loadHealth();
+              }, 3000);
+            }
           });
       }
 
@@ -628,15 +709,22 @@
         if (!q) return;
         retrieveBtn.disabled = true;
         statsBar.textContent = "Retrieving excerpts...";
-        fetch("/api/retrieve", {
+        fetch(apiUrl("/api/retrieve"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ question: q, top_k: getTopKPayload() })
         })
-          .then(function (r) { return r.json(); })
+          .then(function (r) {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json();
+          })
           .then(function (data) {
             renderDocs(data.documents || []);
             statsBar.textContent = "Retrieved " + (data.documents || []).length + " excerpts";
+          })
+          .catch(function (err) {
+            addLog("bad", "Retrieval failed: " + err);
+            statsBar.textContent = "Error";
           })
           .finally(function () {
             retrieveBtn.disabled = false;
@@ -664,11 +752,12 @@
           threshold: parseFloat(thrInput.value)
         };
 
-        fetch("/api/stream", {
+        fetch(apiUrl("/api/stream"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(body)
         }).then(function (resp) {
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
           var reader = resp.body.getReader();
           var decoder = new TextDecoder();
           var buffer = "";

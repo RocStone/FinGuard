@@ -79,6 +79,13 @@ class FinGuardService:
             "neural_retrieval_enabled": bool(getattr(self.retriever, "neural_enabled", False)),
             "model_name": self.model_name,
             "n_corpus_chunks": len(self.retriever.chunks),
+            "companies": sorted(
+                {
+                    str(c.get("company", "") if isinstance(c, dict) else getattr(c, "company", "")).strip()
+                    for c in self.retriever.chunks
+                    if str(c.get("company", "") if isinstance(c, dict) else getattr(c, "company", "")).strip()
+                }
+            ),
             "calibration": self.calibration_info,
         }
 
@@ -163,6 +170,7 @@ def create_server(
             self.send_header("Access-Control-Allow-Origin", "*")
             self.send_header("Access-Control-Allow-Headers", "Content-Type")
             self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+            self.send_header("Access-Control-Allow-Private-Network", "true")
 
         def _send_bytes(self, code: int, data: bytes, ctype: str) -> None:
             self.send_response(code)

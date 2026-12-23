@@ -135,6 +135,12 @@ class TestServerConcurrency(unittest.TestCase):
                 self.assertIn("Local Live RAG Playground", r.read().decode("utf-8"))
             with urllib.request.urlopen(f"http://127.0.0.1:{port}/demo", timeout=5) as r:
                 self.assertIn("Real-Time Hallucination Detection", r.read().decode("utf-8"))
+            with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/health", timeout=5) as r:
+                health = json.loads(r.read().decode("utf-8"))
+                self.assertEqual(health.get("companies"), ["NVIDIA"])
+            opt_req = urllib.request.Request(f"http://127.0.0.1:{port}/api/health", method="OPTIONS")
+            with urllib.request.urlopen(opt_req, timeout=5) as r:
+                self.assertEqual(r.headers.get("Access-Control-Allow-Private-Network"), "true")
             body = json.dumps({"question": "NVIDIA revenue?", "top_k": "adaptive", "threshold": 0.42}).encode("utf-8")
             req = urllib.request.Request(
                 f"http://127.0.0.1:{port}/api/stream",
