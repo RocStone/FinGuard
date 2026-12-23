@@ -5,11 +5,13 @@ import importlib.util
 import os
 import sys
 from pathlib import Path
-from typing import Any, Iterator, Sequence
+from typing import TYPE_CHECKING, Any, Iterator, Sequence
 
 from .calibration import CalibrationResult, ThresholdCalibrator, calibrate_corpus_method_a
-from .engine import FinGuardEngine
 from .retriever import FinancialHybridRetriever, RetrievedDocument, format_rag_prompt
+
+if TYPE_CHECKING:
+    from .engine import FinGuardEngine
 
 
 def _default_probetok_repo() -> Path:
@@ -65,6 +67,8 @@ class FinGuardPipeline:
         import torch
         from probetok.backbones import get_backbone
         from probetok.detector import load_checkpoint
+
+        from .engine import FinGuardEngine
 
         retriever = FinancialHybridRetriever.from_jsonl(
             corpus_path,

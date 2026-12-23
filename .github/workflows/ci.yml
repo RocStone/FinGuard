@@ -20,14 +20,19 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Install package and test dependencies
+      - name: Install core CPU package and test dependencies
         run: pip install -e ".[dev]"
+
+      - name: Verify zero-torch CPU import and lexical hybrid retrieval CLI
+        run: |
+          python -c "import finguard; print('CPU import OK')"
+          finguard retrieve --no-neural-retrieval --question "Is 3M a capital-intensive business based on FY2022 data?" --top-k 3
+
+      - name: Install CPU-only PyTorch for rollback engine tests
+        run: pip install --index-url https://download.pytorch.org/whl/cpu torch
 
       - name: Run unit, SDK, CLI, and concurrency tests
         run: pytest -q
 
       - name: Audit documentation rules
         run: python scripts/audit_docs_rules.py
-
-      - name: Smoke test lexical hybrid retrieval CLI
-        run: finguard retrieve --no-neural-retrieval --question "Is 3M a capital-intensive business based on FY2022 data?" --top-k 3
