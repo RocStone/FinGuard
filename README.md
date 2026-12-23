@@ -1,6 +1,6 @@
 # FinGuard: Real-Time Hallucination Guardrail for Financial RAG
 
-English | [中文](README_zh.md)
+English | [中文](README_zh.md) | [Live Interactive Demo](https://rocstone.github.io/FinGuard/)
 
 Financial question answering over US SEC 10-K filings demands strict factual grounding. When a retrieval-augmented generation system cites a fabricated percentage, miscalculates an average margin, or invents an unsupported causal driver, a single bad sentence misleads downstream analysis and compounds across subsequent sentences in the same briefing.
 
@@ -12,7 +12,7 @@ FinGuard builds on [ProbeTok](https://github.com/pengqian-lu/ProbeTok) to turn a
 
 FinGuard separates the zero-backend showcase from interactive deployment so visitors never confuse pre-recorded traces with live inference:
 
-- **Guided Static Demo ([docs/index.html](docs/index.html))**: Designed for GitHub Pages and quick portfolio review with zero GPU or server required. It replays four Qwen3.5-9B plus ProbeTok-sel GPU traces verified blindly by GPT-6.1-Sol, advancing step by step with a single right-rail Go Next button and no free-form input box:
+- **Guided Static Demo ([docs/index.html](docs/index.html))**: Designed for GitHub Pages and quick portfolio review, available online at [rocstone.github.io/FinGuard](https://rocstone.github.io/FinGuard/) with zero GPU or server required. It replays four Qwen3.5-9B plus ProbeTok-sel GPU traces verified blindly by GPT-6.1-Sol, advancing step by step with a single right-rail Go Next button and no free-form input box:
   - Corning FY2021 10-K, catching a wrong 14.6% three-year margin claim and regenerating back to the exact gold answer of 10.3% while removing an invented transaction-gain explanation.
   - Amazon FY2017 10-K, intercepting miscalculated segment growth breakdowns and grounding the answer cleanly at 30.8%.
   - Johnson & Johnson 2023 8-K, replacing an unsupported restructuring framing across four single-company filing chunks.
@@ -91,7 +91,7 @@ Retrieval, built-in threshold presets, unit tests, and the static demo work on C
 
 ```bash
 # 1. Clone FinGuard and install core CPU dependencies
-git clone https://github.com/pengqian-lu/FinGuard.git
+git clone https://github.com/RocStone/FinGuard.git
 cd FinGuard
 pip install -e .
 

@@ -1,6 +1,6 @@
 # FinGuard：面向金融 RAG 的实时幻觉检测与缓解护栏
 
-[English](README.md) | 中文
+[English](README.md) | 中文 | [在线交互演示](https://rocstone.github.io/FinGuard/)
 
 基于美国证监会 10-K 财报的金融问答对事实依据要求极高。一旦检索增强生成系统编造百分比、算错平均利润率，或杜撰原文不存在的因果归因，单句错误就会误导下游分析，并沿着同一份简报的上下文继续污染后续句子。
 
@@ -12,7 +12,7 @@ FinGuard 基于 [ProbeTok](https://github.com/pengqian-lu/ProbeTok)，将单个�
 
 FinGuard 将零后端静态展示与本地交互部署拆成两个独立页面，避免访客把预录轨迹与实时推理混淆：
 
-- **公开静态演示版（[docs/index.html](docs/index.html)）**：面向 GitHub Pages 与简历展示，无需显卡或后端即可打开。页面通过右侧固定的 Go Next 按钮逐步回放四条经 GPT-6.1-Sol 盲评核验的 Qwen3.5-9B 加 ProbeTok-sel 真实 GPU 轨迹，不设自由提问输入框：
+- **公开静态演示版（[docs/index.html](docs/index.html)）**：面向 GitHub Pages 与简历展示，可直接在 [rocstone.github.io/FinGuard](https://rocstone.github.io/FinGuard/) 在线打开，无需显卡或后端。页面通过右侧固定的 Go Next 按钮逐步回放四条经 GPT-6.1-Sol 盲评核验的 Qwen3.5-9B 加 ProbeTok-sel 真实 GPU 轨迹，不设自由提问输入框：
   - Corning FY2021 10-K，拦截将三年平均营业利润率误答为 14.6% 的错误并重生成回准确答案 10.3%，同时清除了杜撰的一次性交易收益归因。
   - Amazon FY2017 10-K，拦截算错的分部营收增速并准确收束在 30.8%。
   - Johnson & Johnson 2023 8-K，在 4 段纯同公司财报切片下替换无原文依据的重组表述。
@@ -91,7 +91,7 @@ FinGuard 将零后端静态展示与本地交互部署拆成两个独立页面�
 
 ```bash
 # 1. 克隆 FinGuard 并安装核心 CPU 依赖
-git clone https://github.com/pengqian-lu/FinGuard.git
+git clone https://github.com/RocStone/FinGuard.git
 cd FinGuard
 pip install -e .
 
